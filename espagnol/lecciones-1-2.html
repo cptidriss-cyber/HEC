@@ -1,0 +1,1664 @@
+<title>Español 1 · Lecciones 1-2</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+/* Layout : barre d'onglets collante + colonne de lecture ~72ch ; encadrés typés (règle / piège / complément) */
+:root{
+  --bg:#F4F5F7; --surface:#FFFFFF; --sunk:#ECEEF2; --ink:#1A1D26; --muted:#5A6172; --line:#D9DDE5;
+  --accent:#B8142B; --accent-soft:#FBE7EA; --gold:#C98A00; --gold-soft:#FFF3D6;
+  --ok:#1D7F47; --ok-soft:#E3F4EA; --bad:#B8142B; --bad-soft:#FBE7EA; --info:#2B5BA8; --info-soft:#E6EEFA;
+  --f-display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --f-mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11141B; --surface:#1A1E28; --sunk:#232836; --ink:#E9EBF1; --muted:#9BA3B4; --line:#2D3342;
+  --accent:#FF5A6E; --accent-soft:#3A1C24; --gold:#F2B544; --gold-soft:#3A2F14;
+  --ok:#43CE85; --ok-soft:#17321F; --bad:#FF5A6E; --bad-soft:#3A1C24; --info:#7FA8F0; --info-soft:#1B2740; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11141B; --surface:#1A1E28; --sunk:#232836; --ink:#E9EBF1; --muted:#9BA3B4; --line:#2D3342;
+  --accent:#FF5A6E; --accent-soft:#3A1C24; --gold:#F2B544; --gold-soft:#3A2F14;
+  --ok:#43CE85; --ok-soft:#17321F; --bad:#FF5A6E; --bad-soft:#3A1C24; --info:#7FA8F0; --info-soft:#1B2740; color-scheme:dark}
+*{box-sizing:border-box}
+[id]{scroll-margin-top:120px}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-in{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px 0}
+.brand{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.brand b{font-family:var(--f-display);font-weight:800;font-size:1.25rem;letter-spacing:-.01em}
+.brand span{color:var(--muted);font-size:.85rem}
+nav.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-top:6px}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:none;text-decoration:none;color:var(--muted);font-weight:600;font-size:.9rem;padding:8px 12px;border-bottom:3px solid transparent;white-space:nowrap}
+nav.tabs a:hover{color:var(--ink)}
+nav.tabs a[aria-current="page"]{color:var(--accent);border-bottom-color:var(--accent)}
+main{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 80px}
+.view{max-width:820px}
+h1,h2,h3,h4{font-family:var(--f-display);line-height:1.2;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:2.1rem;font-weight:800;margin:.2em 0 .3em}
+h2{font-size:1.5rem;font-weight:700;margin:2.2em 0 .6em;padding-top:.6em;border-top:1px solid var(--line)}
+h2 .num{color:var(--accent);margin-right:.35em}
+h3{font-size:1.15rem;font-weight:700;margin:1.6em 0 .4em}
+h4{font-size:1rem;margin:1.2em 0 .3em}
+p{margin:.5em 0}
+.lede{color:var(--muted);font-size:1.05rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;font-weight:700;color:var(--accent)}
+a{color:var(--info)}
+.es{font-weight:600}
+.es-i{font-style:italic;font-weight:600}
+.fr{color:var(--muted)}
+.hl{background:var(--gold-soft);color:var(--ink);border-radius:3px;padding:0 2px}
+.st{color:var(--accent);font-weight:800;text-decoration:underline;text-underline-offset:3px}
+.end{color:var(--accent);font-weight:700}
+.mono{font-family:var(--f-mono);font-size:.92em}
+ul,ol{padding-left:1.3em;margin:.4em 0}
+li{margin:.2em 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chips a,.chip{font-size:.82rem;text-decoration:none;color:var(--ink);background:var(--sunk);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+.chips a:hover{border-color:var(--accent)}
+/* Encadrés */
+.box{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:14px 16px;margin:14px 0}
+.box > :first-child{margin-top:0}
+.box-t{font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.rule{border-left:4px solid var(--info);background:var(--info-soft);border-color:var(--info-soft) var(--info-soft) var(--info-soft) var(--info)}
+.rule .box-t{color:var(--info)}
+.trap{border-left:4px solid var(--accent);background:var(--accent-soft);border-color:var(--accent-soft) var(--accent-soft) var(--accent-soft) var(--accent)}
+.trap .box-t{color:var(--accent)}
+.fill{border-left:4px solid var(--gold);background:var(--gold-soft);border-color:var(--gold-soft) var(--gold-soft) var(--gold-soft) var(--gold)}
+.fill .box-t{color:var(--gold)}
+.sum{background:var(--surface)}
+.dialog{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:6px 0;margin:14px 0}
+.dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 18px;padding:8px 16px;border-bottom:1px dashed var(--line)}
+.dl:last-child{border-bottom:0}
+.dl .who{font-weight:700;color:var(--accent);margin-right:4px}
+.dl .t-es{font-weight:500}
+.dl .t-fr{color:var(--muted);font-size:.95rem}
+@media (max-width:620px){.dl{grid-template-columns:minmax(0,1fr)}}
+/* Tables */
+.tw{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:7px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+th{background:var(--sunk);font-weight:700;font-size:.85rem}
+td.p{color:var(--muted);white-space:nowrap;font-size:.88rem}
+table.conj td{font-variant-numeric:tabular-nums}
+tr.v td:first-child{font-weight:700}
+.irr{color:var(--accent);font-weight:700}
+/* Boutons */
+button,.btn{font:inherit;font-weight:600;font-size:.9rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:7px 14px;border-radius:8px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+button.pri:hover{filter:brightness(1.08)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.say{border:0;background:transparent;padding:0 3px;cursor:pointer;color:var(--muted);vertical-align:-3px;line-height:1}
+.say:hover{color:var(--accent)}
+.say svg{width:16px;height:16px}
+input[type=text],select{font:inherit;font-size:1rem;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:0}
+input.ok{border-color:var(--ok);background:var(--ok-soft)}
+input.bad{border-color:var(--bad);background:var(--bad-soft)}
+input.acc{border-color:var(--gold);background:var(--gold-soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* Grille alphabet */
+.abc{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin:12px 0}
+.abc button{display:flex;flex-direction:column;align-items:center;padding:8px 4px;gap:0}
+.abc b{font-family:var(--f-display);font-size:1.4rem}
+.abc span{font-size:.82rem;color:var(--muted);font-weight:500}
+.abc .sp{border-color:var(--gold);background:var(--gold-soft)}
+/* Exercices */
+.ex{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:16px 0}
+.ex h3{margin-top:0}
+.ex .consigne{color:var(--muted);margin-top:-.2em}
+.item{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:4px 8px;padding:10px 0;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.item .n{color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
+.item .q{min-width:0}
+.item .ctl{grid-column:2;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.item .ctl input{flex:1 1 220px}
+.fb{grid-column:2;font-size:.92rem}
+.fb.ok{color:var(--ok)} .fb.bad{color:var(--bad)} .fb.acc{color:var(--gold)}
+.sol{grid-column:2;background:var(--sunk);border-radius:8px;padding:8px 10px;font-size:.95rem}
+.sol b{color:var(--ok)}
+.ex-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.score{font-weight:700;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.grid2 > *{min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.card h4{margin-top:0}
+/* Entraînement */
+.drill{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+.drill .big{font-family:var(--f-display);font-size:1.6rem;font-weight:700;margin:6px 0 10px}
+.drill .meta{color:var(--muted);font-size:.9rem}
+.syls{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.syls button{font-size:1.2rem;font-family:var(--f-display);padding:8px 14px}
+.syls button.right{background:var(--ok-soft);border-color:var(--ok)}
+.syls button.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.tokens{display:flex;gap:6px;flex-wrap:wrap;min-height:44px;padding:8px;border:1px dashed var(--line);border-radius:10px;margin:8px 0}
+.tokens button{padding:5px 10px}
+.flash{min-height:150px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;border:1px solid var(--line);border-radius:14px;background:var(--sunk);padding:20px;cursor:pointer;margin:10px 0}
+.flash .f1{font-family:var(--f-display);font-size:1.7rem;font-weight:700}
+.flash .f2{color:var(--muted);margin-top:8px;font-size:1.1rem}
+.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.check:first-child{border-top:0}
+.check input{margin-top:5px;width:18px;height:18px;accent-color:var(--accent)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;font-size:.85rem}
+.tag{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:2px 7px;border-radius:5px;vertical-align:2px}
+.tag.c{background:var(--info-soft);color:var(--info)}
+.tag.f{background:var(--gold-soft);color:var(--gold)}
+.tag.h{background:var(--sunk);color:var(--muted)}
+.tag.p{background:var(--accent-soft);color:var(--accent)}
+.trapcat{margin:22px 0 6px}
+.traps{display:grid;gap:10px}
+.tp{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:8px;padding:10px 14px}
+.tp b.t{display:block;margin-bottom:2px}
+.ex-wrong{color:var(--bad);text-decoration:line-through;text-decoration-thickness:2px}
+.ex-right{color:var(--ok);font-weight:700}
+.filter{margin:8px 0}
+.notice{font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:520px){h1{font-size:1.7rem} h2{font-size:1.3rem} .brand span{display:none}}
+</style>
+
+<header class="top"><div class="top-in">
+  <div class="brand"><b>Español 1 · Lecciones 1-2</b><span>Diálogo 1 « Un viaje a España » · Diálogo 2 « En la calle »</span></div>
+  <nav class="tabs" id="tabs">
+    <a href="#inicio">Accueil</a>
+    <a href="#l1">Leçon 1</a>
+    <a href="#l2">Leçon 2</a>
+    <a href="#frases">Faire des phrases</a>
+    <a href="#pieges">Pièges</a>
+    <a href="#sintesis">Synthèse</a>
+    <a href="#practica">Entraînement</a>
+    <a href="#ejercicios">Exercices du cours</a>
+  </nav>
+</div></header>
+
+<main>
+
+<!-- ================= ACCUEIL ================= -->
+<section class="view" id="v-inicio">
+  <div class="eyebrow">Rattrapage complet</div>
+  <h1>Leçons 1 et 2, tout le syllabus refait</h1>
+  <p class="lede">Tout le contenu de ton syllabus « Espagnol 1 – Lecciones 1-2 » : les deux dialogues traduits, tout le vocabulaire, toutes les règles, les tableaux laissés vides en classe remplis, tous les exercices corrigés, et une liste des pièges.</p>
+
+  <div class="box">
+    <div class="box-t">Code couleur utilisé partout</div>
+    <div class="legend">
+      <span><span class="tag c">Cours</span> repris de ton syllabus</span>
+      <span><span class="tag f">Complété</span> case vide du syllabus (à compléter en classe), remplie ici</span>
+      <span><span class="tag h">Hors liste</span> mot présent dans les exercices sans traduction dans le syllabus</span>
+      <span><span class="tag p">Piège</span> erreur classique</span>
+    </div>
+    <p class="notice" style="margin-top:8px">Clique sur l'icône haut-parleur à côté d'un mot espagnol pour l'entendre (voix espagnole du navigateur, si disponible).</p>
+  </div>
+
+  <h2>Plan d'attaque pour ce soir</h2>
+  <div class="box" id="checklist"></div>
+
+  <h2>Ce que contient chaque onglet</h2>
+  <div class="grid2">
+    <div class="card"><h4>Leçon 1</h4><p>Diálogo 1, vocabulaire, alphabet, prononciation (voyelles, diphtongues, consonnes, équivalences graphiques), articles, présent des verbes réguliers.</p></div>
+    <div class="card"><h4>Leçon 2</h4><p>Diálogo 2, vocabulaire (jours, mois, adresse, pays), pronoms sujets, tutoiement et vouvoiement, présent des verbes irréguliers, accents.</p></div>
+    <div class="card"><h4>Faire des phrases</h4><p>Ordre des mots, négation, questions, prépositions, se présenter. Avec un exercice où tu remets les mots dans l'ordre.</p></div>
+    <div class="card"><h4>Pièges</h4><p>Toutes les erreurs classiques des leçons 1-2, classées par thème.</p></div>
+    <div class="card"><h4>Synthèse</h4><p>Le résumé des deux leçons sur une page.</p></div>
+    <div class="card"><h4>Entraînement</h4><p>Conjugaison à l'infini, cartes de vocabulaire, genre, accent tonique, dictée audio, les 3 « vous ».</p></div>
+    <div class="card"><h4>Exercices du cours</h4><p>Tous les exercices du syllabus (1.5 et 2.2 à 2.5), interactifs, avec correction.</p></div>
+  </div>
+</section>
+
+<!-- ================= LEÇON 1 ================= -->
+<section class="view" id="v-l1" hidden>
+  <div class="eyebrow">Primera lección</div>
+  <h1>Leçon 1 · Un viaje a España</h1>
+  <div class="chips">
+    <a href="#l1-res">Résumé</a><a href="#l1-dia">Dialogue</a><a href="#l1-voc">Vocabulaire</a><a href="#l1-abc">Alphabet</a><a href="#l1-pro">Prononciation</a><a href="#l1-eq">Équivalences graphiques</a><a href="#l1-art">Articles</a><a href="#l1-pres">Présent régulier</a>
+  </div>
+
+  <h2 id="l1-res">L'essentiel en 1 minute</h2>
+  <div class="box sum">
+    <ul>
+      <li><b>Alphabet</b> : 27 lettres, dont le <span class="es">ñ</span>. Les lettres sont <b>féminines</b> : <span class="es-i">una b</span>.</li>
+      <li><b>Voyelles</b> : <span class="es">e</span> = [è], <span class="es">u</span> = [ou]. <b>Jamais de son nasal</b> (Honduras = « on-dou-ras » avec le n prononcé).</li>
+      <li><b>Diphtongue</b> = faible (u, i) + forte (a, e, o), ou deux faibles. Deux fortes = deux syllabes. Accent écrit sur la faible = deux syllabes (Andalucía).</li>
+      <li><b>Consonnes à part</b> : C/Z (th anglais), CH [tch], G+e/i et J (raclé), LL [y], Ñ [gn], R/RR, S toujours [ss], V = B, X [ks], H muet.</li>
+      <li><b>Consonnes doubles</b> : seulement C, R, L, N (<b>CaRoLiNa</b>).</li>
+      <li><b>Articles</b> : el, la, los, las / un, una / <b>pas de « des »</b>. <b>a + el = al</b>, <b>de + el = del</b>, mais <b>en el</b> ne se contracte pas.</li>
+      <li><b>Présent régulier</b> : radical + terminaison. -AR : o, as, a, amos, áis, an. -ER : o, es, e, emos, éis, en. -IR : o, es, e, imos, ís, en.</li>
+    </ul>
+  </div>
+
+  <h2 id="l1-dia"><span class="num">1</span>Diálogo 1 · Un viaje a España</h2>
+  <div class="dialog" id="dia1"></div>
+  <h3>Ce qu'il faut remarquer dans ce dialogue</h3>
+  <ul>
+    <li><span class="es">vive en</span> un pueblo : on <b>habite EN</b> (vivir en).</li>
+    <li><span class="es">va a</span> España : on <b>va À</b> un lieu (ir a + lugar). Pas d'article devant le nom de pays.</li>
+    <li><span class="es">llega a</span> Madrid : on <b>arrive À</b> (llegar a). Jamais « llegar en ».</li>
+    <li><span class="es">para trabajar</span> : <b>para + infinitif</b> = pour (but).</li>
+    <li>un pueblo <span class="es">pequeño</span> : l'adjectif se place <b>après</b> le nom.</li>
+    <li>Samuel <span class="es">vive</span>, <span class="es">va</span>, <span class="es">llega</span>, <span class="es">coge</span> : 3e personne du singulier, sans pronom.</li>
+    <li><span class="es">Al centro</span> = a + el centro. Contraction obligatoire.</li>
+    <li><span class="es">Buenas</span> : forme courte et familière de buenos días / buenas tardes / buenas noches.</li>
+  </ul>
+
+  <h2 id="l1-voc"><span class="num">1.1</span>Vocabulaire</h2>
+  <p>En gras dans le syllabus : les verbes. La forme conjuguée vue dans le dialogue est suivie de l'infinitif (<span class="es">vive &gt; vivir</span>).</p>
+  <input type="text" class="filter" id="f-voc1" placeholder="Filtrer (espagnol ou français)…" aria-label="Filtrer le vocabulaire de la leçon 1">
+  <div class="tw"><table id="voc1"></table></div>
+  <div class="trap box"><div class="box-t">Piège · coquille dans le syllabus</div>
+    <p>Le syllabus écrit « (muy) bien &gt;&lt; muy ». C'est une faute de frappe : l'opposé de <span class="es">bien</span> est <span class="es">mal</span>. <span class="es-i">Muy bien</span> = très bien, <span class="es-i">mal</span> = mal.</p></div>
+  <div class="rule box"><div class="box-t">À retenir</div>
+    <ul>
+      <li><span class="es">buenos días</span> : matin et début d'après-midi · <span class="es">buenas tardes</span> : environ 15h-18h · <span class="es">buenas noches</span> : bonsoir <b>et</b> bonne nuit.</li>
+      <li><span class="es">el nombre</span> = le <b>prénom</b> ; <span class="es">el apellido</span> = le <b>nom de famille</b> (souvent au pluriel <span class="es">los apellidos</span> : en Espagne on en a deux, comme Javier <i>Pérez Martín</i> dans l'exercice 2.5).</li>
+      <li>Langues et nationalités : <b>minuscule</b> en espagnol (<span class="es">francés, inglés, español</span>). Pays : majuscule.</li>
+      <li><span class="es">español</span> = <span class="es">castellano</span>. En Espagne on parle aussi <span class="es">catalán, vasco, gallego</span>.</li>
+      <li><span class="es">el idioma</span> est masculin malgré le -a. <span class="es">la lengua</span> est féminin.</li>
+    </ul></div>
+
+  <h2 id="l1-abc"><span class="num">1.2</span>L'alphabet</h2>
+  <p>27 lettres. Clique sur une lettre pour entendre son nom.</p>
+  <div class="abc" id="abc"></div>
+  <div class="rule box"><div class="box-t">Règles du cours</div>
+    <ul>
+      <li>Les lettres sont <b>féminines</b> : <span class="es-i">Esta palabra empieza con <u>una</u> b</span> (Ce mot commence par un b).</li>
+      <li>Connaître le nom des lettres sert à <b>épeler</b> (<span class="es">deletrear</span>) son nom et son prénom, et à lire les abréviations : <span class="es">D.N.I.</span> (de-ene-i), <span class="es">U.S.B.</span> (u-ese-be).</li>
+      <li>Quand on épelle, on <b>ne dit pas l'article</b> : « ese, a, eme… » et pas « la ese, la a… ».</li>
+      <li>Les noms à connaître par cœur, car différents du français : <span class="es">hache</span> (H), <span class="es">jota</span> (J), <span class="es">uve</span> (V), <span class="es">uve doble</span> (W), <span class="es">equis</span> (X), <span class="es">i griega</span> (Y), <span class="es">zeta</span> (Z), <span class="es">cu</span> (Q), <span class="es">erre</span> (R), <span class="es">eñe</span> (Ñ).</li>
+    </ul></div>
+  <h3>Épeler ton nom</h3>
+  <div class="row"><input type="text" id="spell-in" placeholder="Tape ton prénom ou ton nom" aria-label="Mot à épeler"><button class="pri" id="spell-go">Épeler</button></div>
+  <p id="spell-out" class="es" style="margin-top:8px"></p>
+
+  <h2 id="l1-pro"><span class="num">1.2</span>La prononciation</h2>
+  <h3>Les voyelles</h3>
+  <div class="tw"><table>
+    <tr><th>Voyelle</th><th>Prononciation</th><th>Exemples du cours</th></tr>
+    <tr><td class="es">a · i · o</td><td>comme en français</td><td>M<span class="st">a</span>dr<span class="st">i</span>d, C<span class="st">o</span>sta R<span class="st">i</span>ca</td></tr>
+    <tr><td class="es">e</td><td>[è], toujours prononcé (jamais muet)</td><td>R<span class="st">e</span>pública, T<span class="st">e</span>n<span class="st">e</span>rif<span class="st">e</span></td></tr>
+    <tr><td class="es">u</td><td>[ou]</td><td>C<span class="st">u</span>ba, Rep<span class="st">ú</span>blica</td></tr>
+  </table></div>
+  <div class="trap box"><div class="box-t">Piège · pas de nasale</div>
+    <p>Une voyelle suivie de <b>m</b> ou <b>n</b> ne devient <b>jamais nasale</b>. On prononce la voyelle puis la consonne : H<span class="st">on</span>duras = « ho-n-douras », Col<span class="st">om</span>bia = « co-lo-m-bia », Alic<span class="st">an</span>te = « a-li-ka-n-té ».</p>
+    <p>Le <b>e final</b> se prononce : Tenerif<span class="st">e</span> = « té-né-ri-fé ».</p></div>
+
+  <h3>Les diphtongues</h3>
+  <div class="rule box"><div class="box-t">Définition</div>
+    <p>Une <b>diphtongue</b> = deux voyelles consécutives prononcées en <b>une seule syllabe</b>. Il faut soit <b>une voyelle faible + une forte</b>, soit <b>deux faibles</b>.</p>
+    <div class="tw" style="max-width:340px"><table><tr><th>Voyelles fortes</th><td class="es">a · e · o</td></tr><tr><th>Voyelles faibles</th><td class="es">u · i</td></tr></table></div>
+    <p>Moyen mnémotechnique : les faibles sont les deux « petites » (<b>u</b> et <b>i</b>).</p>
+  </div>
+  <div class="tw"><table>
+    <tr><th>Cas</th><th>Résultat</th><th>Exemples du cours</th></tr>
+    <tr><td>faible + faible</td><td>diphtongue</td><td>una c<span class="st">iu</span>dad [Vf + Vf]</td></tr>
+    <tr><td>faible + forte / forte + faible</td><td>diphtongue</td><td>B<span class="st">ue</span>nos <span class="st">Ai</span>res [Vf + VF et VF + Vf], <span class="st">Eu</span>ropa [VF + Vf]</td></tr>
+    <tr><td>voyelle + <b>y</b> (en fin de mot)</td><td>diphtongue</td><td>Urug<span class="st">uay</span>, Parag<span class="st">uay</span></td></tr>
+    <tr><td>forte + forte</td><td><b>pas</b> de diphtongue : deux syllabes</td><td>Bilb<span class="st">ao</span> (Bil-ba-o), L<span class="st">eó</span>n (Le-ón), Bal<span class="st">ea</span>res (Ba-le-a-res)</td></tr>
+    <tr><td>faible <b>avec accent écrit</b> + forte</td><td><b>pas</b> de diphtongue : deux syllabes</td><td>Almer<span class="st">ía</span>, Andaluc<span class="st">ía</span> (í-a ≠ ia), R<span class="st">ío</span></td></tr>
+  </table></div>
+
+  <h3>Les consonnes</h3>
+  <h4>Comme en français</h4>
+  <p><b>B</b> ; <b>C</b> (devant a, o, u) ; <b>D</b> ; <b>F</b> ; <b>G</b> (devant a, o, u, et dans ui, ue) ; <b>H</b> (muet !) ; <b>K</b> ; <b>L</b> ; <b>M</b> ; <b>N</b> ; <b>P</b> ; <b>Q</b> (toujours suivi de u) ; <b>T</b> ; <b>Y</b> (suivi d'une voyelle).</p>
+  <p class="fr">Exemples : <span class="es">Colombia, Cuba, Perú, Toledo, Formentera, La Gomera, Guinea, Honduras, Quito, Panamá</span>.</p>
+  <h4>Différentes du français</h4>
+  <div class="tw"><table id="cons"></table></div>
+  <div class="rule box"><div class="box-t">Attention… (cours)</div>
+    <ul>
+      <li>À part <b>LL</b> et <b>RR</b>, les seules consonnes doubles sont <b>CC</b> (<span class="es">la lección</span>) et <b>NN</b> (peu fréquent : <span class="es">innovar</span>). Dans les deux cas, <b>les deux lettres se prononcent</b> : lec-ción = « lek-thion ».</li>
+      <li>On ne trouve <b>jamais</b> ff, ss, mm, pp… Seules les consonnes du prénom <b>C a R o L i N a</b> se redoublent.</li>
+      <li>Les orthographes « savantes » sont simplifiées (y, ch, ph, th) : <span class="es">el alfabeto, la catedral, la farmacia, el teatro</span>.</li>
+    </ul></div>
+
+  <h2 id="l1-eq"><span class="num">1.2</span>Tableau des équivalences graphiques</h2>
+  <p>À lire horizontalement : chaque ligne garde <b>le même son de consonne</b> devant les 5 voyelles. C'est pour garder ce son qu'on change l'orthographe.</p>
+  <div class="tw" style="max-width:520px"><table style="text-align:center">
+    <tr><th>son</th><th>+a</th><th>+o</th><th>+u</th><th>+e</th><th>+i</th></tr>
+    <tr><td class="p">[k]</td><td>CA</td><td>CO</td><td>CU</td><td class="hl">QUE</td><td class="hl">QUI</td></tr>
+    <tr><td class="p">[g] dur</td><td>GA</td><td>GO</td><td>GU</td><td class="hl">GUE</td><td class="hl">GUI</td></tr>
+    <tr><td class="p">[gw]</td><td>GUA</td><td>GUO</td><td>/</td><td class="hl">GÜE</td><td class="hl">GÜI</td></tr>
+    <tr><td class="p">[jota]</td><td>JA</td><td>JO</td><td>JU</td><td class="hl">GE</td><td class="hl">GI</td></tr>
+    <tr><td class="p">[th]</td><td>ZA</td><td>ZO</td><td>ZU</td><td class="hl">CE</td><td class="hl">CI</td></tr>
+  </table></div>
+  <ul>
+    <li>Cas rares de <b>ze</b> (<span class="es">la zeta</span>, mais <span class="es">cero</span>), <b>je</b> (<span class="es">la mujer, el mensaje</span>), <b>ji</b> (<span class="es">mejicano</span>).</li>
+    <li>Le <b>u</b> de QUE, QUI, GUE, GUI est <b>muet</b>. Le tréma (<b>ü</b>) oblige à le prononcer : <span class="es">bilingüe</span>, <span class="es">bilingüismo</span>.</li>
+  </ul>
+  <div class="rule box"><div class="box-t">Où ça sert (cours)</div>
+    <ul>
+      <li><b>Conjugaison</b> : co<b>ge</b>r → co<b>jo</b> ; averi<b>gua</b>r → averi<b>güé</b> ; se<b>gui</b>r → si<b>go</b> ; empe<b>za</b>r → empe<b>cé</b>.</li>
+      <li><b>Pluriel</b> : la lu<b>z</b> → las lu<b>ces</b>.</li>
+      <li><b>Diminutifs et superlatifs</b> : chi<b>co</b> → chi<b>qui</b>to ; ri<b>co</b> → ri<b>quí</b>simo.</li>
+    </ul></div>
+  <div class="trap box"><div class="box-t">Piège qui tombe tout de suite</div>
+    <p><span class="es">coger</span> au présent : <span class="ex-wrong">cogo</span> → <span class="ex-right">cojo</span>. Le <b>g</b> de co<b>ge</b>r se prononce « jota » ; devant <b>o</b> il faut un <b>j</b> pour garder ce son. Le reste est régulier : coges, coge, cogemos, cogéis, cogen.</p></div>
+  <p class="notice">La dictée du syllabus (« écrivez les mots que vous entendez », a. à r.) se fait avec l'audio du prof. Pour t'entraîner, utilise la <a href="#practica">dictée audio</a> de l'onglet Entraînement.</p>
+
+  <h2 id="l1-art"><span class="num">1.3</span>Les articles</h2>
+  <div class="tw" style="max-width:520px"><table>
+    <tr><th></th><th>Masculin</th><th>Féminin</th></tr>
+    <tr><td><b>Définis</b> singulier</td><td><span class="es">el</span> chico</td><td><span class="es">la</span> chica</td></tr>
+    <tr><td><b>Définis</b> pluriel</td><td><span class="es">los</span> chicos</td><td><span class="es">las</span> chicas</td></tr>
+    <tr><td><b>Indéfinis</b> singulier</td><td><span class="es">un</span> chico</td><td><span class="es">una</span> chica</td></tr>
+    <tr><td><b>Indéfinis</b> pluriel</td><td><b>Φ</b> chicos</td><td><b>Φ</b> chicas</td></tr>
+  </table></div>
+  <div class="trap box"><div class="box-t">Piège · le « des » disparaît</div>
+    <p>Le Φ du tableau veut dire : <b>rien</b>. « Des garçons » = <span class="es">chicos</span>. Exemple du dialogue 2 : <span class="es-i">Comparto un piso con amigos</span> = Je partage un appart avec <b>des</b> amis.</p></div>
+  <h3>Contractions</h3>
+  <div class="tw" style="max-width:520px"><table>
+    <tr><th>Préposition</th><th>+ article masc.</th><th>+ article fém.</th></tr>
+    <tr><td class="es">a</td><td class="hl"><b>AL</b></td><td>A LA</td></tr>
+    <tr><td class="es">de</td><td class="hl"><b>DEL</b></td><td>DE LA</td></tr>
+    <tr><td class="es">en</td><td><b>EN EL</b></td><td>EN LA</td></tr>
+  </table></div>
+  <div class="rule box"><div class="box-t">Règle</div>
+    <p>Seules deux contractions existent : <b>a + el = al</b> et <b>de + el = del</b>. Elles sont <b>obligatoires</b>. Tout le reste reste séparé : <span class="es">a la, de la, en el, en la, a los, de los…</span></p>
+    <p>Exemples : <span class="es-i">Al centro, por favor.</span> · <span class="es-i">Contesto al taxista.</span> · <span class="es-i">un barrio del centro</span> · <span class="es-i">¿Vives en el centro?</span></p></div>
+  <h3>Le genre (exercice 1.5.f)</h3>
+  <ul>
+    <li>En général : <b>-o</b> masculin, <b>-a</b> féminin. Mais il y a des exceptions : <span class="es">el día, el idioma, el problema</span> (masc.) ; <span class="es">la foto</span> (fém., abréviation de la fotografía).</li>
+    <li><b>-ción</b> : féminin (<span class="es">la lección, la dirección, la documentación</span>).</li>
+    <li>En <b>-e</b> : à apprendre (<span class="es">la noche, la tarde, la calle</span> mais <span class="es">el albergue</span>).</li>
+    <li><b>-ista</b> et <b>-ante</b> : même forme aux deux genres, seul l'article change (<span class="es">el / la taxista, el / la turista, el / la estudiante</span>).</li>
+    <li>Les lettres : féminines (<span class="es">una b, la eñe</span>).</li>
+  </ul>
+
+  <h2 id="l1-pres"><span class="num">1.4</span>L'indicatif présent · les verbes réguliers</h2>
+  <div class="fill box"><div class="box-t">Complété · tableau vide du syllabus</div><p>Dans ton syllabus, ce tableau est à remplir en classe. Le voici rempli.</p></div>
+  <div class="tw"><table class="conj" id="reg3"></table></div>
+  <div class="rule box"><div class="box-t">Méthode</div>
+    <ol>
+      <li>Trouve le groupe : <b>-AR</b>, <b>-ER</b> ou <b>-IR</b>.</li>
+      <li>Enlève les 2 dernières lettres : c'est le <b>radical</b> (lleg-, beb-, viv-).</li>
+      <li>Ajoute la terminaison de la personne.</li>
+    </ol>
+    <p>Repères : <b>yo</b> finit toujours en <b>-o</b> · <b>tú</b> toujours en <b>-s</b> · <b>ellos</b> toujours en <b>-n</b>. Voyelle de base : <b>a</b> pour -AR, <b>e</b> pour -ER et -IR.</p>
+  </div>
+  <div class="rule box"><div class="box-t">Cours · Parenté des conjugaisons en -ER et -IR</div>
+    <p>-ER et -IR ont <b>les mêmes terminaisons</b> sauf à <b>nosotros</b> et <b>vosotros</b>, où -IR garde le <b>i</b> de l'infinitif :</p>
+    <p><span class="es">beb<span class="end">emos</span> / viv<span class="end">imos</span></span> · <span class="es">beb<span class="end">éis</span> / viv<span class="end">ís</span></span></p></div>
+  <div class="trap box"><div class="box-t">Cours · Accent écrit à la 2e personne du pluriel !</div>
+    <p><span class="es">lleg<span class="end">áis</span>, beb<span class="end">éis</span>, viv<span class="end">ís</span></span>. Sans accent c'est une faute. C'est la seule personne avec accent écrit au présent régulier.</p></div>
+  <h3>Les autres verbes réguliers du syllabus</h3>
+  <p>Le sens de ces verbes n'est pas toujours donné dans le syllabus (ils viennent des exercices), le voici :</p>
+  <div class="tw"><table id="glos"></table></div>
+  <div class="trap box"><div class="box-t">Deux verbes du tableau 1.5.a ne sont pas parfaitement réguliers</div>
+    <ul>
+      <li><span class="es">coger</span> → <span class="es">co<b>j</b>o</span> (équivalence graphique, voir plus haut).</li>
+      <li><span class="es">prohibir</span> → <span class="es">proh<b>í</b>bo, proh<b>í</b>bes, proh<b>í</b>be, prohibimos, prohibís, proh<b>í</b>ben</span>. Les terminaisons sont régulières, mais le <b>i</b> du radical prend un accent écrit aux personnes où il est accentué. Si ton prof accepte « prohibo », tant mieux, mais la forme correcte est <b>prohíbo</b>.</li>
+    </ul></div>
+  <p><a href="#ejercicios">→ Exercices récapitulatifs 1.5</a></p>
+</section>
+
+<!-- ================= LEÇON 2 ================= -->
+<section class="view" id="v-l2" hidden>
+  <div class="eyebrow">Segunda lección</div>
+  <h1>Leçon 2 · En la calle</h1>
+  <div class="chips">
+    <a href="#l2-res">Résumé</a><a href="#l2-dia">Dialogue</a><a href="#l2-voc">Vocabulaire</a><a href="#l2-pro">Pronoms sujets</a><a href="#l2-irr">Présent irrégulier</a><a href="#l2-acc">Accents</a>
+  </div>
+
+  <h2 id="l2-res">L'essentiel en 1 minute</h2>
+  <div class="box sum">
+    <ul>
+      <li><b>Pronoms sujets</b> : yo, tú, él/ella/usted, nosotros/as, vosotros/as, ellos/ellas/ustedes. <b>On les omet</b> sauf pour insister.</li>
+      <li><b>Usted / ustedes</b> (vouvoiement) se conjuguent à la <b>3e personne</b>.</li>
+      <li><b>« Vous » français = 3 traductions</b> : vosotros/as, usted, ustedes.</li>
+      <li><b>Irréguliers à la 1re personne seulement</b> : -oy (doy, estoy, soy, voy), -go (hago, pongo, salgo, traigo, valgo, tengo, vengo, digo), -zco (conozco, conduzco, produzco), autres (sé, veo, he).</li>
+      <li><b>Accent tonique</b> : finit par voyelle, n, s → avant-dernière syllabe ; autre consonne → dernière ; sinon accent écrit.</li>
+      <li><b>Toujours un accent écrit</b> sur les mots interrogatifs et exclamatifs (qué, cómo, cuánto, quién, cuándo, dónde) et pour distinguer tú/tu, sí/si, él/el.</li>
+    </ul>
+  </div>
+
+  <h2 id="l2-dia"><span class="num">2</span>Diálogo 2 · En la calle</h2>
+  <div class="dialog" id="dia2"></div>
+  <h3>Ce qu'il faut remarquer dans ce dialogue</h3>
+  <ul>
+    <li><span class="es">¿De dónde eres?</span> → <span class="es">Soy francés.</span> Origine / nationalité : <b>ser de</b>. Une chica que <span class="es">es de Madrid</span>.</li>
+    <li><span class="es">Me llamo Samuel</span> : verbe pronominal <b>llamarse</b> (me llamo, te llamas, se llama…).</li>
+    <li><span class="es">¿Y tú?</span> : pronom tonique avec accent (<span class="es">tú</span> = toi ; <span class="es">tu</span> = ton, ta).</li>
+    <li><span class="es">Voy a estar seis meses aquí</span> : <b>ir a + infinitif</b> = futur proche (je vais être / rester).</li>
+    <li>Deux verbes « être » : <span class="es">ser</span> (soy francés, eres estudiante, es de Madrid) et <span class="es">estar</span> (voy a <i>estar</i> seis meses aquí). Ton syllabus traduit les deux par « être ».</li>
+    <li><span class="es">¿Eres estudiante?</span> : pas d'article devant la profession après ser.</li>
+    <li><span class="es">Samuel busca un albergue</span> : chercher quelque chose, sans préposition.</li>
+    <li><span class="es">El jueves hacemos una fiesta</span> : article <b>el</b> devant le jour = « ce jeudi / jeudi ».</li>
+    <li><span class="es">con amigos</span> : pas d'article (Φ = « des »).</li>
+    <li><span class="es">¿Quieres venir?</span> : querer + infinitif = vouloir faire. querer → quiero, quieres (diphtongue e → ie, détaillée en leçon 3).</li>
+    <li>Questions : <b>¿ … ?</b> aussi au début, et <b>pas d'inversion</b> : <span class="es">¿Vives en el centro?</span> = Tu vis dans le centre ?</li>
+  </ul>
+
+  <h2 id="l2-voc"><span class="num">2.1</span>Vocabulaire</h2>
+  <input type="text" class="filter" id="f-voc2" placeholder="Filtrer (espagnol ou français)…" aria-label="Filtrer le vocabulaire de la leçon 2">
+  <div class="tw"><table id="voc2"></table></div>
+  <div class="rule box"><div class="box-t">À retenir</div>
+    <ul>
+      <li>Jours et mois : <b>minuscule</b>, et les jours sont <b>masculins</b> (<span class="es">el lunes</span>). La semaine commence le lundi : lunes (1er jour), martes (2e)… </li>
+      <li><span class="es">el piso</span> = l'appartement <b>et</b> l'étage ; <span class="es">la planta</span> = l'étage aussi ; <span class="es">la planta baja</span> = le rez-de-chaussée.</li>
+      <li>Adresse espagnole (exercice 2.5.3) : <span class="es">C/ de la Libertad, 13, Edificio Sol, 4º izq.</span> = <span class="es">calle</span> (rue), n° 13, bâtiment Sol, 4e étage, porte de gauche (<span class="es">izquierda</span>).</li>
+    </ul></div>
+  <div class="trap box"><div class="box-t">Faux amis de cette liste</div>
+    <ul>
+      <li><span class="es">la ropa</span> = les vêtements. « La robe » = <span class="es">el vestido</span>.</li>
+      <li><span class="es">la tienda</span> = le magasin.</li>
+      <li><span class="es">la dirección</span> = l'adresse.</li>
+      <li><span class="es">la chica</span> = la jeune fille (pas « chic »).</li>
+      <li><span class="es">el barrio</span> = le quartier.</li>
+    </ul></div>
+
+  <h2 id="l2-pro"><span class="num">2.2</span>Les pronoms sujets</h2>
+  <div class="tw" style="max-width:560px"><table>
+    <tr><th></th><th>Singulier</th><th>Pluriel</th></tr>
+    <tr><td><b>1</b></td><td class="es">yo</td><td class="es">nosotros / nosotras</td></tr>
+    <tr><td><b>2</b></td><td class="es">tú</td><td class="es">vosotros / vosotras</td></tr>
+    <tr><td><b>3</b></td><td class="es">él / ella / usted</td><td class="es">ellos / ellas / ustedes</td></tr>
+  </table></div>
+  <h3>Remarques (cours)</h3>
+  <div class="rule box"><div class="box-t">1 · Le pronom sujet est généralement omis</div>
+    <p>La terminaison du verbe suffit à savoir qui parle (<span class="es">hablo, hablas, habla…</span>). On utilise le pronom <b>seulement pour insister</b> ou opposer :</p>
+    <p><span class="es-i"><u>Yo</u> cocino bien, pero <u>tú</u> ordenas mejor.</span> = <u>Moi, je</u> cuisine bien, mais <u>toi, tu</u> ranges mieux.</p></div>
+  <div class="rule box"><div class="box-t">2 · Tutoyer et vouvoyer</div>
+    <ul>
+      <li><b>Tutoyer</b> (<span class="es">tutear</span>) : <span class="es">tú</span> (1 personne) ou <span class="es">vosotros/as</span> (plusieurs). Sauf en Amérique latine, où l'on emploie <span class="es">ustedes</span> pour s'adresser à plusieurs personnes.</li>
+      <li><b>Vouvoyer</b> (<span class="es">tratar de usted</span>) : <span class="es">usted</span> (abrégé <b>Ud.</b>) pour 1 personne, <span class="es">ustedes</span> (<b>Uds.</b>) pour plusieurs.</li>
+    </ul></div>
+  <div class="trap box"><div class="box-t">Piège n°1 de la leçon · usted se conjugue à la 3e personne</div>
+    <p><span class="es">usted</span> se conjugue comme <span class="es">él/ella</span>, <span class="es">ustedes</span> comme <span class="es">ellos/ellas</span>. C'est pour ça qu'ils sont rangés à la 3e ligne du tableau.</p>
+    <p><span class="ex-wrong">¿Hablas usted inglés?</span> → <span class="ex-right">¿Habla usted inglés?</span> · <span class="ex-wrong">Ustedes habláis</span> → <span class="ex-right">Ustedes hablan</span></p></div>
+  <div class="fill box"><div class="box-t">Complété · Le VOUS français donne 3 traductions</div>
+    <div class="tw"><table>
+      <tr><th>Situation</th><th>Pronom</th><th>Verbe</th><th>« Vous parlez anglais ? »</th></tr>
+      <tr><td>plusieurs personnes que l'on tutoie</td><td class="es">vosotros / vosotras</td><td>2e pers. pluriel</td><td class="es">¿Habláis inglés?</td></tr>
+      <tr><td>une personne que l'on vouvoie</td><td class="es">usted (Ud.)</td><td>3e pers. singulier</td><td class="es">¿Habla (usted) inglés?</td></tr>
+      <tr><td>plusieurs personnes que l'on vouvoie</td><td class="es">ustedes (Uds.)</td><td>3e pers. pluriel</td><td class="es">¿Hablan (ustedes) inglés?</td></tr>
+    </table></div></div>
+  <div class="rule box"><div class="box-t">Accent écrit</div>
+    <p><span class="es">él</span> (il) ≠ <span class="es">el</span> (le) · <span class="es">tú</span> (tu, toi) ≠ <span class="es">tu</span> (ton, ta). Les formes féminines <span class="es">nosotras, vosotras, ellas</span> s'emploient pour un groupe 100 % féminin ; dès qu'il y a un homme : masculin.</p></div>
+
+  <h2 id="l2-irr"><span class="num">2.3</span>L'indicatif présent · les verbes irréguliers</h2>
+  <div class="fill box"><div class="box-t">Complété · cette page du syllabus est vide</div>
+    <p>Ton syllabus donne seulement les titres (terminaison en -oy, en -go, en -zco, autres cas…) : la suite se remplit en classe. Je l'ai remplie avec les verbes qui apparaissent dans les exercices du syllabus (2.3 et 2.5) : salir, venir, conducir, ver, estar, dar, hacer, tener, valer, decir, ser, poner, ir, saber, haber, traer, producir, proponer.</p></div>
+
+  <h3>A · Irrégularités de la 1re personne du singulier</h3>
+  <p>Au <b>présent de l'indicatif</b>, certains verbes sont irréguliers <b>uniquement à la 1re personne du singulier</b> (yo). Le reste se conjugue normalement.</p>
+  <div class="tw"><table id="irr1"></table></div>
+
+  <h3>B · Irrégularités de la 2e personne du singulier (modèle pour la 3e du singulier et du pluriel)</h3>
+  <p>Certains verbes changent aussi de radical à <b>tú</b>. Une fois la forme <b>tú</b> connue, on en déduit :</p>
+  <ul>
+    <li><b>él / ella / usted</b> = forme tú <b>sans le -s</b></li>
+    <li><b>ellos / ellas / ustedes</b> = forme tú avec <b>-n à la place du -s</b></li>
+  </ul>
+  <div class="tw"><table>
+    <tr><th>Infinitif</th><th>tú</th><th>→ él</th><th>→ ellos</th></tr>
+    <tr><td class="es">tener</td><td class="es">t<b>ie</b>nes</td><td class="es">t<b>ie</b>ne</td><td class="es">t<b>ie</b>nen</td></tr>
+    <tr><td class="es">venir</td><td class="es">v<b>ie</b>nes</td><td class="es">v<b>ie</b>ne</td><td class="es">v<b>ie</b>nen</td></tr>
+    <tr><td class="es">decir</td><td class="es">d<b>i</b>ces</td><td class="es">d<b>i</b>ce</td><td class="es">d<b>i</b>cen</td></tr>
+    <tr><td class="es">querer</td><td class="es">qu<b>ie</b>res</td><td class="es">qu<b>ie</b>re</td><td class="es">qu<b>ie</b>ren</td></tr>
+    <tr><td class="es">entender</td><td class="es">ent<b>ie</b>ndes</td><td class="es">ent<b>ie</b>nde</td><td class="es">ent<b>ie</b>nden</td></tr>
+    <tr><td class="es">ir</td><td class="es">vas</td><td class="es">va</td><td class="es">van</td></tr>
+    <tr><td class="es">estar</td><td class="es">estás</td><td class="es">está</td><td class="es">están</td></tr>
+    <tr><td class="es">haber</td><td class="es">has</td><td class="es">ha</td><td class="es">han</td></tr>
+  </table></div>
+  <p class="notice">Seule exception à cette astuce : <span class="es">ser</span> (eres → es, son).</p>
+
+  <h3>C · Les 1re et 2e personnes du pluriel sont régulières, sauf…</h3>
+  <p><b>nosotros</b> et <b>vosotros</b> se forment sur le radical de l'infinitif, même quand le verbe est irrégulier ailleurs : <span class="es">tener → tenemos, tenéis</span> ; <span class="es">venir → venimos, venís</span> ; <span class="es">decir → decimos, decís</span> ; <span class="es">querer → queremos, queréis</span>.</p>
+  <p><b>Sauf</b> : <span class="es">ser → somos, sois</span> ; <span class="es">ir → vamos, vais</span> ; (et <span class="es">haber → hemos</span>).</p>
+  <div class="trap box"><div class="box-t">Piège · pas d'accent sur les monosyllabes</div>
+    <p><span class="es">sois</span> (ser), <span class="es">vais</span> (ir), <span class="es">dais</span> (dar), <span class="es">veis</span> (ver) : <b>pas d'accent</b> à vosotros, car ce sont des mots d'une seule syllabe. Mais <span class="es">estáis</span>, <span class="es">tenéis</span>, <span class="es">hacéis</span> en ont un.</p></div>
+
+  <h3>Tableaux complets</h3>
+  <p>En rouge : les formes irrégulières.</p>
+  <div class="row" style="margin-bottom:8px"><label for="irr-sel">Verbe :</label><select id="irr-sel"></select></div>
+  <div class="tw" style="max-width:520px"><table class="conj" id="irr-one"></table></div>
+  <div class="tw"><table class="conj" id="irr-all"></table></div>
+
+  <div class="trap box"><div class="box-t">Pièges des exercices 2.3</div>
+    <ul>
+      <li><b>« Nous avons »</b> : possession = <span class="es">tenemos</span> (tener) ; auxiliaire = <span class="es">hemos</span> (haber). Le syllabus distingue les deux (h et q de l'exercice 1).</li>
+      <li><b>« Vous êtes »</b> : vosotros = <span class="es">sois</span> ; usted = <span class="es">es</span> ; ustedes = <span class="es">son</span>.</li>
+      <li><span class="es">sé</span> (je sais) prend un accent ; <span class="es">se</span> sans accent est le pronom de <span class="es">se llama</span>.</li>
+      <li><span class="es">llamarse</span> est <b>régulier</b> mais pronominal : <span class="es">me llamo, te llamas, se llama, nos llamamos, os llamáis, se llaman</span>. « Te llamas » → « <b>me</b> llamo » (exercice 3). Pareil : <span class="es">te aburres → me aburro</span>.</li>
+      <li><span class="es">proponer</span> se conjugue comme <span class="es">poner</span> : <span class="es">propongo</span>. <span class="es">producir</span> comme <span class="es">conducir</span> : <span class="es">produzco</span>.</li>
+    </ul></div>
+
+  <h2 id="l2-acc"><span class="num">2.4</span>Les accents</h2>
+  <p>Chaque mot espagnol a une syllabe <b>plus appuyée</b> (accent tonique). Trois règles disent laquelle :</p>
+  <div class="tw"><table>
+    <tr><th>Dernière lettre = <b>voyelle, n, s</b></th><th>Dernière lettre = <b>consonne ≠ n, s</b></th><th>Accent graphique <b>visible</b></th></tr>
+    <tr><td><b>Avant-dernière</b> syllabe appuyée</td><td><b>Dernière</b> syllabe appuyée</td><td>La syllabe <b>qui porte l'accent</b> est appuyée</td></tr>
+    <tr><td>prim<span class="st">e</span>ra · peq<span class="st">ue</span>ño · <span class="st">e</span>res · me ll<span class="st">a</span>mo · ll<span class="st">e</span>gan · m<span class="st">e</span>ses · p<span class="st">ue</span>blo · v<span class="st">i</span>ves</td><td>españ<span class="st">o</span>l · Sam<span class="st">ue</span>l · Madr<span class="st">i</span>d · aprend<span class="st">e</span>r · habl<span class="st">a</span>r · viv<span class="st">i</span>r · cog<span class="st">e</span>r</td><td>d<span class="st">iá</span>logo · lecc<span class="st">ió</span>n · pr<span class="st">á</span>cticas · tamb<span class="st">ié</span>n</td></tr>
+  </table></div>
+  <div class="rule box"><div class="box-t">Comment s'en servir</div>
+    <ol>
+      <li>Le mot a un accent écrit ? On appuie là. Fini.</li>
+      <li>Sinon, regarde la dernière lettre : voyelle, <b>n</b> ou <b>s</b> → avant-dernière syllabe ; autre consonne (l, r, d, z…) → dernière syllabe.</li>
+      <li>Une diphtongue compte pour <b>une seule</b> syllabe (Ve-ne-<span class="st">zue</span>-la, Eu-<span class="st">ro</span>-pa).</li>
+    </ol>
+    <p>Dans l'autre sens : un mot <b>prend un accent écrit</b> quand il ne suit pas les deux premières règles. <span class="es">lección</span> finit par n, il « devrait » être appuyé sur lec- ; comme on appuie sur -ción, on écrit l'accent.</p></div>
+  <h3>Además… (cours)</h3>
+  <div class="rule box"><div class="box-t">Interrogatifs et exclamatifs</div>
+    <p>Les <b>mots interrogatifs et exclamatifs portent toujours l'accent graphique</b> :</p>
+    <p><span class="es">¿Qué tal? · ¿Cómo estás? · ¿Cuánto vale? · ¿Quién llama? · ¿Cuándo vienes? · ¡Qué guapa!</span> (et <span class="es">¿Dónde…?</span>, <span class="es">¿De dónde eres?</span>)</p>
+    <p class="fr">Sans accent, <span class="es">que</span> = que / qui (relatif) : <span class="es-i">una chica que es de Madrid</span>.</p></div>
+  <div class="rule box"><div class="box-t">Accent qui différencie deux mots</div>
+    <div class="tw"><table>
+      <tr><th>Avec accent</th><th>Sans accent</th></tr>
+      <tr><td><span class="es">tú</span> = toi, tu (pronom)</td><td><span class="es">tu</span> = ton, ta</td></tr>
+      <tr><td><span class="es">sí</span> = oui</td><td><span class="es">si</span> = si</td></tr>
+      <tr><td><span class="es">él</span> = il, lui</td><td><span class="es">el</span> = le</td></tr>
+      <tr><td><span class="es">qué, dónde…</span> (question)</td><td><span class="es">que, donde</span> (relatif)</td></tr>
+      <tr><td><span class="es">sé</span> = je sais</td><td><span class="es">se</span> = pronom (se llama)</td></tr>
+    </table></div></div>
+  <div class="trap box"><div class="box-t">Piège · l'accent bouge au pluriel</div>
+    <p>Ajouter -es au pluriel ajoute une syllabe, donc la règle change : <span class="es">francés → franceses</span>, <span class="es">inglés → ingleses</span>, <span class="es">alemán → alemanes</span>, <span class="es">lección → lecciones</span> : <b>l'accent écrit disparaît</b>. Exercice 2.5.5 k : <span class="es-i">(Nosotros) somos ingleses</span>.</p></div>
+  <p><a href="#ejercicios">→ Exercices 2.2 à 2.5</a></p>
+</section>
+
+<!-- ================= FAIRE DES PHRASES ================= -->
+<section class="view" id="v-frases" hidden>
+  <div class="eyebrow">Construire</div>
+  <h1>Faire des phrases avec les leçons 1-2</h1>
+  <p class="lede">Tout ce qu'il faut pour construire des phrases simples avec ce que tu as vu en leçons 1 et 2.</p>
+
+  <h2>1 · L'ordre de base</h2>
+  <div class="rule box"><div class="box-t">Structure</div>
+    <p><b>(sujet) + (no) + verbe conjugué + compléments</b></p>
+    <ul>
+      <li><span class="es-i">Samuel vive en un pueblo pequeño de Francia.</span></li>
+      <li><span class="es-i">Trabajo en una empresa.</span> (pas de « yo » : la terminaison -o suffit)</li>
+      <li><span class="es-i">Comparto un piso con amigos.</span></li>
+    </ul></div>
+
+  <h2>2 · La négation</h2>
+  <p><b>no</b> se place juste <b>avant le verbe</b>. Pas de deuxième mot comme le « pas » français.</p>
+  <ul>
+    <li><span class="es-i">No entiendo.</span> = Je ne comprends pas.</li>
+    <li><span class="es-i">Yo no soy española.</span> = Moi, je ne suis pas espagnole.</li>
+    <li><span class="es-i">Usted no toma café.</span> · <span class="es-i">No hablas.</span></li>
+    <li><span class="es-i">No entiendo nada.</span> = Je ne comprends rien.</li>
+  </ul>
+  <p>Réponse courte : <span class="es-i">¿Aprendes el alemán? — No.</span> / <span class="es-i">— Sí.</span></p>
+
+  <h2>3 · Poser une question</h2>
+  <ul>
+    <li><b>¿ … ?</b> et <b>¡ … !</b> : signe à l'envers <b>au début</b>, à l'endroit à la fin.</li>
+    <li><b>Pas d'inversion</b> sujet-verbe : la phrase affirmative + l'intonation suffit. <span class="es-i">¿Hablas español?</span> · <span class="es-i">¿Vives en el centro?</span></li>
+    <li>Avec un mot interrogatif (toujours accentué) en tête :</li>
+  </ul>
+  <div class="tw"><table>
+    <tr><th>Mot</th><th>Sens</th><th>Exemple</th></tr>
+    <tr><td class="es">¿Qué…?</td><td>Que, quoi ?</td><td class="es">¿Qué haces en España? · ¿Qué idioma hablan?</td></tr>
+    <tr><td class="es">¿Dónde…?</td><td>Où ?</td><td class="es">¿Dónde viven estas personas?</td></tr>
+    <tr><td class="es">¿De dónde…?</td><td>D'où ?</td><td class="es">¿De dónde eres?</td></tr>
+    <tr><td class="es">¿Adónde…?</td><td>Où (direction, avec ir) ?</td><td class="es">¿Adónde van?</td></tr>
+    <tr><td class="es">¿Cómo…?</td><td>Comment ?</td><td class="es">¿Cómo estás?</td></tr>
+    <tr><td class="es">¿Cuánto…?</td><td>Combien ?</td><td class="es">¿Cuánto vale?</td></tr>
+    <tr><td class="es">¿Quién…?</td><td>Qui ?</td><td class="es">¿Quién llama?</td></tr>
+    <tr><td class="es">¿Cuándo…?</td><td>Quand ?</td><td class="es">¿Cuándo vienes?</td></tr>
+  </table></div>
+  <div class="trap box"><div class="box-t">dónde ou adónde ?</div>
+    <p>Le syllabus (exercice 1.5.b) oppose <span class="es">¿Dónde viven?</span> (où <b>habitent</b>-ils, sans mouvement) et <span class="es">¿Adónde van?</span> (où <b>vont</b>-ils, = a + dónde, avec mouvement, comme <span class="es">ir a</span>).</p></div>
+
+  <h2>4 · Les prépositions des leçons 1-2</h2>
+  <div class="tw"><table>
+    <tr><th>Tournure</th><th>Sens</th><th>Exemple</th></tr>
+    <tr><td class="es">vivir en + lieu</td><td>habiter à / en / au</td><td class="es">Vivo en México. Vivís en Portugal.</td></tr>
+    <tr><td class="es">ir a + lieu</td><td>aller à / en / au</td><td class="es">Va a España. Va a Japón.</td></tr>
+    <tr><td class="es">llegar a + lieu</td><td>arriver à</td><td class="es">Llega a Madrid. Llegan a Pisa.</td></tr>
+    <tr><td class="es">ir a + infinitif</td><td>aller faire (futur proche)</td><td class="es">Voy a estar seis meses aquí.</td></tr>
+    <tr><td class="es">para + infinitif</td><td>pour (but)</td><td class="es">Va a España para trabajar.</td></tr>
+    <tr><td class="es">ser de + lieu</td><td>être de, venir de</td><td class="es">Es de Madrid. ¿De dónde eres?</td></tr>
+    <tr><td class="es">venir de + lieu</td><td>venir de</td><td class="es">Vengo de Alemania.</td></tr>
+    <tr><td class="es">en + moyen de transport</td><td>en</td><td class="es">Viajas en avión. Yo, en tren.</td></tr>
+    <tr><td class="es">en + langue</td><td>en</td><td class="es">Escribes en francés. Contesta en chino.</td></tr>
+    <tr><td class="es">con / sin</td><td>avec / sans</td><td class="es">Habla con una chica. Comparto un piso con amigos.</td></tr>
+    <tr><td class="es">de (appartenance / origine)</td><td>de</td><td class="es">un pueblo de Francia, una tienda de ropa</td></tr>
+  </table></div>
+  <div class="trap box"><div class="box-t">« à », « en », « au » devant un pays ou une ville</div>
+    <p>En français on dit à Madrid, <b>en</b> Espagne, <b>au</b> Portugal. En espagnol, pas d'article devant le pays et c'est <b>le verbe</b> qui décide : <span class="es">en</span> sans mouvement (vivir), <span class="es">a</span> avec mouvement (ir, llegar). <span class="es-i">Vivís en Portugal · Va a Japón · Llegan a Valencia</span>.</p></div>
+
+  <h2>5 · Se présenter (modèle à réciter)</h2>
+  <div class="dialog" id="presen"></div>
+  <h3>Les questions qu'on va te poser</h3>
+  <div class="tw"><table>
+    <tr><th>Question</th><th>Réponse type</th></tr>
+    <tr><td class="es">¿Cómo te llamas?</td><td class="es">Me llamo…</td></tr>
+    <tr><td class="es">¿De dónde eres?</td><td class="es">Soy belga / francés… · Soy de Lieja.</td></tr>
+    <tr><td class="es">¿Dónde vives?</td><td class="es">Vivo en…</td></tr>
+    <tr><td class="es">¿Qué haces?</td><td class="es">Soy estudiante. Estudio en…</td></tr>
+    <tr><td class="es">¿Hablas español? / ¿Qué idioma hablas?</td><td class="es">Sí, hablo español un poco. Hablo francés.</td></tr>
+    <tr><td class="es">¿Qué tal?</td><td class="es">Muy bien, gracias.</td></tr>
+    <tr><td class="es">¿Cómo se escribe?</td><td>On épelle sans article : <span class="es">ese, a, eme, u, e, ele</span></td></tr>
+  </table></div>
+  <p class="notice"><span class="es">belga</span> (belge) apparaît dans le vocabulaire de la leçon 3 de ton syllabus.</p>
+
+  <h2>6 · Exercice : remets les mots dans l'ordre</h2>
+  <div class="drill" id="order"></div>
+</section>
+
+<!-- ================= PIÈGES ================= -->
+<section class="view" id="v-pieges" hidden>
+  <div class="eyebrow">Ne pas tomber dedans</div>
+  <h1>Tous les pièges des leçons 1-2</h1>
+  <p class="lede">Classés par thème. Lis-les juste avant le cours, c'est là-dessus que les autres vont se tromper.</p>
+  <div id="traps"></div>
+</section>
+
+<!-- ================= SYNTHÈSE ================= -->
+<section class="view" id="v-sintesis" hidden>
+  <div class="eyebrow">Fiche</div>
+  <h1>Synthèse des leçons 1-2</h1>
+  <p class="lede">Tout sur une page. Si tu sais refaire cette fiche de mémoire, tu maîtrises les deux leçons.</p>
+  <div class="grid2">
+    <div class="card"><h4>Prononciation</h4>
+      <ul>
+        <li>e = è · u = ou · jamais de nasale</li>
+        <li>H muet · V = B · S = ss · LL = y · Ñ = gn</li>
+        <li>CE, CI, Z = th (s en Am. latine)</li>
+        <li>GE, GI, J = jota (raclé)</li>
+        <li>R doux ; R initial et RR roulés</li>
+        <li>CH = tch · X = ks (México = Méjico)</li>
+        <li>QUE/QUI, GUE/GUI : u muet · GÜE/GÜI : u prononcé</li>
+        <li>Doubles : C R L N seulement (CaRoLiNa)</li>
+      </ul></div>
+    <div class="card"><h4>Diphtongues</h4>
+      <ul>
+        <li>Fortes : a e o · Faibles : u i</li>
+        <li>faible + forte ou faible + faible = 1 syllabe</li>
+        <li>forte + forte = 2 syllabes (Bil-ba-o)</li>
+        <li>í / ú accentué = 2 syllabes (Ma-rí-a, Rí-o)</li>
+        <li>voyelle + y final = diphtongue (Uruguay)</li>
+      </ul></div>
+    <div class="card"><h4>Équivalences graphiques</h4>
+      <p class="mono">CA CO CU QUE QUI<br>GA GO GU GUE GUI<br>GUA GUO – GÜE GÜI<br>JA JO JU GE GI<br>ZA ZO ZU CE CI</p>
+      <p>coger → cojo · luz → luces · chico → chiquito</p></div>
+    <div class="card"><h4>Articles</h4>
+      <ul><li>el / la / los / las</li><li>un / una / Φ (pas de « des »)</li><li>a + el = <b>al</b> · de + el = <b>del</b></li><li>en el, a la, de la : pas de contraction</li></ul></div>
+    <div class="card"><h4>Présent régulier</h4>
+      <div class="tw"><table class="conj"><tr><th></th><th>-AR</th><th>-ER</th><th>-IR</th></tr>
+      <tr><td class="p">yo</td><td>-o</td><td>-o</td><td>-o</td></tr>
+      <tr><td class="p">tú</td><td>-as</td><td>-es</td><td>-es</td></tr>
+      <tr><td class="p">él</td><td>-a</td><td>-e</td><td>-e</td></tr>
+      <tr><td class="p">nos.</td><td>-amos</td><td>-emos</td><td>-imos</td></tr>
+      <tr><td class="p">vos.</td><td>-áis</td><td>-éis</td><td>-ís</td></tr>
+      <tr><td class="p">ellos</td><td>-an</td><td>-en</td><td>-en</td></tr></table></div></div>
+    <div class="card"><h4>Pronoms sujets</h4>
+      <ul><li>yo · tú · él/ella/usted</li><li>nosotros/as · vosotros/as · ellos/ellas/ustedes</li><li>Omis sauf insistance</li><li>usted(es) = verbe à la 3e personne</li><li>VOUS = vosotros / usted / ustedes</li></ul></div>
+    <div class="card"><h4>Irréguliers en yo</h4>
+      <ul><li><b>-oy</b> : soy, estoy, voy, doy</li><li><b>-go</b> : hago, pongo, salgo, valgo, traigo · tengo, vengo, digo</li><li><b>-zco</b> : conozco, conduzco, produzco</li><li><b>autres</b> : sé, veo, he</li></ul></div>
+    <div class="card"><h4>Irréguliers complets à savoir</h4>
+      <p class="mono" style="font-size:.85rem">ser : soy eres es somos sois son<br>estar : estoy estás está estamos estáis están<br>ir : voy vas va vamos vais van<br>tener : tengo tienes tiene tenemos tenéis tienen<br>venir : vengo vienes viene venimos venís vienen<br>decir : digo dices dice decimos decís dicen<br>haber : he has ha hemos habéis han</p></div>
+    <div class="card"><h4>Accent tonique</h4>
+      <ul><li>Voyelle, n, s → avant-dernière</li><li>Autre consonne → dernière</li><li>Sinon : accent écrit</li><li>Interrogatifs/exclamatifs : toujours accent</li><li>tú/tu · sí/si · él/el · sé/se</li></ul></div>
+    <div class="card"><h4>Phrases</h4>
+      <ul><li>no + verbe</li><li>¿…? ¡…! au début, pas d'inversion</li><li>vivir <b>en</b> · ir <b>a</b> · llegar <b>a</b></li><li>ir a + inf. = futur proche</li><li>para + inf. = pour</li><li>adjectif après le nom</li></ul></div>
+    <div class="card"><h4>Salutations</h4>
+      <ul><li>hola · buenos días · buenas tardes (15-18h) · buenas noches · buenas</li><li>¿qué tal? — (muy) bien / mal</li><li>gracias — de nada · perdón · por favor · vale</li><li>adiós · hasta luego · hasta mañana</li></ul></div>
+    <div class="card"><h4>Calendrier</h4>
+      <p>lunes, martes, miércoles, jueves, viernes, sábado, domingo</p>
+      <p>enero, febrero, marzo, abril, mayo, junio, julio, agosto, septiembre, octubre, noviembre, diciembre</p>
+      <p class="notice">minuscule · el lunes = lundi</p></div>
+  </div>
+</section>
+
+<!-- ================= ENTRAÎNEMENT ================= -->
+<section class="view" id="v-practica" hidden>
+  <div class="eyebrow">S'entraîner</div>
+  <h1>Entraînement</h1>
+  <p class="lede">Questions générées à l'infini à partir du contenu des leçons 1-2. Tape tes réponses avec les accents (sur clavier AZERTY : touches mortes ou copie depuis la barre ci-dessous).</p>
+  <div class="row" style="margin:6px 0 14px"><span class="notice">Insérer :</span><span id="kbd" class="row"></span></div>
+  <div class="chips"><a href="#d-conj">Conjugaison</a><a href="#d-flash">Vocabulaire</a><a href="#d-gen">Genre</a><a href="#d-acc">Accent tonique</a><a href="#d-dict">Dictée</a><a href="#d-vous">Les 3 « vous »</a><a href="#d-art">Contractions</a></div>
+
+  <h2 id="d-conj">Conjugaison au présent</h2>
+  <div class="drill">
+    <div class="row"><label for="cj-set">Verbes :</label>
+      <select id="cj-set"><option value="reg">Réguliers (leçon 1)</option><option value="irr">Irréguliers (leçon 2)</option><option value="all" selected>Tous</option></select>
+      <span class="meta score" id="cj-score"></span></div>
+    <div class="meta" id="cj-meta" style="margin-top:10px"></div>
+    <div class="big" id="cj-q"></div>
+    <div class="row"><input type="text" id="cj-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ta réponse"><button class="pri" id="cj-ok">Vérifier</button><button id="cj-next">Suivant</button></div>
+    <p id="cj-fb"></p>
+  </div>
+
+  <h2 id="d-flash">Cartes de vocabulaire</h2>
+  <div class="drill">
+    <div class="row">
+      <label for="fl-set">Liste :</label><select id="fl-set"><option value="1">Leçon 1</option><option value="2">Leçon 2</option><option value="all">Les deux</option></select>
+      <label for="fl-dir">Sens :</label><select id="fl-dir"><option value="fe">Français → Espagnol</option><option value="ef">Espagnol → Français</option></select>
+    </div>
+    <div class="flash" id="fl-card" tabindex="0" role="button" aria-label="Retourner la carte"><div class="f1" id="fl-a"></div><div class="f2" id="fl-b"></div></div>
+    <div class="row"><button id="fl-show">Retourner</button><button class="pri" id="fl-know">Je savais</button><button id="fl-no">À revoir</button><span class="meta score" id="fl-score"></span></div>
+  </div>
+
+  <h2 id="d-gen">Masculin ou féminin ?</h2>
+  <div class="drill">
+    <div class="big" id="gn-q"></div>
+    <div class="row"><button id="gn-el">el</button><button id="gn-la">la</button><button id="gn-both">el / la (les deux)</button><span class="meta score" id="gn-score"></span></div>
+    <p id="gn-fb"></p>
+  </div>
+
+  <h2 id="d-acc">Où est l'accent tonique ?</h2>
+  <div class="drill">
+    <p class="meta">Clique sur la syllabe appuyée. Les mots viennent du syllabus (exemples 2.4, exercices 2.5.1 et 2.5.4).</p>
+    <div class="syls" id="ac-syl"></div>
+    <p id="ac-fb"></p>
+    <div class="row"><button id="ac-next">Mot suivant</button><span class="meta score" id="ac-score"></span></div>
+  </div>
+
+  <h2 id="d-dict">Dictée audio</h2>
+  <div class="drill">
+    <p class="meta">Écoute et écris le mot (prononciation de la leçon 1 : villes, pays, vocabulaire). Nécessite une voix espagnole dans ton navigateur.</p>
+    <div class="row"><button class="pri" id="dc-play">Écouter</button><button id="dc-slow">Écouter lentement</button></div>
+    <div class="row" style="margin-top:10px"><input type="text" id="dc-in" autocomplete="off" spellcheck="false" aria-label="Mot entendu"><button id="dc-ok">Vérifier</button><button id="dc-next">Suivant</button><span class="meta score" id="dc-score"></span></div>
+    <p id="dc-fb"></p>
+    <p class="notice" id="dc-warn" hidden>Aucune voix de synthèse disponible ici : la dictée ne peut pas fonctionner dans ce navigateur.</p>
+  </div>
+
+  <h2 id="d-vous">Les 3 « vous »</h2>
+  <div class="drill">
+    <div class="meta" id="vs-meta"></div>
+    <div class="big" id="vs-q"></div>
+    <div class="row"><input type="text" id="vs-in" autocomplete="off" spellcheck="false" aria-label="Verbe conjugué"><button class="pri" id="vs-ok">Vérifier</button><button id="vs-next">Suivant</button><span class="meta score" id="vs-score"></span></div>
+    <p id="vs-fb"></p>
+  </div>
+
+  <h2 id="d-art">Contractions et articles</h2>
+  <div class="drill">
+    <div class="big" id="ar-q"></div>
+    <div class="row" id="ar-opts"></div>
+    <p id="ar-fb"></p>
+    <span class="meta score" id="ar-score"></span>
+  </div>
+</section>
+
+<!-- ================= EXERCICES ================= -->
+<section class="view" id="v-ejercicios" hidden>
+  <div class="eyebrow">Syllabus</div>
+  <h1>Tous les exercices du cours, corrigés</h1>
+  <p class="lede">Même numérotation que ton syllabus. Remplis, clique sur « Vérifier ». Accent oublié = signalé en jaune. Le pronom sujet est accepté s'il est ajouté.</p>
+  <div class="chips">
+    <a href="#e15a">1.5.a</a><a href="#e15b">1.5.b</a><a href="#e15c">1.5.c</a><a href="#e15d">1.5.d</a><a href="#e15e">1.5.e</a><a href="#e15f">1.5.f</a><a href="#e15g">1.5.g</a>
+    <a href="#e22">2.2</a><a href="#e23">2.3</a><a href="#e25">2.5</a>
+  </div>
+
+  <h2 id="e15a">1.5 · Exercices récapitulatifs (leçon 1)</h2>
+  <div class="ex">
+    <h3>a. Conjuguer (yo, tú, él, nosotros, vosotros, ellos)</h3>
+    <p class="consigne">Les 30 verbes du tableau. Choisis un verbe, remplis les 6 formes.</p>
+    <div class="row"><select id="t30-sel" aria-label="Verbe du tableau"></select><button id="t30-rand">Au hasard</button></div>
+    <div id="t30-form" style="margin-top:10px"></div>
+    <div class="ex-actions"><button class="pri" id="t30-chk">Vérifier</button><button id="t30-sol">Correction</button><button id="t30-all">Afficher le tableau corrigé complet</button></div>
+    <div class="tw" id="t30-full" hidden><table class="conj" id="t30-table"></table></div>
+  </div>
+  <div id="exos"></div>
+</section>
+
+</main>
+
+<script>
+"use strict";
+/* ---------- utilitaires ---------- */
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const store = {
+  get(k, d){ try{ const v = localStorage.getItem("es12:"+k); return v===null ? d : JSON.parse(v);}catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem("es12:"+k, JSON.stringify(v)); }catch(e){} }
+};
+const rnd = a => a[Math.floor(Math.random()*a.length)];
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+
+/* ---------- voix ---------- */
+let esVoice = null;
+function pickVoice(){
+  try{
+    const vs = speechSynthesis.getVoices();
+    esVoice = vs.find(v => /^es[-_]ES/i.test(v.lang)) || vs.find(v => /^es/i.test(v.lang)) || null;
+  }catch(e){}
+}
+try{ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }catch(e){}
+function say(t, rate){
+  try{
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = "es-ES"; if(esVoice) u.voice = esVoice; u.rate = rate || 0.9;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  }catch(e){}
+}
+const SPK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const sayBtn = t => `<button class="say" data-say="${esc(t)}" aria-label="Écouter ${esc(t)}">${SPK}</button>`;
+document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if(b){ say(b.dataset.say); } });
+const clean = s => s.replace(/\(.*?\)/g,"").replace(/[¿?¡!]/g,"").split(/ > | \/ /)[0].trim();
+
+/* ---------- onglets ---------- */
+const VIEWS = ["inicio","l1","l2","frases","pieges","sintesis","practica","ejercicios"];
+const anchorView = {};
+function route(){
+  let h = (location.hash||"").slice(1);
+  let v = VIEWS.includes(h) ? h : (anchorView[h] || null);
+  if(!v){ const el = h && document.getElementById(h); v = el ? (el.closest(".view")||{}).id?.slice(2) : "inicio"; }
+  if(!VIEWS.includes(v)) v = "inicio";
+  VIEWS.forEach(x => { $("#v-"+x).hidden = x!==v; });
+  $$("#tabs a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href")==="#"+v ? "page" : "false"));
+  if(VIEWS.includes(h)) window.scrollTo(0,0);
+  else if(h){ const el = document.getElementById(h); if(el) setTimeout(()=>el.scrollIntoView({block:"start"}),0); }
+  const t = $('#tabs a[aria-current="page"]'); if(t) t.scrollIntoView({inline:"nearest",block:"nearest"});
+  store.set("view", v);
+}
+window.addEventListener("hashchange", route);
+
+/* ---------- données : dialogues ---------- */
+const DIA1 = [
+  ["", "Samuel vive en un pueblo pequeño de Francia. Va a España para trabajar en una empresa. Llega a Madrid. Coge un taxi.", "Samuel habite dans un petit village de France. Il va en Espagne pour travailler dans une entreprise. Il arrive à Madrid. Il prend un taxi."],
+  ["Samuel", "Hola, buenos días.", "Bonjour (salut), bonjour."],
+  ["El taxista contesta", "Buenas.", "Le chauffeur de taxi répond : Bonjour."],
+  ["Samuel", "Al centro, por favor.", "Au centre, s'il vous plaît."],
+  ["El taxista", "Sí, vale.", "Oui, d'accord."]
+];
+const DIA2 = [
+  ["", "Samuel busca un albergue. En la calle, habla con una chica que es de Madrid.", "Samuel cherche une auberge. Dans la rue, il parle avec une jeune fille qui est de Madrid."],
+  ["Alicia", "¿De dónde eres?", "D'où es-tu ?"],
+  ["Samuel", "Soy francés. Me llamo Samuel. ¿Y tú?", "Je suis français. Je m'appelle Samuel. Et toi ?"],
+  ["Alicia", "Alicia. ¿Qué haces en España?", "Alicia. Qu'est-ce que tu fais en Espagne ?"],
+  ["Samuel", "Trabajo en una empresa. Voy a estar seis meses aquí. Y tú, ¿eres estudiante?", "Je travaille dans une entreprise. Je vais rester (être) six mois ici. Et toi, tu es étudiante ?"],
+  ["Alicia", "Sí, y también trabajo en una tienda de ropa.", "Oui, et je travaille aussi dans un magasin de vêtements."],
+  ["Samuel", "¿Vives en el centro?", "Tu habites dans le centre ?"],
+  ["Alicia", "Sí, comparto un piso con amigos. El jueves hacemos una fiesta. ¿Quieres venir?", "Oui, je partage un appartement avec des amis. Jeudi, on fait une fête. Tu veux venir ?"]
+];
+const PRESEN = [
+  ["", "Hola, buenos días. Me llamo Samuel.", "Bonjour. Je m'appelle Samuel."],
+  ["", "Soy francés. Soy de un pueblo pequeño de Francia.", "Je suis français. Je suis d'un petit village de France."],
+  ["", "Vivo en Madrid, en un barrio del centro.", "J'habite à Madrid, dans un quartier du centre."],
+  ["", "Comparto un piso con amigos.", "Je partage un appartement avec des amis."],
+  ["", "Trabajo en una empresa y estudio español.", "Je travaille dans une entreprise et j'étudie l'espagnol."],
+  ["", "Hablo francés y aprendo el español.", "Je parle français et j'apprends l'espagnol."],
+  ["", "Mi nombre se escribe: ese, a, eme, u, e, ele.", "Mon prénom s'écrit : S, A, M, U, E, L."]
+];
+function renderDialog(id, rows){
+  $(id).innerHTML = rows.map(([w,es,fr]) => `<div class="dl"><div class="t-es">${w?`<span class="who">${esc(w)} :</span>`:""}${w?"":"<i>"}${esc(es)}${w?"":"</i>"} ${sayBtn(es)}</div><div class="t-fr">${esc(fr)}</div></div>`).join("");
+}
+
+/* ---------- données : vocabulaire ---------- */
+// es | fr | v (verbe en gras dans le syllabus)
+const VOC1 = `primera|première
+la lección|la leçon
+el viaje|le voyage
+viaja > viajar|voyage > voyager|v
+España|l'Espagne
+vive > vivir en|vit > vivre à / en|v
+la vida|la vie
+en|dans
+el pueblo|le village
+pequeño|petit
+Francia|la France
+va > ir (a + lugar)|va > aller|v
+para|pour (but)
+trabaja > trabajar|travaille > travailler|v
+la empresa|l'entreprise
+llega > llegar|arrive > arriver
+coge > coger|prend > prendre
+el taxi|le taxi
+hola|bonjour
+buenos días|bonjour (matin – début d'après-midi)
+buenas tardes|bonjour (15-18h)
+buenas noches|bonsoir / bonne nuit
+el día|le jour
+la tarde|l'après-midi
+la noche|la nuit
+el taxista|le chauffeur de taxi
+contesta > contestar|répond > répondre|v
+pregunta > preguntar|demande > demander (poser une question)|v
+buenas|bonjour / bonsoir
+el centro|le centre
+por favor|s'il vous / te plaît
+sí|oui
+no|non
+vale|ok / d'accord
+gracias|merci
+de nada|de rien
+adiós|au revoir
+hasta luego|à plus tard
+hasta mañana|à demain
+¿qué tal?|ça va ?
+(muy) bien / mal|(très) bien / mal
+perdón|pardon
+perdonar|pardonner|v
+el apellido / los apellidos|le(s) nom(s) de famille
+el nombre|le prénom
+escribir|écrire|v
+hablar|parler|v
+aprender|apprendre|v
+el idioma / la lengua|la langue
+el francés|le français
+inglés|anglais
+alemán|allemand
+chino|chinois
+neerlandés|néerlandais
+árabe|arabe
+italiano|italien
+ruso|russe
+español (castellano)|espagnol
+catalán|catalan
+vasco|basque
+gallego|galicien
+(no) entiendo > entender|je (ne) comprends (pas) > comprendre|v`;
+const VOC2 = `la calle|la rue
+buscar|chercher|v
+el albergue|l'auberge
+habla > hablar|parle > parler|v
+con|avec
+una chica|une jeune fille
+que|que / qui
+es > ser|est > être|v
+dónde|où
+eres > ser|es > être|v
+me llamo > llamarse|je m'appelle > s'appeler|v
+soy > ser|suis > être|v
+francés|français
+y|et
+tú|toi
+qué|que (interrogatif)
+haces > hacer|fais > faire|v
+trabajo > trabajar|travaille > travailler|v
+la empresa|l'entreprise
+voy > ir|je vais > aller|v
+estar|être|v
+seis|six
+el mes|le mois
+aquí|ici
+la / el estudiante|l'étudiant·e
+también|aussi
+la tienda|le magasin
+la ropa|les vêtements
+vives > vivir|vis > vivre|v
+sí|oui
+comparto > compartir|partage > partager|v
+el piso|l'appartement / l'étage
+el amigo|l'ami
+el jueves|jeudi
+hacemos > hacer|faisons > faire|v
+la fiesta|la fête
+quieres > querer|veux > vouloir|v
+venir|venir|v
+un hotel|un hôtel
+sin|sans
+estudiar|étudier|v
+el vestido|la robe
+el día|le jour
+la semana|la semaine
+el lunes|lundi
+el martes|mardi
+el miércoles|mercredi
+el viernes|vendredi
+el sábado|samedi
+el domingo|dimanche
+el año|l'année
+enero|janvier
+febrero|février
+marzo|mars
+abril|avril
+mayo|mai
+junio|juin
+julio|juillet
+agosto|août
+septiembre|septembre
+octubre|octobre
+noviembre|novembre
+diciembre|décembre
+la dirección|l'adresse
+la casa|la maison
+el edificio|le bâtiment
+la planta|l'étage
+la planta baja|le rez-de-chaussée
+la izquierda|la gauche
+la derecha|la droite
+el barrio|le quartier
+el pueblo|le village
+la ciudad|la ville
+el teléfono|le téléphone
+la documentación|les documents, les papiers d'identité
+el DNI (documento nacional de identidad)|la carte d'identité
+el pasaporte|le passeport
+Alemania|l'Allemagne
+Bélgica|la Belgique
+Inglaterra|l'Angleterre
+Estados Unidos|les États-Unis
+Marruecos|le Maroc`;
+const parseVoc = s => s.split("\n").map(l => { const [es,fr,v] = l.split("|"); return {es, fr, v: v==="v"}; });
+const V1 = parseVoc(VOC1), V2 = parseVoc(VOC2);
+function renderVoc(tbl, list, filterId){
+  const draw = q => {
+    q = (q||"").toLowerCase();
+    const n = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+    const rows = list.filter(x => !q || n(x.es).includes(n(q)) || n(x.fr).includes(n(q)));
+    tbl.innerHTML = `<tr><th>Espagnol</th><th>Français</th></tr>` + rows.map(x =>
+      `<tr${x.v?' class="v"':""}><td>${esc(x.es)} ${sayBtn(clean(x.es))}</td><td>${esc(x.fr)}</td></tr>`).join("");
+  };
+  draw(""); $(filterId).addEventListener("input", e => draw(e.target.value));
+}
+
+/* ---------- alphabet ---------- */
+const ABC = [["A","a"],["B","be"],["C","ce"],["D","de"],["E","e"],["F","efe"],["G","ge"],["H","hache"],["I","i"],["J","jota"],["K","ka"],["L","ele"],["M","eme"],["N","ene"],["Ñ","eñe"],["O","o"],["P","pe"],["Q","cu"],["R","erre"],["S","ese"],["T","te"],["U","u"],["V","uve"],["W","uve doble"],["X","equis"],["Y","i griega"],["Z","zeta"]];
+const SPECIAL = new Set(["H","J","Ñ","Q","R","V","W","X","Y","Z"]);
+function spell(word){
+  const map = Object.fromEntries(ABC.map(([l,n]) => [l,n]));
+  const acc = {"Á":"A","É":"E","Í":"I","Ó":"O","Ú":"U","Ü":"U"};
+  const out = [];
+  for(const ch of word.toUpperCase()){
+    if(ch===" "){ out.push("·"); continue; }
+    if(ch==="-"){ out.push("guion"); continue; }
+    if(map[ch]) out.push(map[ch]);
+    else if(acc[ch]) out.push(map[acc[ch]] + (ch==="Ü" ? " (avec tréma)" : " (avec accent)"));
+    else if(ch==="Ç") out.push("ce (cédille, n'existe pas en espagnol)");
+    else if("ÈÊËÀÂÎÏÔÛ".includes(ch)){ const b = ch.normalize("NFD")[0]; out.push(map[b] + " (accent français)"); }
+  }
+  return out;
+}
+
+/* ---------- consonnes ---------- */
+const CONS = [
+  ["C","suivi d'un <b>e</b> ou d'un <b>i</b> : articulé comme le <b>th anglais</b> (ou comme un <b>s</b> en Amérique latine)","Bar<b>ce</b>lona, Valen<b>ci</b>a"],
+  ["CH","se prononce [tch]","<b>Ch</b>ile, Castilla la Man<b>ch</b>a"],
+  ["G","suivi de <b>e</b> ou <b>i</b> : comme la jota (J + a, o, u). Suivi de <b>uo, ua, üi, üe</b> : le u se prononce [gw]","Ar<b>ge</b>ntina, <b>Gi</b>braltar · <b>Gua</b>temala, Nicara<b>gua</b>, anti<b>guo</b>, bilin<b>güi</b>smo, bilin<b>güe</b>"],
+  ["J","son raclé du fond de la gorge (guttural). <b>!!</b> Distinguer le R (doux) de la jota (gutturale) : Guadalaja<b>r</b>a","<b>Ja</b>én, San <b>Jo</b>sé, <b>Ju</b>lio"],
+  ["LL","se prononce [y]","llegar a Sevi<b>ll</b>a, a Va<b>ll</b>adolid"],
+  ["Ñ","se prononce [ni / gn]. <b>!!</b> Les lettres <b>GN</b>, elles, sont prononcées toutes les deux (i<b>gn</b>orar = ig-norar)","La Coru<b>ñ</b>a, Espa<b>ñ</b>a"],
+  ["R","son doux (et non guttural). Mais le <b>R en début de mot</b>, ou le <b>RR à l'intérieur d'un mot</b>, est « roulé »","G<b>r</b>anada, Hondu<b>r</b>as, Alme<b>r</b>ía, Tene<b>r</b>ife · Costa <b>R</b>ica, <b>R</b>aúl, La <b>R</b>ioja, <b>R</b>osa, Nava<b>rr</b>a"],
+  ["S","toujours prononcé comme s'il y en avait deux en français (poi<b>ss</b>on, cou<b>ss</b>in), même entre deux voyelles = <b>s « fort »</b>","La Ca<b>s</b>a de papel, Bra<b>s</b>il, Lui<b>s</b>a"],
+  ["V","se confond avec la prononciation du <b>b</b>","Se<b>v</b>illa, El Sal<b>v</b>ador, Fuerte<b>v</b>entura"],
+  ["W","peu fréquent, se prononce pratiquement comme un « gw »","<b>W</b>ashington"],
+  ["X","se prononce [ks]. Mais <b>México</b> et <b>mexicano</b> se prononcent comme Méjico, mejicano (jota)","e<b>x</b>acto, e<b>x</b>istir"],
+  ["Z","se prononce comme le <b>th anglais</b> (idem C + e / i). Comme un <b>s</b> en Amérique latine","Ibi<b>z</b>a, Cádi<b>z</b>, Lan<b>z</b>arote"],
+  ["H","muet ! (consonne « comme en français », rappel)","<b>H</b>onduras, <b>h</b>ola, <b>h</b>ablar"]
+];
+
+/* ---------- conjugaison ---------- */
+const PERS = ["yo","tú","él / ella / usted","nosotros/as","vosotros/as","ellos / ellas / ustedes"];
+const PERS_S = ["yo","tú","él","nosotros","vosotros","ellos"];
+const END = {ar:["o","as","a","amos","áis","an"], er:["o","es","e","emos","éis","en"], ir:["o","es","e","imos","ís","en"]};
+const IRR = {
+  ser:["soy","eres","es","somos","sois","son"],
+  estar:["estoy","estás","está","estamos","estáis","están"],
+  ir:["voy","vas","va","vamos","vais","van"],
+  dar:["doy","das","da","damos","dais","dan"],
+  hacer:["hago","haces","hace","hacemos","hacéis","hacen"],
+  poner:["pongo","pones","pone","ponemos","ponéis","ponen"],
+  proponer:["propongo","propones","propone","proponemos","proponéis","proponen"],
+  salir:["salgo","sales","sale","salimos","salís","salen"],
+  valer:["valgo","vales","vale","valemos","valéis","valen"],
+  traer:["traigo","traes","trae","traemos","traéis","traen"],
+  tener:["tengo","tienes","tiene","tenemos","tenéis","tienen"],
+  venir:["vengo","vienes","viene","venimos","venís","vienen"],
+  decir:["digo","dices","dice","decimos","decís","dicen"],
+  conocer:["conozco","conoces","conoce","conocemos","conocéis","conocen"],
+  conducir:["conduzco","conduces","conduce","conducimos","conducís","conducen"],
+  producir:["produzco","produces","produce","producimos","producís","producen"],
+  saber:["sé","sabes","sabe","sabemos","sabéis","saben"],
+  ver:["veo","ves","ve","vemos","veis","ven"],
+  haber:["he","has","ha","hemos","habéis","han"],
+  querer:["quiero","quieres","quiere","queremos","queréis","quieren"],
+  entender:["entiendo","entiendes","entiende","entendemos","entendéis","entienden"],
+  coger:["cojo","coges","coge","cogemos","cogéis","cogen"],
+  prohibir:["prohíbo","prohíbes","prohíbe","prohibimos","prohibís","prohíben"]
+};
+const IRR_MEAN = {ser:"être",estar:"être",ir:"aller",dar:"donner",hacer:"faire",poner:"mettre",proponer:"proposer",salir:"sortir",valer:"valoir",traer:"apporter",tener:"avoir (posséder)",venir:"venir",decir:"dire",conocer:"connaître",conducir:"conduire",producir:"produire",saber:"savoir",ver:"voir",haber:"avoir (auxiliaire)",querer:"vouloir",entender:"comprendre",coger:"prendre",prohibir:"interdire"};
+const REFL = ["me","te","se","nos","os","se"];
+function regular(inf){ const t = inf.slice(-2), st = inf.slice(0,-2); return END[t].map(e => st+e); }
+function conj(inf){
+  let refl = false, base = inf;
+  if(inf.endsWith("se")){ refl = true; base = inf.slice(0,-2); }
+  const f = IRR[base] || regular(base);
+  return refl ? f.map((x,i) => REFL[i]+" "+x) : f;
+}
+function isIrrForm(inf, i){ const r = regular(inf); return IRR[inf] && IRR[inf][i] !== r[i]; }
+// verbes réguliers du syllabus (tableau 1.5.a + dialogues + exercices) avec sens
+const REG_MEAN = {coger:"prendre",prohibir:"interdire",estudiar:"étudier",suspender:"rater (un examen)",añadir:"ajouter",ganar:"gagner",abrir:"ouvrir",mandar:"envoyer / ordonner",llegar:"arriver",ordenar:"ranger / ordonner",perdonar:"pardonner",correr:"courir",tardar:"tarder, mettre du temps",vender:"vendre",compartir:"partager",aceptar:"accepter",imprimir:"imprimer",aprender:"apprendre",descubrir:"découvrir",desayunar:"prendre le petit-déjeuner",escribir:"écrire",intentar:"essayer",leer:"lire",ayudar:"aider",decidir:"décider",charlar:"bavarder",comer:"manger",subir:"monter",beber:"boire",vivir:"vivre, habiter",hablar:"parler",trabajar:"travailler",viajar:"voyager",contestar:"répondre",preguntar:"demander",buscar:"chercher",bailar:"danser",cenar:"dîner",tomar:"prendre (boisson, repas)",invitar:"inviter",fumar:"fumer",depender:"dépendre",cocinar:"cuisiner",escuchar:"écouter",aportar:"apporter, contribuer",llamarse:"s'appeler",aburrirse:"s'ennuyer"};
+const T30 = ["estudiar","suspender","añadir","ganar","abrir","mandar","llegar","coger","prohibir","ordenar","perdonar","correr","tardar","vender","compartir","aceptar","imprimir","aprender","descubrir","desayunar","escribir","intentar","leer","ayudar","decidir","charlar","comer","subir","beber","vivir"];
+const HORS0 = new Set(["suspender","añadir","ganar","abrir","mandar","ordenar","correr","tardar","vender","aceptar","imprimir","descubrir","desayunar","intentar","leer","ayudar","decidir","charlar","comer","subir","beber","bailar","cenar","tomar","invitar","fumar","depender","cocinar","escuchar","aportar","aburrirse","prohibir"]);
+const HORS = HORS0;
+
+function conjCell(inf, form, i){
+  if(IRR[inf.replace(/se$/,"")] ){ const b = inf.replace(/se$/,""); return isIrrForm(b,i) ? `<span class="irr">${esc(form)}</span>` : esc(form); }
+  const t = inf.replace(/se$/,"").slice(-2); const e = END[t][i];
+  return esc(form.slice(0, form.length-e.length)) + `<span class="end">${esc(e)}</span>`;
+}
+
+/* ---------- irrégularités 1re pers ---------- */
+const IRR1 = [
+  ["Terminaison en <b>-oy</b>", [["ser","soy","verbe irrégulier partout"],["estar","estoy","puis estás, está… (accents)"],["ir","voy","verbe irrégulier partout"],["dar","doy","puis das, da, damos, dais, dan"]]],
+  ["Terminaison en <b>-go</b>", [["hacer","hago","haces, hace…"],["poner","pongo","pones, pone… (proponer → propongo)"],["salir","salgo","sales, sale…"],["valer","valgo","vales, vale…"],["traer","traigo","traes, trae…"],["tener","tengo","+ tienes, tiene, tienen (voir B)"],["venir","vengo","+ vienes, viene, vienen (voir B)"],["decir","digo","+ dices, dice, dicen (voir B)"]]],
+  ["Terminaison en <b>-zco</b> (verbes en -cer et -cir)", [["conocer","conozco","conoces, conoce…"],["conducir","conduzco","conduces, conduce…"],["producir","produzco","produces, produce…"]]],
+  ["Autres cas", [["saber","sé","sabes, sabe… (accent pour distinguer de se)"],["ver","veo","ves, ve, vemos, veis, ven"],["haber","he","has, ha, hemos, habéis, han (auxiliaire)"],["coger","cojo","équivalence graphique (leçon 1)"]]]
+];
+
+/* ---------- pièges ---------- */
+const TRAPS = [
+ ["Prononciation", [
+  ["e et u", "<span class='es'>e</span> = [è], jamais muet (Tenerif<b>e</b> = té-né-ri-fé). <span class='es'>u</span> = [ou] (Cuba = « kouba »)."],
+  ["Jamais de nasale", "Honduras, Colombia, Alicante : on prononce la voyelle puis le m/n. Pas de « on », « an », « in » français."],
+  ["H muet", "<span class='es'>hola</span> = « ola », <span class='es'>hablar</span> = « ablar »."],
+  ["R doux vs jota", "Le R simple est doux (bout de la langue), la jota est raclée. Guadalaja<b>r</b>a contient les deux sons. R en début de mot et RR : roulés (<span class='es'>Rosa, Navarra</span>)."],
+  ["S toujours [ss]", "Même entre deux voyelles : <span class='es'>casa</span> = « cassa », <span class='es'>Brasil</span> = « brassil ». Jamais [z]."],
+  ["V = B", "<span class='es'>Sevilla</span> se prononce comme « Sebilla »."],
+  ["GN ≠ Ñ", "<span class='es'>España</span> : ñ = gn. Mais dans <span class='es'>ignorar</span> on prononce le g puis le n."],
+  ["U muet ou non", "<span class='es'>que, Quito, Guinea</span> : u muet. <span class='es'>Guatemala, antiguo, bilingüe</span> : u prononcé. Le tréma (ü) force la prononciation devant e, i."],
+  ["CC = deux sons", "<span class='es'>lección</span> = « lek-thion » : les deux c sont prononcés."],
+  ["México", "Le x de <span class='es'>México, mexicano</span> se prononce comme une jota. Ailleurs x = ks (<span class='es'>exacto</span>)."]
+ ]],
+ ["Orthographe", [
+  ["Pas de ff, ss, mm, pp", "Seules les lettres de <b>CaRoLiNa</b> se doublent (cc, rr, ll, nn)."],
+  ["ph, th, ch savants simplifiés", "<span class='es'>farmacia, teatro, catedral, alfabeto</span>."],
+  ["coger → cojo", "Équivalence graphique : on garde le son, on change la lettre. Pas « cogo »."],
+  ["luz → luces", "z devient c devant e."],
+  ["¿ ¡ au début", "Une question ou une exclamation s'ouvre par ¿ ou ¡ (exercice 1.5.d)."],
+  ["Minuscules", "Langues, nationalités, jours, mois : <span class='es'>francés, lunes, enero</span>. Les pays gardent la majuscule."],
+  ["Lettres féminines", "<span class='es'>una b, la eñe</span>. Et on épelle sans article."]
+ ]],
+ ["Articles et genre", [
+  ["Pas de « des »", "Φ : <span class='es'>Comparto un piso con amigos</span> = avec des amis."],
+  ["al et del obligatoires", "a + el = <b>al</b>, de + el = <b>del</b>. Pas « a el centro »."],
+  ["en el ne se contracte pas", "<span class='es'>¿Vives en el centro?</span> Pas de « enl »."],
+  ["a la, de la", "Jamais de contraction au féminin."],
+  ["Masculins en -a", "<span class='es'>el día, el idioma, el problema</span>."],
+  ["Féminin en -o", "<span class='es'>la foto</span>."],
+  ["-ista, -ante", "<span class='es'>el/la turista, el/la taxista, el/la estudiante</span> : même forme, article différent."],
+  ["Genre différent du français", "<span class='es'>la tarde</span> (l'après-midi, masc. en français)."]
+ ]],
+ ["Verbes", [
+  ["Pronom sujet omis", "« Je travaille » = <span class='es'>Trabajo</span>. « Yo trabajo » seulement pour insister (Moi, je…)."],
+  ["usted = 3e personne", "<span class='es'>¿Habla usted…?</span> / <span class='es'>Ustedes hablan</span>. Le piège le plus fréquent."],
+  ["« Vous » = 3 traductions", "vosotros/as (tutoiement pluriel), usted (vouvoiement singulier), ustedes (vouvoiement pluriel). Sans contexte, donne les trois."],
+  ["Accent à vosotros", "<span class='es'>habláis, bebéis, vivís</span>. Mais pas sur les monosyllabes : <span class='es'>sois, vais, dais, veis</span>."],
+  ["-ER vs -IR", "Seuls nosotros et vosotros changent : beb<b>emos</b>/viv<b>imos</b>, beb<b>éis</b>/viv<b>ís</b>."],
+  ["prohibir", "<span class='es'>prohíbo, prohíbes, prohíbe, prohíben</span> (accent sur le i)."],
+  ["Irrégulier en yo seulement", "<span class='es'>salgo</span> mais <span class='es'>sales, sale</span> ; <span class='es'>hago</span> mais <span class='es'>haces</span>. Ne pas propager l'irrégularité."],
+  ["tener, venir, decir : doubles irréguliers", "<span class='es'>tengo</span> (-go) + <span class='es'>tienes</span> (ie) ; <span class='es'>digo</span> + <span class='es'>dices</span>. Mais nosotros/vosotros réguliers : <span class='es'>tenemos, venimos, decimos</span>."],
+  ["tener vs haber", "Nous avons (possession) = <span class='es'>tenemos</span> ; nous avons (auxiliaire) = <span class='es'>hemos</span>."],
+  ["sé / se", "<span class='es'>sé</span> = je sais (accent) ; <span class='es'>se</span> = pronom (<span class='es'>se llama</span>)."],
+  ["Verbes pronominaux", "<span class='es'>me llamo, te llamas</span> ; passer de tu à je : <span class='es'>te aburres → me aburro</span>. Pas « yo llamo »."],
+  ["Deux verbes être", "<span class='es'>ser</span> : nationalité, origine, profession (soy francés, es de Madrid, eres estudiante). <span class='es'>estar</span> : le syllabus le traduit aussi par « être » (voy a estar seis meses aquí, ¿cómo estás?). Dans les exercices, le verbe à utiliser est indiqué."]
+ ]],
+ ["Prépositions et construction", [
+  ["llegar a", "On arrive <b>à</b> : <span class='es'>Llega a Madrid</span>. Jamais « llegar en »."],
+  ["vivir en / ir a", "Sans mouvement : en. Avec mouvement : a. <span class='es'>Vivo en México · Va a Japón</span>."],
+  ["« au Portugal »", "Pas d'article devant le pays : <span class='es'>en Portugal, a Japón, en España</span>."],
+  ["dónde / adónde", "<span class='es'>¿Dónde viven?</span> (lieu) · <span class='es'>¿Adónde van?</span> (direction)."],
+  ["ir a + infinitif", "= futur proche : <span class='es'>Voy a estar seis meses aquí</span>."],
+  ["Pas d'inversion dans les questions", "<span class='es'>¿Hablas español?</span>, pas « hablas tú español »."],
+  ["no avant le verbe, et c'est tout", "<span class='es'>No entiendo</span>. Pas de « pas »."],
+  ["Adjectif après le nom", "<span class='es'>un pueblo pequeño</span>."],
+  ["buscar + COD", "<span class='es'>Samuel busca un albergue</span>, sans préposition."]
+ ]],
+ ["Accents écrits", [
+  ["Interrogatifs", "<span class='es'>qué, cómo, dónde, cuándo, quién, cuánto</span> : toujours accentués dans les questions et exclamations."],
+  ["Mots qui changent de sens", "tú/tu, sí/si, él/el, sé/se."],
+  ["Pluriel", "francés → franceses, inglés → ingleses, alemán → alemanes, lección → lecciones : l'accent disparaît."],
+  ["Diphtongue cassée", "<span class='es'>Andalucía, Almería, río</span> : l'accent sur i/u sépare les voyelles en 2 syllabes."]
+ ]],
+ ["Faux amis et vocabulaire", [
+  ["la ropa", "= les vêtements. La robe = <span class='es'>el vestido</span>."],
+  ["el nombre / el apellido", "<span class='es'>nombre</span> = prénom ; <span class='es'>apellido</span> = nom de famille."],
+  ["contestar", "= répondre (pas contester)."],
+  ["coger / tomar", "<span class='es'>coger</span> un taxi, el tren ; <span class='es'>tomar</span> un café, un té (exercices)."],
+  ["el pueblo", "= le village (dans le syllabus)."],
+  ["el piso, la planta", "<span class='es'>piso</span> = appartement ou étage ; <span class='es'>planta</span> = étage ; <span class='es'>planta baja</span> = rez-de-chaussée."],
+  ["la dirección", "= l'adresse."],
+  ["suspender", "dans « suspender el examen » = <b>rater</b> l'examen (sens non donné dans le syllabus)."],
+  ["buenas noches", "= bonsoir <b>et</b> bonne nuit."],
+  ["bien >< mal", "Coquille du syllabus : il écrit « bien >< muy »."]
+ ]]
+];
+
+/* ---------- exercices du cours ---------- */
+// type: fill (réponses acceptées) ou open (correction seulement)
+const EXOS = [
+ {id:"e15b", t:"1.5.b · Faire des phrases", c:"¿Dónde viven estas personas? ¿Qué idioma hablan? ¿Adónde van? (Où habitent ces personnes ? Quelle langue parlent-elles ? Où vont-elles ?)", items:[
+   {q:"Sofía ___ México. ___. ___ París.", a:["Sofía vive en México. Habla español. Va a París."], n:"vivir <b>en</b> (lieu où l'on habite) · hablar + langue sans article · ir <b>a</b> (destination)."},
+   {q:"Yan ___ Pekín. ___. ___ Canadá.", a:["Yan vive en Pekín. Habla chino. Va a Canadá."]},
+   {q:"Ángela y Peter ___ Berlín. ___. ___ Bélgica.", a:["Ángela y Peter viven en Berlín. Hablan alemán. Van a Bélgica."], n:"Deux sujets → 3e personne du pluriel : viv<b>en</b>, habl<b>an</b>, v<b>an</b>."},
+   {q:"David y Vicky ___ Londres. ___. ___ Suiza.", a:["David y Vicky viven en Londres. Hablan inglés. Van a Suiza."]}
+ ]},
+ {id:"e15c", t:"1.5.c · Conjuguer", c:"Traduis la partie entre parenthèses.", items:[
+   {q:"(J'habite au) ___ México.", a:["Vivo en"], n:"Pas d'article devant le pays, et « habiter » → <b>en</b>."},
+   {q:"(Elle va au) ___ Japón.", a:["Va a","Ella va a"]},
+   {q:"(Tu prends un taxi à) ___ Nueva York.", a:["Coges un taxi a","Coges un taxi en"], n:"<b>cojo</b> n'apparaît qu'à yo ; à tú : coges. « a Nueva York » (direction) ; « en Nueva York » (sur place) est aussi possible selon le sens."},
+   {q:"(Vous habitez à) ___ Roma.", a:["Vivís en","Vive en","Viven en","Vosotros vivís en","Usted vive en","Ustedes viven en"], n:"3 réponses possibles : <b>vivís</b> (vosotros), <b>vive</b> (usted), <b>viven</b> (ustedes)."},
+   {q:"(Ils arrivent à) ___ Pisa.", a:["Llegan a","Ellos llegan a"], n:"llegar <b>a</b>."}
+ ]},
+ {id:"e15d", t:"1.5.d · Compléter le dialogue", c:"Note les signes ¿ ? et ¡ ! qui ouvrent questions et exclamations. Plusieurs réponses sont possibles.", open:true, items:[
+   {q:"Samuel: ¡Hola! · Una amiga (Elena): ¿ ___ ?", a:["¿Qué tal?"], n:"Réponse suivante : « Muy bien. » → la question est « ¿Qué tal? » (ça va ?)."},
+   {q:"E: ¿Hablas español? · S: ___, ___ un poco.", a:["Sí, hablo español un poco.","Sí, hablo un poco."], n:"Réponse à tú → yo : habl<b>o</b>."},
+   {q:"E: ¿Aprendes el alemán? · S: ___", a:["No.","Sí."], n:"Réponse courte : <b>No.</b> (ou Sí.)."},
+   {q:"E: ¡ ___ ! · S: ¡Hasta mañana!", a:["¡Adiós!","¡Hasta luego!","¡Hasta mañana!"], n:"Une formule pour se quitter."}
+ ]},
+ {id:"e15e", t:"1.5.e · Compléter et épeler", c:"Mi nombre es ___. Se escribe: … / Mi(s) apellido(s) es (son) ___. Se escribe(n): … — utilise l'outil d'épellation de la leçon 1.", open:true, items:[
+   {q:"Exemple : Mi nombre es Samuel. Se escribe:", a:["ese, a, eme, u, e, ele"], n:"Pas d'article quand on épelle."},
+   {q:"Exemple : Mis apellidos son Pérez Martín. Se escriben:", a:["pe, e (con acento), erre, e, zeta · eme, a, erre, te, i (con acento), ene"], n:"Deux noms de famille → <b>mis apellidos son</b>, <b>se escriben</b> (pluriel)."}
+ ]},
+ {id:"e15f", t:"1.5.f · ¿Masculino o femenino?", c:"Écris l'article défini (el / la).", items:[
+   {q:"___ diálogo", a:["el"]},{q:"___ pueblo", a:["el"]},{q:"___ amiga", a:["la"]},{q:"___ noche", a:["la"], n:"Féminin en -e, à apprendre."},{q:"___ tarde", a:["la"], n:"Féminin (masculin en français : l'après-midi)."},
+   {q:"___ foto", a:["la"], n:"Piège : féminin malgré le -o (la fotografía)."},{q:"___ problema", a:["el"], n:"Piège : masculin malgré le -a."},{q:"___ turista", a:["el","la","el / la","el/la","la / el","la/el"], n:"Les deux : el turista / la turista."},{q:"___ lección", a:["la"], n:"-ción = féminin."},{q:"___ idioma", a:["el"], n:"Piège : masculin malgré le -a."}
+ ]},
+ {id:"e15g", t:"1.5.g · Traduire", c:"", items:[
+   {q:"J'arrive demain.", a:["Llego mañana."]},
+   {q:"Javier habite à Valladolid.", a:["Javier vive en Valladolid."]},
+   {q:"Nous prenons le taxi.", a:["Cogemos el taxi."]},
+   {q:"Tu écris en français.", a:["Escribes en francés."]},
+   {q:"Je réponds au chauffeur de taxi.", a:["Contesto al taxista."], n:"a + el = <b>al</b>."},
+   {q:"Vous parlez anglais ?", a:["¿Habláis inglés?","¿Habla inglés?","¿Hablan inglés?","¿Habla usted inglés?","¿Hablan ustedes inglés?"], n:"3 traductions : habláis / habla (usted) / hablan (ustedes). N'oublie pas ¿."},
+   {q:"Vous habitez au Portugal.", a:["Vivís en Portugal.","Vive en Portugal.","Viven en Portugal.","Usted vive en Portugal.","Ustedes viven en Portugal."]},
+   {q:"Ils arrivent à Valencia.", a:["Llegan a Valencia."]},
+   {q:"Tu voyages en avion.", a:["Viajas en avión."]},
+   {q:"Yan répond en chinois.", a:["Yan contesta en chino."]}
+ ]},
+ {id:"e22", t:"2.2 · Pronoms sujets · 1. Relier les pronoms aux verbes", c:"Écris le(s) numéro(s) de verbe qui vont avec le pronom. Certains pronoms ont plusieurs possibilités : la correction les donne toutes.", open:true, items:[
+   {q:"a. vosotros / l. vosotras", a:["4. vivís en Estrasburgo · 5. coméis paella"], n:"Terminaisons -éis / -ís = vosotros/as."},
+   {q:"b. ustedes (Uds.) / f. ellos", a:["11. tienen hermanos · 12. se llaman Juan y María"], n:"3e personne du pluriel (-en). Ustedes se conjugue comme ellos."},
+   {q:"c. él / g. usted (Ud.) / i. ella", a:["1. quiere comer en un restaurante · 7. se va de vacaciones · 8. busca tu bolso"], n:"3e personne du singulier. Logiquement, <b>8. busca tu bolso</b> va avec él ou ella et pas usted : <i>tu</i> (ton) est du tutoiement, incompatible avec le vouvoiement."},
+   {q:"d. nosotras / j. nosotros", a:["2. escuchamos música · 9. bebemos cerveza"]},
+   {q:"e. yo / k. yo", a:["3. no entiendo nada · 10. soy peruano"]},
+   {q:"h. tú", a:["6. no hablas"]}
+ ]},
+ {id:"e22b", t:"2.2 · 2. Traduire", c:"Le pronom sert ici à insister (Moi, je… / Toi, tu…) : il faut donc l'écrire.", items:[
+   {q:"Vous, Monsieur, vous arrivez à Cáceres.", a:["Usted, señor, llega a Cáceres."], n:"« Monsieur » → vouvoiement singulier → <b>usted</b> + 3e personne."},
+   {q:"Eux, ils vont en Italie.", a:["Ellos van a Italia."]},
+   {q:"Toi, tu voyages en avion. Moi, en train.", a:["Tú viajas en avión. Yo, en tren.","Tú viajas en avión, yo en tren."]},
+   {q:"Moi, je ne suis pas espagnole.", a:["Yo no soy española."]},
+   {q:"Lui, il va à Pamplona.", a:["Él va a Pamplona."], n:"<b>Él</b> avec accent (pronom)."}
+ ]},
+ {id:"e22c", t:"2.2 · 3. Donner les 3 traductions possibles", c:"Vous, vous prenez un café :", open:true, items:[
+   {q:"Vous, vous prenez un café.", a:["Vosotros tomáis un café. · Usted toma un café. · Ustedes toman un café."], n:"Pronom écrit car « Vous, vous… » insiste. <span class='es'>tomar</span> pour une boisson (comme dans « Usted no toma café », exercice 2.3.2). <span class='es'>coger</span> s'emploie pour un taxi, un train."}
+ ]},
+ {id:"e23", t:"2.3 · 1. Traduire", c:"", items:[
+   {q:"Je sors", a:["salgo"]},{q:"Nous venons", a:["venimos"], n:"nosotros régulier : ven<b>imos</b>."},{q:"Je conduis", a:["conduzco"]},{q:"Vous (Ud.) voyez", a:["ve","usted ve"]},{q:"Je suis (estar)", a:["estoy"]},
+   {q:"Vous (2ppl) donnez", a:["dais","vosotros dais"], n:"Pas d'accent : monosyllabe."},{q:"Elle fait", a:["hace","ella hace"]},{q:"Nous avons", a:["tenemos"], n:"Possession → tener."},{q:"Il vaut", a:["vale","él vale"]},
+   {q:"Je dis", a:["digo"]},{q:"Vous (2ppl) êtes (ser)", a:["sois","vosotros sois"]},{q:"Tu mets", a:["pones"]},{q:"Elles vont", a:["van","ellas van"]},{q:"Vous (Ud.) mettez", a:["pone","usted pone"]},
+   {q:"Nous apportons", a:["traemos"], n:"apporter = <b>traer</b> (vocabulaire leçon 3 : traer = apporter)."},{q:"Je sais", a:["sé"], n:"Accent obligatoire."},{q:"Nous avons… (auxiliaire)", a:["hemos"], n:"Auxiliaire → haber."}
+ ]},
+ {id:"e23b", t:"2.3 · 2. Compléter", c:"Conjugue le verbe entre parenthèses.", items:[
+   {q:"Ana ___ (bailar) muy bien.", a:["baila"]},{q:"(Vosotros) ___ (cenar) temprano.", a:["cenáis"]},{q:"Pedro ___ (ser) estudiante.", a:["es"]},{q:"(Nosotros) ___ (charlar) juntos.", a:["charlamos"]},
+   {q:"(Yo) ___ (ir) a España.", a:["voy"]},{q:"(Tú) ___ (descubrir) el país.", a:["descubres"]},{q:"(Usted) no ___ (tomar) café.", a:["toma"], n:"usted → 3e personne."},{q:"(Yo) ___ (tener) dos hermanas.", a:["tengo"]},
+   {q:"(Ustedes) ___ (suspender) el examen.", a:["suspenden"], n:"ustedes → 3e pluriel. suspender = rater."},{q:"(Ellos) ___ (ser) extranjeros.", a:["son"]},{q:"Eso (3psg) ___ (depender).", a:["depende"]},{q:"(Vosotros) ___ (vivir) en Lieja.", a:["vivís"]}
+ ]},
+ {id:"e23c", t:"2.3 · 3. Passer du tu au je", c:"", items:[
+   {q:"Vienes", a:["vengo"]},{q:"Te llamas", a:["me llamo"]},{q:"Coges", a:["cojo"]},{q:"Produces", a:["produzco"]},{q:"Intentas", a:["intento"]},{q:"Eres", a:["soy"]},
+   {q:"Te aburres", a:["me aburro"]},{q:"Sales", a:["salgo"]},{q:"Fumas", a:["fumo"]},{q:"Sabes", a:["sé"]},{q:"Estás", a:["estoy"]},{q:"Invitas", a:["invito"]},
+   {q:"Das", a:["doy"]},{q:"Traes", a:["traigo"]},{q:"Bebes", a:["bebo"]},{q:"Ves", a:["veo"]},{q:"Haces", a:["hago"]},{q:"Propones", a:["propongo"], n:"Comme poner → pongo."}
+ ]},
+ {id:"e25", t:"2.5 · 1. Lire", c:"La voyelle soulignée dans le syllabus = syllabe appuyée. Clique pour écouter. La règle qui s'applique est donnée.", open:true, read:true, items:[]},
+ {id:"e25b", t:"2.5 · 2. Traduire", c:"", items:[
+   {q:"Je m'appelle Javier Pérez Martín, j'habite à Zaragoza, dans un quartier du centre de la ville.", a:["Me llamo Javier Pérez Martín, vivo en Zaragoza, en un barrio del centro de la ciudad."], n:"me llamo · vivo <b>en</b> · un barrio <b>del</b> centro (de + el)."}
+ ]},
+ {id:"e25c", t:"2.5 · 3. Compléter (fiche d'identité)", c:"Quel mot du vocabulaire correspond à chaque ligne ?", items:[
+   {q:"___ : Javier", a:["Nombre","El nombre"]},{q:"___ : Pérez Martín", a:["Apellidos","Los apellidos","Apellido"], n:"Deux noms de famille → <b>apellidos</b>."},{q:"___ : +34 681 395 420", a:["Teléfono","El teléfono"]},{q:"___ : C/ de la libertad, 13, Edificio Sol, 4º izq.", a:["Dirección","La dirección"], n:"C/ = calle · 4º = 4e étage · izq. = izquierda."}
+ ]},
+ {id:"e25d", t:"2.5 · 4. Souligner la voyelle accentuée", c:"Exerce-toi aussi dans l'onglet Entraînement (« Où est l'accent tonique ? »).", open:true, items:[
+   {q:"Pasaporte – chica – ciudad – hacer – edificio – amigo – tarde – pequeño – por favor", a:["pasap<u>o</u>rte – ch<u>i</u>ca – ciud<u>a</u>d – hac<u>e</u>r – edif<u>i</u>cio – am<u>i</u>go – t<u>a</u>rde – peq<u>ue</u>ño – por fav<u>o</u>r"], n:"ciudad, hacer, favor : finissent par une consonne ≠ n, s → dernière syllabe. Les autres : voyelle → avant-dernière. edi-<b>fi</b>-cio : « cio » est une diphtongue (1 syllabe)."},
+   {q:"prácticas – útil – inglés – España – hablan – nombre – problema – libro – compartir", a:["pr<u>á</u>cticas – <u>ú</u>til – ingl<u>é</u>s – Esp<u>a</u>ña – h<u>a</u>blan – n<u>o</u>mbre – probl<u>e</u>ma – l<u>i</u>bro – compart<u>i</u>r"], n:"prácticas, útil, inglés : accent écrit. hablan : finit par n → avant-dernière (<b>ha</b>-blan). compartir : r → dernière."}
+ ]},
+ {id:"e25e", t:"2.5 · Compléter", c:"Plusieurs réponses peuvent être justes : la correction donne la plus attendue.", items:[
+   {q:"El jueves es el ___ día de la semana.", a:["cuarto"], n:"lunes 1er, martes 2e, miércoles 3e, jueves <b>4e</b>. « cuarto » (quatrième) n'est pas dans la liste de vocabulaire, mais 4º apparaît dans l'adresse de l'exercice 3."},
+   {q:"Bruselas es una ___ de Bélgica.", a:["ciudad"]},
+   {q:"Javier es ___", a:["español","de Zaragoza"], n:"Réponse ouverte : español, de Zaragoza…"},
+   {q:"Alicia trabaja en una ___ y comparte un ___ con ___ en el centro.", a:["Alicia trabaja en una tienda y comparte un piso con amigos en el centro.","tienda, piso, amigos","tienda piso amigos"], n:"Écris la phrase entière ou les 3 mots : tienda (de ropa), piso, amigos."},
+   {q:"Samuel ___ un albergue.", a:["busca"]},
+   {q:"___ es el segundo día de la semana.", a:["El martes","martes"]},
+   {q:"La chica ___ a Marsella.", a:["va","viaja","llega"], n:"va / viaja / llega : tous corrects avec « a »."},
+   {q:"Los dos amigos ___ un taxi.", a:["cogen"]},
+   {q:"El séptimo mes del año es ___", a:["julio"], n:"Minuscule."}
+ ]},
+ {id:"e25f", t:"2.5 · 5. Conjuguer", c:"", items:[
+   {q:"(Ellos) ___ (llegar) a La Coruña.", a:["llegan"]},{q:"(Tú) ___ (trabajar) mucho.", a:["trabajas"]},{q:"(Usted) ___ (ir) al cine.", a:["va"]},{q:"(Nosotros) ___ (hacer) ejercicios.", a:["hacemos"]},
+   {q:"(Yo) ___ (llamarse) Miguel.", a:["me llamo"]},{q:"(Ella) ___ (coger) el tren.", a:["coge"]},{q:"(Vosotros) ___ (vivir) en el centro.", a:["vivís"]},{q:"(Ustedes) ___ (hablar) muy bien.", a:["hablan"]},
+   {q:"(Él) ___ (buscar) trabajo.", a:["busca"]},{q:"(Yo) ___ (venir) de Alemania.", a:["vengo"]},{q:"(Nosotros) ___ (ser) ingleses.", a:["somos"], n:"ingl<b>e</b>ses : pas d'accent au pluriel."},{q:"(Ellas) ___ (compartir) un piso.", a:["comparten"]},
+   {q:"(Vosotros) ___ (contestar) en francés.", a:["contestáis"]},{q:"(Usted) ___ (tomar) un té.", a:["toma"]}
+ ]},
+ {id:"e25g", t:"2.5 · 6. Chercher des mots", c:"Un mot par case commençant par la lettre (x = pas de mot). Réponses possibles, surtout tirées du syllabus.", open:true, table:true, items:[]}
+];
+
+const READ_WORDS = [
+ ["Australia","Aus-tra-lia",1,"v"],["Argentina","Ar-gen-ti-na",2,"v"],["Europa","Eu-ro-pa",1,"v"],["Asia","A-sia",0,"v"],["Venezuela","Ve-ne-zue-la",2,"v"],["Costa Rica","Ri-ca",0,"v"],["Brasil","Bra-sil",1,"c"],["Suiza","Sui-za",0,"v"],["Suecia","Sue-cia",0,"v"],
+ ["México","Mé-xi-co",0,"a"],["Senegal","Se-ne-gal",2,"c"],["Egipto","E-gip-to",1,"v"],["Argelia","Ar-ge-lia",1,"v"],["Hungría","Hun-grí-a",1,"a"],["Dinamarca","Di-na-mar-ca",2,"v"],["Inglaterra","In-gla-te-rra",2,"v"],["Holanda","Ho-lan-da",1,"v"],["Rusia","Ru-sia",0,"v"],
+ ["Japón","Ja-pón",1,"a"],["Perú","Pe-rú",1,"a"],["Sudáfrica","Su-dá-fri-ca",1,"a"],["Canadá","Ca-na-dá",2,"a"],["Malasia","Ma-la-sia",1,"v"],["Noruega","No-rue-ga",1,"v"],["Ucrania","U-cra-nia",1,"v"]
+];
+const ACC_WORDS = READ_WORDS.concat([
+ ["pasaporte","pa-sa-por-te",2,"v"],["chica","chi-ca",0,"v"],["ciudad","ciu-dad",1,"c"],["hacer","ha-cer",1,"c"],["edificio","e-di-fi-cio",2,"v"],["amigo","a-mi-go",1,"v"],["tarde","tar-de",0,"v"],["pequeño","pe-que-ño",1,"v"],["favor","fa-vor",1,"c"],
+ ["prácticas","prác-ti-cas",0,"a"],["útil","ú-til",0,"a"],["inglés","in-glés",1,"a"],["España","Es-pa-ña",1,"v"],["hablan","ha-blan",0,"v"],["nombre","nom-bre",0,"v"],["problema","pro-ble-ma",1,"v"],["libro","li-bro",0,"v"],["compartir","com-par-tir",2,"c"],
+ ["primera","pri-me-ra",1,"v"],["lección","lec-ción",1,"a"],["diálogo","diá-lo-go",0,"a"],["Samuel","Sa-muel",1,"c"],["Madrid","Ma-drid",1,"c"],["aprender","a-pren-der",2,"c"],["vivir","vi-vir",1,"c"],["llegan","lle-gan",0,"v"],["meses","me-ses",0,"v"],["pueblo","pue-blo",0,"v"],["también","tam-bién",1,"a"],["español","es-pa-ñol",2,"c"],["eres","e-res",0,"v"],["Alicia","A-li-cia",1,"v"],["teléfono","te-lé-fo-no",1,"a"],["miércoles","miér-co-les",0,"a"],["sábado","sá-ba-do",0,"a"],["albergue","al-ber-gue",1,"v"],["estudiante","es-tu-dian-te",2,"v"]
+]);
+const RULE_TXT = {v:"finit par voyelle, n ou s → avant-dernière syllabe", c:"finit par une consonne ≠ n, s → dernière syllabe", a:"accent écrit → syllabe accentuée"};
+const HUNT = [
+ ["M","marzo, mayo","martes, miércoles","Marruecos, México, Malasia","Madrid, Murcia, Málaga"],
+ ["L","x","lunes","(aucun dans le syllabus)","Londres, Lieja, La Coruña"],
+ ["D","diciembre","domingo","Dinamarca","(aucune dans le syllabus)"],
+ ["E","enero","x","España, Estados Unidos, Egipto, Europa (continent)","Estrasburgo"],
+ ["S","septiembre","sábado","Suiza, Suecia, Senegal, Sudáfrica","Sevilla, Salamanca"],
+ ["J","junio, julio","jueves","Japón","Jaén"],
+ ["V","x","viernes","Venezuela","Valencia, Valladolid"]
+];
+
+/* ---------- comparaison des réponses ---------- */
+const PRON = /^(yo|tú|tu|él|ella|nosotros|nosotras|vosotros|vosotras|ellos|ellas|usted|ustedes)\s+/;
+const norm = s => s.toLowerCase().replace(/[¿?¡!.,;:«»"“”']/g," ").replace(/\s+/g," ").trim();
+const noAcc = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").normalize("NFC");
+const noAccKeepÑ = s => s.replace(/ñ/g,"\u0001").normalize("NFD").replace(/[̀-ͯ]/g,"").normalize("NFC").replace(/\u0001/g,"ñ");
+function judge(input, answers){
+  const i = norm(input); if(!i) return "empty";
+  const variants = a => { const n = norm(a); return [n, n.replace(PRON,"")]; };
+  const iv = [i, i.replace(PRON,"")];
+  for(const a of answers){ for(const av of variants(a)) if(iv.includes(av)) return "ok"; }
+  for(const a of answers){ for(const av of variants(a)) if(iv.map(noAccKeepÑ).includes(noAccKeepÑ(av))) return "acc"; }
+  for(const a of answers){ for(const av of variants(a)) if(iv.map(noAcc).includes(noAcc(av))) return "acc"; }
+  return "bad";
+}
+const FB = {ok:"Correct.", acc:"Presque : vérifie les accents ou le ñ.", bad:"Pas tout à fait.", empty:""};
+
+/* ---------- rendu : exercices ---------- */
+function renderExos(){
+  const root = $("#exos"); let html = "";
+  let lastSection = "";
+  EXOS.forEach(ex => {
+    const sec = ex.id.startsWith("e15") ? "" : ex.id.startsWith("e22") ? "2.2" : ex.id.startsWith("e23") ? "2.3" : "2.5";
+    if(sec && sec!==lastSection){
+      lastSection = sec;
+      const titles = {"2.2":"2.2 · Les pronoms sujets","2.3":"2.3 · Le présent irrégulier","2.5":"2.5 · Exercices récapitulatifs (leçon 2)"};
+      html += `<h2 id="${sec==="2.2"?"e22h":sec==="2.3"?"e23h":"e25h"}">${titles[sec]}</h2>`;
+    }
+    html += `<div class="ex" id="${ex.id}"><h3>${esc(ex.t)}</h3>${ex.c?`<p class="consigne">${ex.c}</p>`:""}`;
+    if(ex.read){
+      html += `<div class="tw"><table><tr><th>Mot</th><th>Syllabe appuyée</th><th>Pourquoi</th></tr>${READ_WORDS.map(([w,s,i,r]) => { const sy = s.split("-"); return `<tr><td class="es">${esc(w)} ${sayBtn(w)}</td><td>${sy.map((x,k)=>k===i?`<span class="st">${esc(x)}</span>`:esc(x)).join("-")}</td><td class="fr">${RULE_TXT[r]}</td></tr>`;}).join("")}</table></div>
+      <p class="notice">Hungría : í accentué casse la diphtongue (Hun-grí-a). Suiza, Suecia, Noruega, Venezuela : la diphtongue compte pour une syllabe.</p>`;
+    } else if(ex.table){
+      html += `<div class="tw"><table><tr><th>Letra</th><th>Mes</th><th>Día</th><th>País</th><th>Ciudad</th></tr>${HUNT.map(r=>`<tr>${r.map((c,k)=>k===0?`<td><b>${c}</b></td>`:`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>`;
+    } else {
+      ex.items.forEach((it, k) => {
+        const fid = `${ex.id}-${k}`;
+        html += `<div class="item" data-ex="${ex.id}" data-k="${k}"><span class="n">${k+1}.</span><div class="q">${esc(it.q)}</div>
+          <div class="ctl"><input type="text" id="${fid}" autocomplete="off" spellcheck="false" aria-label="Réponse ${k+1}">${ex.open?"":`<button data-chk="${fid}">Vérifier</button>`}<button data-sol="${fid}">Correction</button></div>
+          <div class="fb" id="${fid}-fb"></div><div class="sol" id="${fid}-sol" hidden><b>${it.a.length>1 && !ex.open ? "Réponses acceptées : ":"Correction : "}</b>${ex.open ? it.a.join(" / ") : it.a.map(esc).join(" · ")}${it.n?`<br><span class="fr">${it.n}</span>`:""}</div></div>`;
+      });
+      html += `<div class="ex-actions">${ex.open?"":`<button class="pri" data-chkall="${ex.id}">Tout vérifier</button>`}<button data-solall="${ex.id}">Toute la correction</button><span class="score" id="${ex.id}-score"></span></div>`;
+    }
+    html += `</div>`;
+  });
+  root.innerHTML = html;
+  const find = fid => { const [id,k] = fid.split(/-(?=\d+$)/); const ex = EXOS.find(e=>e.id===id); return ex.items[+k]; };
+  const check = fid => {
+    const it = find(fid), inp = $("#"+CSS.escape(fid)), r = judge(inp.value, it.a);
+    inp.classList.remove("ok","bad","acc"); if(r!=="empty") inp.classList.add(r);
+    const fb = $("#"+CSS.escape(fid)+"-fb"); fb.className = "fb "+r; fb.textContent = FB[r];
+    return r;
+  };
+  root.addEventListener("click", e => {
+    const b = e.target.closest("button"); if(!b) return;
+    if(b.dataset.chk) check(b.dataset.chk);
+    if(b.dataset.sol){ const s = $("#"+CSS.escape(b.dataset.sol)+"-sol"); s.hidden = !s.hidden; }
+    if(b.dataset.chkall){ const id = b.dataset.chkall, ex = EXOS.find(x=>x.id===id); let ok = 0;
+      ex.items.forEach((_,k) => { if(check(`${id}-${k}`)==="ok") ok++; });
+      $("#"+id+"-score").textContent = `${ok} / ${ex.items.length}`; }
+    if(b.dataset.solall){ const id = b.dataset.solall, ex = EXOS.find(x=>x.id===id); const any = $("#"+id+"-0-sol");
+      const show = any && any.hidden; ex.items.forEach((_,k) => { $("#"+id+"-"+k+"-sol").hidden = !show; }); }
+  });
+  root.addEventListener("keydown", e => { if(e.key==="Enter" && e.target.matches("input")){ const fid = e.target.id; const ex = EXOS.find(x=>x.id===fid.split(/-(?=\d+$)/)[0]); if(ex && !ex.open) check(fid); else { const s=$("#"+CSS.escape(fid)+"-sol"); s.hidden=false; } } });
+}
+
+/* ---------- tableau des 30 verbes ---------- */
+function renderT30(){
+  const sel = $("#t30-sel");
+  sel.innerHTML = T30.map((v,i) => `<option value="${v}">${i+1}. ${v}</option>`).join("");
+  const draw = () => {
+    const v = sel.value;
+    $("#t30-form").innerHTML = `<p class="fr">${esc(v)} = ${esc(REG_MEAN[v]||"")}</p>` + PERS.map((p,i) => `<div class="item"><span class="n">${i+1}.</span><div class="q">${p}</div><div class="ctl"><input type="text" id="t30-${i}" autocomplete="off" spellcheck="false" aria-label="${p}"></div><div class="fb" id="t30-${i}-fb"></div></div>`).join("");
+  };
+  sel.addEventListener("change", draw); draw();
+  $("#t30-rand").onclick = () => { sel.value = rnd(T30); draw(); };
+  $("#t30-chk").onclick = () => { const f = conj(sel.value); f.forEach((form,i) => { const inp = $("#t30-"+i), r = judge(inp.value,[form]); inp.classList.remove("ok","bad","acc"); if(r!=="empty") inp.classList.add(r); const fb = $("#t30-"+i+"-fb"); fb.className = "fb "+r; fb.textContent = r==="ok"?"Correct.":r==="empty"?"":`→ ${form}`; }); };
+  $("#t30-sol").onclick = () => { const f = conj(sel.value); f.forEach((form,i) => { const fb = $("#t30-"+i+"-fb"); fb.className = "fb"; fb.innerHTML = `<b>${conjCell(sel.value, form, i)}</b>`; }); };
+  $("#t30-table").innerHTML = `<tr><th>Verbe</th>${PERS_S.map(p=>`<th>${p}</th>`).join("")}</tr>` + T30.map((v,k) => `<tr><td><b>${k+1}. ${v}</b><br><span class="fr" style="font-size:.8rem">${esc(REG_MEAN[v])}</span></td>${conj(v).map((f,i)=>`<td>${conjCell(v,f,i)}</td>`).join("")}</tr>`).join("");
+  $("#t30-all").onclick = () => { const t = $("#t30-full"); t.hidden = !t.hidden; };
+}
+
+/* ---------- entraînement : conjugaison ---------- */
+const REG_DRILL = Object.keys(REG_MEAN).filter(v => !IRR[v] && !v.endsWith("se")).concat(["llamarse","aburrirse"]);
+const IRR_DRILL = Object.keys(IRR);
+function drillConj(){
+  let cur, sc = store.get("cj", {ok:0,n:0});
+  const showSc = () => $("#cj-score").textContent = `${sc.ok} / ${sc.n}`;
+  const next = () => {
+    const set = $("#cj-set").value;
+    const pool = set==="reg" ? REG_DRILL : set==="irr" ? IRR_DRILL : REG_DRILL.concat(IRR_DRILL);
+    const v = rnd(pool), i = Math.floor(Math.random()*6);
+    const pers = i===2 ? rnd(["él","ella","usted"]) : i===5 ? rnd(["ellos","ellas","ustedes"]) : i===3 ? rnd(["nosotros","nosotras"]) : i===4 ? rnd(["vosotros","vosotras"]) : PERS_S[i];
+    cur = {v, i, ans: conj(v)[i]};
+    $("#cj-meta").textContent = `${v} · ${REG_MEAN[v]||IRR_MEAN[v]||""}`;
+    $("#cj-q").innerHTML = `${pers} … <span class="fr">(${esc(v)})</span>`;
+    $("#cj-in").value = ""; $("#cj-in").className = ""; $("#cj-fb").textContent = ""; cur.done = false;
+    $("#cj-in").focus({preventScroll:true});
+  };
+  const check = () => {
+    if(!cur) return;
+    const r = judge($("#cj-in").value, [cur.ans]); if(r==="empty") return;
+    $("#cj-in").className = r;
+    const tbl = conj(cur.v).map((f,i)=> i===cur.i ? `<b>${f}</b>` : f).join(", ");
+    $("#cj-fb").innerHTML = (r==="ok" ? `<span style="color:var(--ok)">Correct.</span>` : r==="acc" ? `<span style="color:var(--gold)">Accent : <b>${esc(cur.ans)}</b></span>` : `<span style="color:var(--bad)">Réponse : <b>${esc(cur.ans)}</b></span>`) + `<br><span class="fr">${tbl}</span>`;
+    if(!cur.done){ sc.n++; if(r==="ok") sc.ok++; cur.done = true; store.set("cj", sc); showSc(); }
+  };
+  $("#cj-ok").onclick = check; $("#cj-next").onclick = next; $("#cj-set").onchange = next;
+  $("#cj-in").addEventListener("keydown", e => { if(e.key==="Enter"){ cur && cur.done ? next() : check(); } });
+  showSc(); next();
+}
+
+/* ---------- cartes ---------- */
+function drillFlash(){
+  let deck = [], cur = null, flipped = false, sc = {k:0,n:0};
+  const build = () => {
+    const s = $("#fl-set").value;
+    const list = s==="1" ? V1 : s==="2" ? V2 : V1.concat(V2);
+    deck = shuffle(list); sc = {k:0,n:0}; next();
+  };
+  const next = () => {
+    if(!deck.length) build();
+    cur = deck.pop(); flipped = false;
+    const fe = $("#fl-dir").value === "fe";
+    $("#fl-a").textContent = fe ? cur.fr : cur.es;
+    $("#fl-b").textContent = "";
+    $("#fl-score").textContent = `${sc.k} / ${sc.n} · reste ${deck.length}`;
+  };
+  const flip = () => { if(!cur) return; const fe = $("#fl-dir").value === "fe"; $("#fl-b").textContent = fe ? cur.es : cur.fr; if(!flipped) say(clean(cur.es)); flipped = true; };
+  $("#fl-card").onclick = flip; $("#fl-card").onkeydown = e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); flip(); } };
+  $("#fl-show").onclick = flip;
+  $("#fl-know").onclick = () => { sc.k++; sc.n++; next(); };
+  $("#fl-no").onclick = () => { sc.n++; deck.unshift(cur); next(); };
+  $("#fl-set").onchange = build; $("#fl-dir").onchange = next;
+  build();
+}
+
+/* ---------- genre ---------- */
+function drillGender(){
+  const items = [];
+  V1.concat(V2).forEach(x => { const m = x.es.match(/^(el|la|la \/ el) ([^>(/]+)/); if(m){ const w = m[2].trim(); if(!items.find(i=>i.w===w)) items.push({w, g: m[1]==="la / el" ? "both" : m[1]}); } });
+  [["foto","la"],["problema","el"],["turista","both"],["idioma","el"],["diálogo","el"],["amiga","la"],["taxista","both"],["estudiante","both"],["lección","la"],["noche","la"],["tarde","la"]].forEach(([w,g]) => { const f = items.find(i=>i.w===w); if(f) f.g = g; else items.push({w,g}); });
+  let cur, sc = {ok:0,n:0}, answered = false;
+  const why = it => ({foto:"Piège : la foto (la fotografía).", problema:"Piège : masculin en -a.", idioma:"Piège : masculin en -a.", día:"Piège : masculin en -a.", turista:"-ista : les deux genres.", taxista:"-ista : les deux genres.", estudiante:"-ante : les deux genres."}[it.w] || (it.w.endsWith("ción") ? "-ción = féminin." : ""));
+  const next = () => { cur = rnd(items); answered = false; $("#gn-q").textContent = cur.w; $("#gn-fb").textContent = ""; };
+  const ans = g => { if(answered){ next(); return; } answered = true; sc.n++; const ok = g===cur.g; if(ok) sc.ok++;
+    const art = cur.g==="both" ? "el / la" : cur.g;
+    $("#gn-fb").innerHTML = `${ok?'<span style="color:var(--ok)">Correct.</span>':'<span style="color:var(--bad)">Non.</span>'} <b>${art} ${esc(cur.w)}</b> ${why(cur)} <span class="fr">(clique sur un bouton pour continuer)</span>`;
+    $("#gn-score").textContent = `${sc.ok} / ${sc.n}`; };
+  $("#gn-el").onclick = () => ans("el"); $("#gn-la").onclick = () => ans("la"); $("#gn-both").onclick = () => ans("both");
+  next();
+}
+
+/* ---------- accent tonique ---------- */
+function drillAccent(){
+  let cur, sc = {ok:0,n:0}, done = false;
+  const next = () => {
+    cur = rnd(ACC_WORDS); done = false;
+    const sy = cur[1].split("-");
+    const label = cur[0]==="Costa Rica" ? "Costa Rica (Rica)" : cur[0];
+    $("#ac-syl").innerHTML = `<span class="meta" style="align-self:center;margin-right:8px">${esc(label)} :</span>` + sy.map((s,k)=>`<button data-k="${k}">${esc(s)}</button>`).join("");
+    $("#ac-fb").textContent = "";
+  };
+  $("#ac-syl").addEventListener("click", e => {
+    const b = e.target.closest("button[data-k]"); if(!b || done) return; done = true; sc.n++;
+    const k = +b.dataset.k, ok = k===cur[2]; if(ok) sc.ok++;
+    $$("#ac-syl button").forEach(x => { if(+x.dataset.k===cur[2]) x.classList.add("right"); });
+    if(!ok) b.classList.add("wrong");
+    $("#ac-fb").innerHTML = `${ok?'<span style="color:var(--ok)">Correct.</span>':'<span style="color:var(--bad)">Non.</span>'} ${esc(cur[0])} : ${RULE_TXT[cur[3]]}. ${sayBtn(cur[0])}`;
+    $("#ac-score").textContent = `${sc.ok} / ${sc.n}`;
+    say(cur[0]);
+  });
+  $("#ac-next").onclick = next; next();
+}
+
+/* ---------- dictée ---------- */
+const DICT = ["Madrid","Valencia","Barcelona","Chile","Gibraltar","Argentina","Guatemala","Nicaragua","Sevilla","Valladolid","España","La Coruña","Granada","Navarra","Rosa","Ibiza","Cádiz","Honduras","Colombia","Alicante","Bilbao","León","Andalucía","Almería","Tenerife","Paraguay","Uruguay","Quito","Panamá","Jaén","Guadalajara","Toledo","Cuba","lección","pueblo","pequeño","empresa","viaje","llegar","coger","hasta mañana","buenas noches","gracias","perdón","apellido","nombre","idioma","inglés","alemán","francés","chica","calle","albergue","jueves","miércoles","ciudad","izquierda","derecha","dirección","edificio","semana","teléfono","pasaporte","vestido","ropa","tienda","también","aquí","quieres","haces","Marruecos","Bélgica","Inglaterra","Alemania"];
+function drillDict(){
+  let cur, sc = {ok:0,n:0}, done = false;
+  const next = () => { cur = rnd(DICT); done = false; $("#dc-in").value = ""; $("#dc-in").className = ""; $("#dc-fb").textContent = ""; };
+  const check = () => { const r = judge($("#dc-in").value,[cur]); if(r==="empty") return; $("#dc-in").className = r;
+    $("#dc-fb").innerHTML = (r==="ok"?'<span style="color:var(--ok)">Correct.</span>':r==="acc"?'<span style="color:var(--gold)">Accent ou ñ : </span>':'<span style="color:var(--bad)">Réponse : </span>') + ` <b>${esc(cur)}</b>`;
+    if(!done){ sc.n++; if(r==="ok") sc.ok++; done = true; $("#dc-score").textContent = `${sc.ok} / ${sc.n}`; } };
+  $("#dc-play").onclick = () => say(cur, 0.85); $("#dc-slow").onclick = () => say(cur, 0.55);
+  $("#dc-ok").onclick = check; $("#dc-next").onclick = () => { next(); say(cur,0.85); };
+  $("#dc-in").addEventListener("keydown", e => { if(e.key==="Enter"){ done ? (next(), say(cur,0.85)) : check(); } });
+  next();
+  setTimeout(() => { try{ if(!speechSynthesis.getVoices().length) $("#dc-warn").hidden = false; }catch(e){ $("#dc-warn").hidden = false; } }, 1500);
+}
+
+/* ---------- les 3 vous ---------- */
+function drillVous(){
+  const forms = [["vosotros/as","plusieurs personnes, tutoiement",4],["usted","une personne, vouvoiement",2],["ustedes","plusieurs personnes, vouvoiement",5]];
+  const verbs = ["hablar","vivir","llegar","coger","beber","escribir","trabajar","ser","ir","tener","hacer","venir","estar","tomar","contestar","aprender","compartir","querer","decir"];
+  let cur, sc = {ok:0,n:0}, done = false;
+  const next = () => { const v = rnd(verbs), f = rnd(forms); cur = {v, f, ans: conj(v)[f[2]]}; done = false;
+    $("#vs-meta").textContent = `« Vous » = ${f[1]}`; $("#vs-q").innerHTML = `${f[0]} … <span class="fr">(${v})</span>`;
+    $("#vs-in").value = ""; $("#vs-in").className = ""; $("#vs-fb").textContent = ""; };
+  const check = () => { const r = judge($("#vs-in").value,[cur.ans]); if(r==="empty") return; $("#vs-in").className = r;
+    const all = forms.map(f => `${f[0]} <b>${conj(cur.v)[f[2]]}</b>`).join(" · ");
+    $("#vs-fb").innerHTML = (r==="ok"?'<span style="color:var(--ok)">Correct.</span>':`<span style="color:${r==="acc"?"var(--gold)":"var(--bad)"}">Réponse : <b>${esc(cur.ans)}</b></span>`) + `<br><span class="fr">Les 3 « vous » : ${all}</span>`;
+    if(!done){ sc.n++; if(r==="ok") sc.ok++; done = true; $("#vs-score").textContent = `${sc.ok} / ${sc.n}`; } };
+  $("#vs-ok").onclick = check; $("#vs-next").onclick = next;
+  $("#vs-in").addEventListener("keydown", e => { if(e.key==="Enter"){ done ? next() : check(); } });
+  next();
+}
+
+/* ---------- contractions ---------- */
+function drillArt(){
+  const Q = [
+    ["Voy ___ centro.", ["al","a el","en el"], 0, "a + el = al"],
+    ["Un barrio ___ centro de la ciudad.", ["del","de el","de la"], 0, "de + el = del"],
+    ["¿Vives ___ centro?", ["en el","enl","al"], 0, "en + el ne se contracte pas"],
+    ["Contesto ___ taxista.", ["al","a el","a la"], 0, "a + el = al (el taxista)"],
+    ["Va ___ calle.", ["a la","al","ala"], 0, "Pas de contraction au féminin"],
+    ["Una tienda ___ ropa.", ["de","de la","del"], 0, "tienda de ropa : pas d'article"],
+    ["Comparto un piso con ___ amigos.", ["(rien)","unos","des"], 0, "« des » = Φ dans le syllabus"],
+    ["Samuel va ___ España.", ["a","a la","en"], 0, "ir a + pays sans article"],
+    ["Samuel vive ___ Francia.", ["en","a","a la"], 0, "vivir en"],
+    ["Llega ___ Madrid.", ["a","en","al"], 0, "llegar a"],
+    ["Esta palabra empieza con ___ b.", ["una","un","el"], 0, "Les lettres sont féminines"],
+    ["___ problema", ["el","la"], 0, "Masculin malgré le -a"],
+    ["___ foto", ["la","el"], 0, "Féminin malgré le -o"],
+    ["Yo no ___ española.", ["soy","estoy","es"], 0, "Nationalité : ser → soy"],
+    ["___ jueves hacemos una fiesta.", ["El","En el","Al"], 0, "el + jour = ce jour-là"],
+    ["¿___ usted inglés?", ["Habla","Hablas","Habláis"], 0, "usted = 3e personne"],
+    ["¿___ van?", ["Adónde","Dónde","Donde"], 0, "Direction avec ir : adónde"],
+    ["¿___ viven estas personas?", ["Dónde","Adónde","Donde"], 0, "Lieu sans mouvement : dónde (avec accent)"],
+    ["Voy ___ estar seis meses aquí.", ["a","de","(rien)"], 0, "ir a + infinitif"],
+    ["Va a España ___ trabajar.", ["para","a","de"], 0, "para + infinitif = pour (but)"]
+  ];
+  let cur, sc = {ok:0,n:0}, done = false;
+  const next = () => { cur = rnd(Q); done = false; $("#ar-q").textContent = cur[0];
+    $("#ar-opts").innerHTML = shuffle(cur[1].map((o,i)=>({o,i}))).map(x=>`<button data-i="${x.i}">${esc(x.o)}</button>`).join(""); $("#ar-fb").textContent = ""; };
+  $("#ar-opts").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; if(done){ next(); return; }
+    done = true; sc.n++; const ok = +b.dataset.i===cur[2]; if(ok) sc.ok++;
+    $("#ar-fb").innerHTML = `${ok?'<span style="color:var(--ok)">Correct.</span>':`<span style="color:var(--bad)">Non : <b>${esc(cur[1][cur[2]])}</b>.</span>`} ${esc(cur[3])}. <span class="fr">(clique sur un bouton pour continuer)</span>`;
+    $("#ar-score").textContent = `${sc.ok} / ${sc.n}`; });
+  next();
+}
+
+/* ---------- remettre dans l'ordre ---------- */
+function drillOrder(){
+  const S = [
+    ["Samuel vive en un pueblo pequeño de Francia.","Samuel habite dans un petit village de France."],
+    ["Va a España para trabajar en una empresa.","Il va en Espagne pour travailler dans une entreprise."],
+    ["¿De dónde eres?","D'où es-tu ?"],
+    ["Comparto un piso con amigos.","Je partage un appartement avec des amis."],
+    ["El jueves hacemos una fiesta.","Jeudi, on fait une fête."],
+    ["Voy a estar seis meses aquí.","Je vais rester six mois ici."],
+    ["Yo no soy española.","Moi, je ne suis pas espagnole."],
+    ["¿Habla usted inglés?","Vous parlez anglais ? (vouvoiement)"],
+    ["Contesto al taxista en francés.","Je réponds au chauffeur de taxi en français."],
+    ["Trabajo en una tienda de ropa.","Je travaille dans un magasin de vêtements."],
+    ["Me llamo Javier y vivo en Zaragoza.","Je m'appelle Javier et j'habite à Zaragoza."],
+    ["¿Quieres venir?","Tu veux venir ?"]
+  ];
+  const root = $("#order");
+  root.innerHTML = `<p class="meta" id="or-fr"></p><div class="tokens" id="or-ans" aria-label="Ta phrase"></div><div class="tokens" id="or-bank" aria-label="Mots disponibles"></div><div class="row"><button class="pri" id="or-chk">Vérifier</button><button id="or-reset">Recommencer</button><button id="or-next">Phrase suivante</button></div><p id="or-fb"></p>`;
+  let cur, ans = [];
+  const draw = () => {
+    $("#or-ans").innerHTML = ans.map((t,i)=>`<button data-a="${i}">${esc(t.w)}</button>`).join("");
+    $("#or-bank").innerHTML = cur.bank.map((t,i)=>t.used?"":`<button data-b="${i}">${esc(t.w)}</button>`).join("");
+  };
+  const next = () => { const s = rnd(S); const words = s[0].replace(/([.?])$/,"").replace(/^¿/,"").split(" ");
+    cur = {s, bank: shuffle(words.map(w=>({w,used:false})))}; ans = []; $("#or-fr").textContent = s[1]; $("#or-fb").textContent = ""; draw(); };
+  root.addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return;
+    if(b.dataset.b!==undefined){ const t = cur.bank[+b.dataset.b]; t.used = true; ans.push(t); draw(); }
+    else if(b.dataset.a!==undefined){ const t = ans.splice(+b.dataset.a,1)[0]; t.used = false; draw(); } });
+  $("#or-chk").onclick = () => { const target = cur.s[0].replace(/([.?])$/,"").replace(/^¿/,""); const got = ans.map(t=>t.w).join(" ");
+    $("#or-fb").innerHTML = got===target ? `<span style="color:var(--ok)">Correct : <b>${esc(cur.s[0])}</b></span> ${sayBtn(cur.s[0])}` : `<span style="color:var(--bad)">Pas encore.</span> <span class="fr">Réponse : ${esc(cur.s[0])}</span>`; };
+  $("#or-reset").onclick = () => { cur.bank.forEach(t=>t.used=false); ans=[]; draw(); $("#or-fb").textContent=""; };
+  $("#or-next").onclick = next; next();
+}
+
+/* ---------- checklist ---------- */
+function renderChecklist(){
+  const L = [
+    ["l1-dia","Lire les 2 dialogues à voix haute avec la traduction (10 min)"],
+    ["l1-abc","Alphabet + règles de prononciation, épeler son nom (20 min)"],
+    ["l1-art","Articles, contractions al/del, genre (10 min)"],
+    ["l1-pres","Présent régulier : apprendre les 3 tableaux de terminaisons (15 min)"],
+    ["l2-pro","Pronoms sujets, usted à la 3e personne, les 3 « vous » (10 min)"],
+    ["l2-irr","Irréguliers : -oy, -go, -zco, autres + ser, estar, ir, tener, venir, decir (30 min)"],
+    ["l2-acc","Règles de l'accent tonique et accents écrits (15 min)"],
+    ["pieges","Lire toute la liste des pièges (10 min)"],
+    ["ejercicios","Faire tous les exercices du cours sans regarder la correction (45 min)"],
+    ["practica","Entraînement : 30 conjugaisons + cartes de vocabulaire des 2 leçons (20 min)"]
+  ];
+  const done = store.get("check", {});
+  $("#checklist").innerHTML = `<div class="box-t">Coche au fur et à mesure (mémorisé dans ce navigateur)</div>` + L.map(([h,t],i) => `<label class="check"><input type="checkbox" id="ck-${i}" ${done[i]?"checked":""}><span>${esc(t)} · <a href="#${h}">ouvrir</a></span></label>`).join("");
+  $("#checklist").addEventListener("change", e => { const i = e.target.id.split("-")[1]; done[i] = e.target.checked; store.set("check", done); });
+}
+
+/* ---------- init ---------- */
+function init(){
+  renderDialog("#dia1", DIA1); renderDialog("#dia2", DIA2); renderDialog("#presen", PRESEN);
+  renderVoc($("#voc1"), V1, "#f-voc1"); renderVoc($("#voc2"), V2, "#f-voc2");
+  $("#abc").innerHTML = ABC.map(([l,n]) => `<button class="${SPECIAL.has(l)?"sp":""}" data-say="${esc(n)}" aria-label="${l} : ${n}"><b>${l}</b><span>${n}</span></button>`).join("");
+  const doSpell = () => { const w = $("#spell-in").value.trim(); if(!w) return; const s = spell(w); $("#spell-out").innerHTML = `${esc(w)} se escribe : ${esc(s.join(", "))} ${sayBtn(s.join(", "))}`; };
+  $("#spell-go").onclick = doSpell; $("#spell-in").addEventListener("keydown", e => { if(e.key==="Enter") doSpell(); });
+  $("#cons").innerHTML = `<tr><th>Lettre</th><th>Prononciation</th><th>Exemples du cours</th></tr>` + CONS.map(([l,d,x]) => `<tr><td><b style="font-size:1.1rem">${l}</b></td><td>${d}</td><td>${x}</td></tr>`).join("");
+  $("#reg3").innerHTML = `<tr><th></th><th>-AR → llegar</th><th>-ER → beber</th><th>-IR → vivir</th></tr>` + PERS.map((p,i) => `<tr><td class="p">${p}</td>${["llegar","beber","vivir"].map(v=>`<td>${conjCell(v, conj(v)[i], i)} ${i===0?sayBtn(conj(v).join(", ")):""}</td>`).join("")}</tr>`).join("");
+  $("#glos").innerHTML = `<tr><th>Verbe</th><th>Sens</th><th>Groupe</th></tr>` + Object.keys(REG_MEAN).filter(v=>!["llegar","beber","vivir"].includes(v)).sort((a,b)=>a.localeCompare(b,"es")).map(v => `<tr><td class="es">${v} ${HORS.has(v)?'<span class="tag h">hors liste</span>':""}</td><td>${esc(REG_MEAN[v])}</td><td class="p">${v.endsWith("se")?"-"+v.slice(-4,-2)+" pronominal":"-"+v.slice(-2)}</td></tr>`).join("");
+  $("#irr1").innerHTML = `<tr><th>Type</th><th>Infinitif</th><th>yo</th><th>Suite</th></tr>` + IRR1.map(([t,list]) => list.map((r,k)=>`<tr>${k===0?`<td rowspan="${list.length}">${t}</td>`:""}<td class="es">${r[0]} <span class="fr">(${esc(IRR_MEAN[r[0]])})</span></td><td class="irr">${r[1]}</td><td class="fr">${esc(r[2])}</td></tr>`).join("")).join("");
+  const order = ["ser","estar","ir","dar","hacer","poner","proponer","salir","valer","traer","tener","venir","decir","conocer","conducir","producir","saber","ver","haber","querer","entender","coger","prohibir"];
+  $("#irr-sel").innerHTML = order.map(v=>`<option value="${v}">${v} (${IRR_MEAN[v]})</option>`).join("") + `<option value="llamarse">llamarse (s'appeler)</option><option value="aburrirse">aburrirse (s'ennuyer)</option>`;
+  const drawOne = () => { const v = $("#irr-sel").value; $("#irr-one").innerHTML = `<tr><th colspan="2">${v} ${sayBtn(conj(v).join(", "))}</th></tr>` + conj(v).map((f,i)=>`<tr><td class="p">${PERS[i]}</td><td>${conjCell(v,f,i)}</td></tr>`).join(""); };
+  $("#irr-sel").onchange = drawOne; drawOne();
+  const main = ["ser","estar","ir","dar","hacer","poner","salir","valer","traer","tener","venir","decir","conocer","conducir","saber","ver","haber"];
+  $("#irr-all").innerHTML = `<tr><th></th>${PERS_S.map(p=>`<th>${p}</th>`).join("")}</tr>` + main.map(v=>`<tr><td><b>${v}</b></td>${conj(v).map((f,i)=>`<td>${conjCell(v,f,i)}</td>`).join("")}</tr>`).join("");
+  $("#traps").innerHTML = TRAPS.map(([cat,list]) => `<h2 class="trapcat">${esc(cat)} <span class="chip">${list.length}</span></h2><div class="traps">${list.map(([t,d])=>`<div class="tp"><b class="t">${esc(t)}</b>${d}</div>`).join("")}</div>`).join("");
+  $("#kbd").innerHTML = ["á","é","í","ó","ú","ñ","ü","¿","¡"].map(c=>`<button data-ins="${c}" style="padding:4px 10px">${c}</button>`).join("");
+  let lastInput = null;
+  document.addEventListener("focusin", e => { if(e.target.matches('input[type=text]')) lastInput = e.target; });
+  $("#kbd").addEventListener("mousedown", e => e.preventDefault());
+  $("#kbd").addEventListener("click", e => { const b = e.target.closest("[data-ins]"); if(!b || !lastInput) return; const s = lastInput.selectionStart ?? lastInput.value.length; lastInput.value = lastInput.value.slice(0,s) + b.dataset.ins + lastInput.value.slice(lastInput.selectionEnd ?? s); lastInput.focus(); lastInput.setSelectionRange(s+1,s+1); });
+  renderChecklist(); renderExos(); renderT30();
+  drillConj(); drillFlash(); drillGender(); drillAccent(); drillDict(); drillVous(); drillArt(); drillOrder();
+  if(!location.hash){ const v = store.get("view", "inicio"); if(v!=="inicio") history.replaceState(null,"","#"+v); }
+  route();
+}
+init();
+</script>
