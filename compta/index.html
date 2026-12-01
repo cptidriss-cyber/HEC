@@ -333,7 +333,7 @@ ${key(`<p>Règle de bon sens financier : ce qui reste longtemps (immobilisés) d
 ${tbl(['Actif','Passif'],[
 ['<b>Frais d\'établissement</b>','<b>Fonds propres</b>'],
 ['<b>Actifs immobilisés</b>','Capital / Apport'],
-['· Immobilisations incorporelles','Primes d\'émission'],
+['· Immobilisations incorporelles','Apport hors capital (prime d\'émission)'],
 ['· Immobilisations corporelles','Plus-values de réévaluation'],
 ['· Immobilisations financières','Réserves'],
 ['<b>Actifs circulants</b>','Résultat reporté (bénéfice ou perte)'],
@@ -664,7 +664,7 @@ ${F(`3.000 $ ÷ 1,12 ($ par €) <span class="op">=</span> <span class="res">2.6
 {id:'33-a',t:'a) Où comptabiliser un achat ?',h:`
 ${tbl(['Rubrique','Contenu','Lien'],[
 ['<b>60</b> Approvisionnements et marchandises','600 matières premières · 601 fournitures · 602 services, travaux et études · 603 sous-traitances générales · 604 marchandises','Lien avec le <b>stock</b>'],
-['<b>61</b> Services et biens divers','610 sous-traitants · 611 loyers et entretien · 612 fournitures · 613 rétributions de tiers · 614 assurances · 615 notoriété · 616 téléphone · 617 intérimaires · 618 administrateurs','Pas de lien avec le stock'],
+['<b>61</b> Services et biens divers','Le PCMN ne détaille que 617 intérimaires et 618 administrateurs. Tout le reste (électricité, loyer, assurances, téléphone, entretien, fournitures de bureau, honoraires…) va en <b>6100 SBD</b> chez la prof.','Pas de lien avec le stock'],
 ['<b>20 à 27</b> Investissements','Durée de vie > 1 an et valeur significative','Actif immobilisé']])}
 ${key(`<p><b>Prix d'acquisition</b> = prix commercial net + <b>frais accessoires</b> (transport, installation, droits non déductibles…). Ce sont les coûts nécessaires pour rendre le bien utilisable.</p>`)}`},
 {id:'33-b',t:'b) Pièces justificatives',h:`
@@ -679,7 +679,7 @@ ${J([['D','6041 Marchandises X',1425],['D','6042 Marchandises Y',2000],['D','610
 <p>Variante : tout en <span class="mono">604</span> Achats de marchandises pour 3.675 € (frais de transport intégrés au prix d'acquisition).</p>`)}
 ${key(`<p>En TP, la prof intègre le plus souvent le transport au <b>compte d'achat</b> (prix d'acquisition : ex. 3.8, 3.9, 3.13). Dans le récap 3.2, elle l'isole en <b>6100 Frais de transport</b>. Les deux versions du cours sont donc admises ; par défaut, inclus-le dans l'achat.</p>`,'Méthode de la prof')}
 ${ex('Note de crédit reçue : renvoi de marchandises Y, 150 € HTVA',`${J([['D','4400 Fournisseurs',181.5],['C','6042 Marchandises Y',150],['C','4514 TVA à payer pour régularisation',31.5]])}<p>NC reçue sur achat → TVA au <b>crédit du 4514</b>.</p>`)}
-${ex('Achat de fournitures de bureau : 170 € HTVA, remise 3 %',`${F(`170 − 5,10 = 164,90 ; TVA 21 % = 34,63 ; total 199,53`)}${J([['D','6120 Fournitures de bureau',164.9],['D','4110 TVA à récupérer',34.63],['C','4400 Fournisseurs',199.53]])}<p>Remise sur facture : on enregistre le net, pas la remise.</p>`)}
+${ex('Achat de fournitures de bureau : 170 € HTVA, remise 3 %',`${F(`170 − 5,10 = 164,90 ; TVA 21 % = 34,63 ; total 199,53`)}${J([['D','6100 SBD (fournitures de bureau)',164.9],['D','4110 TVA à récupérer',34.63],['C','4400 Fournisseurs',199.53]])}<p>Remise sur facture : on enregistre le net, pas la remise.</p>`)}
 ${ex('NC reçue : rabais 200 € HTVA sur la facture 1 (hypothèse : sur Y, 21 %)',J([['D','4400 Fournisseurs',242],['C','6042 Marchandises Y',200],['C','4514 TVA à payer pour régularisation',42]]))}`},
 {id:'33-d',t:'d) L\'escompte obtenu',h:`
 <p>Même logique que côté client : non soumis à TVA ; s'il est conditionnel et pris, l'acheteur l'enregistre en <b>757</b> (produit financier).</p>
@@ -720,7 +720,7 @@ ${tbl(['Stock','Valeur'],[
 ['Commandes en cours (37)','Prix de fabrication, éventuellement majoré du bénéfice selon l\'état d\'avancement']])}
 ${trap(`<p>Commandes en cours avec acomptes reçus : à la clôture, seul le <b>solde</b> (commandes en cours − acomptes) figure au bilan ; les montants avant compensation vont dans l'annexe (AR 18/12/2015).</p>`)}`},
 {id:'34-d',t:'d) Fonctionnement des comptes : variation de stock',h:`
-${key(`${F(`Variation de stock <span class="op">=</span> Stock final <span class="op">−</span> Stock initial`)}<ul><li><b>Biens acquis</b> : variation < 0 → <b>609</b> D / <b>3</b> C ; variation > 0 → <b>3</b> D / <b>609</b> C.</li><li><b>Production</b> : variation > 0 → <b>3</b> D / <b>71</b> C ; variation < 0 → <b>71</b> D / <b>3</b> C.</li></ul><p>Consommation (coût des ventes) = Achats − Variation de stock = SI + Achats − SF.</p>`,'La formule clé')}
+${key(`${F(`Variation de stock <span class="op">=</span> Stock final <span class="op">−</span> Stock initial`)}<ul><li><b>Biens acquis</b> : variation < 0 → <b>609</b> D / <b>3</b> C ; variation > 0 → <b>3</b> D / <b>609</b> C.</li><li><b>Production</b> : variation > 0 → <b>3</b> D / <b>71</b> C ; variation < 0 → <b>71</b> D / <b>3</b> C (712 en-cours, 713 produits finis).</li></ul><p>Consommation (coût des ventes) = Achats − Variation de stock = SI + Achats − SF.</p>`,'La formule clé')}
 ${ex('Inventaire permanent hors comptabilité',`<p>Stock initial 5.753 €, achats 3.100,50 €, stock final 2.971 €.</p>${F(`Variation <span class="op">=</span> 2.971 − 5.753 <span class="op">=</span> <span class="res">−2.782</span> (diminution)<br>Consommation <span class="op">=</span> 3.100,50 + 2.782 <span class="op">=</span> 5.882,50`)}${J([['D','6090 Variation de stock',2782],['C','3400 Stock de marchandises',2782]])}${Ts([T('34 Stock',[['(0)',5753]],[['(2)',2782]],'SD 2.971'),T('604 Achats',[['(1)',3100.5]],[],''),T('609 Var. stock',[['(2)',2782]],[],'')])}`)}
 ${ex('Inventaire permanent en comptabilité',`<p>Stock initial 5.115 €, achats 8.211,50 €, sorties (consommations) 9.560,50 €.</p>
 ${J([['D','3400 Stock',8211.5],['C','6040 Achats',8211.5]],'(1) Les achats sont portés en stock')}
@@ -770,10 +770,10 @@ ${key(`<p>L'euro <b>baisse</b> (1,15 → 1,11 $) : il faut <b>plus d'euros</b> p
 <p>Circuit : souscription de la carte auprès de l'émetteur → vente → paiement par carte → le gestionnaire paie le commerçant moins commission → relevé mensuel au porteur → paiement des dépenses par la banque du porteur.</p>
 ${ex('Achat d\'un ordinateur 600 € HTVA payé par carte de crédit',`${J([['D','2400 Matériel informatique',600],['D','4110 TVA à récupérer',126],['C','4400 Fournisseurs',726]],'(0) Facture')}${J([['D','4400 Fournisseurs',726],['C','4890 Carte de crédit (dette)',726]],'(1) Paiement par carte')}${J([['D','4890 Carte de crédit',726],['C','5500 C.C.B.',726]],'(2) Décompte mensuel et avis bancaire')}`)}
 ${ex('Vente d\'un ordinateur 600 € HTVA payée par carte (commission 1,5 %)',`${J([['D','4000 Clients',726],['C','7040 Ventes',600],['C','4510 TVA à payer',126]],'(0) Facture')}${J([['D','4160 Cartes de crédit à recevoir',726],['C','4000 Clients',726]],'(1) Paiement par carte')}${J([['D','5500 C.C.B.',715.11],['D','6570 Commissions / frais bancaires',10.89],['C','4160 Cartes de crédit à recevoir',726]],'(2) Extrait : 726 × 1,5 % = 10,89')}`)}
-${todo(`<p>Numéros des comptes transitoires « carte de crédit » (4890, 4160) et de la commission : aligne-les sur ceux utilisés au cours.</p>`)}`},
+${key(`<p>Comptes choisis dans le PCMN du cours : <b>416</b> Créances diverses (carte à recevoir), <b>489</b> Autres dettes diverses (carte à payer), <b>657-658</b> Charges financières diverses (commission). Le cours ne fixe pas d'autre numéro.</p>`,'Comptes utilisés')}`},
 {id:'35-e',t:'e) À l\'inventaire : le découvert bancaire',h:`
-${ex('Au 31/12, le compte bancaire est en découvert de 500 €',`${J([['D','5500 C.C.B.',500],['C','4300 Dettes envers établissements de crédit',500]])}`)}
-${trap(`<p>« Solde débiteur » du point de vue de <b>la banque</b> = solde <b>créditeur</b> dans <b>nos</b> livres (découvert). Un compte de la classe 5 ne peut pas figurer en négatif à l'actif : on reclasse le découvert en <b>dette</b> (43).</p>`)}`}
+${ex('Au 31/12, le compte bancaire est en découvert de 500 €',`${J([['D','5500 C.C.B.',500],['C','4330 Ets de crédit : dettes en compte courant',500]])}`)}
+${trap(`<p>« Solde débiteur » du point de vue de <b>la banque</b> = solde <b>créditeur</b> dans <b>nos</b> livres (découvert). Un compte de la classe 5 ne peut pas figurer en négatif à l'actif : on reclasse le découvert en <b>dette</b> : 433 Établissements de crédit - Dettes en compte courant.</p>`)}`}
 ]},
 
 {id:'36',num:'3.6',title:'Les relations avec le personnel',sub:'Brut, ONSS, précompte, net, coût employeur, comptabilisation, pécules',sections:[
@@ -834,10 +834,11 @@ ${tbl(['Débit','Élément','Crédit'],[
 ['621','+ Cotisations patronales','454'],['454','− Réductions de charges et primes','743 [621]'],['622/623','+ Assurances, autres charges','…']])}
 ${ex('M. Simons, employé — chèques-repas (méthode 1, avec impact sur le net)',`<p>Brut 2.500 € ; ONSS 13,07 % ; PP 620,75 € ; cotisation spéciale 22,01 € ; 21 chèques-repas pour 147 € ; patronal 27,13 % ; facture Sodexo : frais de gestion 30 € HTVA.</p>
 ${tbl(['Secrétariat social','€'],[['Appointement brut',2500],['ONSS (13,07 %)',-326.75],['Imposable',2173.25],['Précompte professionnel',-620.75],['Cotisation spéciale',-22.01],['Contribution chèques-repas (21 × 1,09)',-22.89],{cls:'hl',c:['Appointement net',1507.6]},['Chèques-repas',147],['Appointement total',1654.6],['Cotisations patronales (27,13 %)',678.25]],{n:[1]})}
-${J([['D','6230 Autres frais de personnel (valeur des chèques)',147],['D','6110 Frais de gestion',30],['D','4110 TVA à récupérer',6.3],['C','4400 Fournisseurs (Sodexo)',183.3]],'(1) Facture Sodexo')}
+${J([['D','6230 Autres frais de personnel (valeur des chèques)',147],['D','6100 SBD (frais de gestion)',30],['D','4110 TVA à récupérer',6.3],['C','4400 Fournisseurs (Sodexo)',183.3]],'(1) Facture Sodexo')}
 ${J([['D','6202 Rémunérations employés',2500],['C','4540 ONSS (326,75 + 22,01)',348.76],['C','4530 Précomptes retenus',620.75],['C','7400 Contribution chèques-repas',22.89],['C','4550 Rémunérations dues',1507.6]],'(2) Fiche de paie')}
 ${J([['D','6210 Cotisations patronales d\'assurances sociales',678.25],['C','4540 ONSS',678.25]],'(3) Cotisations patronales')}
 ${J([['D','4550 Rémunérations dues',1507.6],['C','5500 C.C.B.',1507.6]],'(4) Paiement du net')}`)}
+<p class="muted" style="font-size:14px">7400 : le PCMN classe le 740 en « subsides d'exploitation et montants compensatoires » ; les slides 3.6 l'utilisent pour la contribution du travailleur aux chèques-repas.</p>
 ${todo(`<p>La <b>méthode 2</b> (sans impact sur le salaire net) utilise les mêmes comptes : reprends sa logique depuis tes notes.</p>`)}
 ${ex('Assurance groupe : prime 100 € dont 30 € à charge de l\'employé',`${J([['D','6220 Primes patronales assurances extra-légales',70],['C','4590 Assurance groupe',70]],'Part employeur')}${J([['D','4550 Rémunérations',30],['C','4590 Assurance groupe',30]],'Part employé (retenue sur le net)')}${J([['D','4590 Assurance groupe',100],['C','4400 Fournisseurs',100]],'Réception de la prime')}${J([['D','4400 Fournisseurs',100],['C','5500 C.C.B.',100]],'Paiement')}`)}
 ${ex('Écriture de paie de M. Gilles',`${J([['D','6202 Rémunérations employés',4000],['C','4540 ONSS (524,24 + 32,53)',556.77],['C','4530 Précompte professionnel',1113.2],['C','4590 Assurance groupe (part employé)',30],['C','7400 Contribution chèques-repas',21.8],['C','4550 Rémunérations dues',2278.23]],'Fiche de paie')}${J([['D','6210 Cotisations patronales (1.088,18 + CO2 92,12)',1180.3],['C','4540 ONSS',1180.3]],'Cotisations patronales')}<p>Les ATN ne génèrent pas d'écriture de paie : ils s'annulent dans le calcul du net.</p>`)}
@@ -857,7 +858,8 @@ ${ex('Diesel, 100 g/km, catalogue 40.000 €',F(`[5,5 % + (100 − 58) × 0,1 %]
 ${J([['D','62500 Dotation pécules ouvriers (10,27 % × 108 %)',0],['D','62510 Dotation pécules employés (18,20 %)',0],['C','45600 Pécules de vacances',0]],'Constitution en N−1 (montants selon la masse salariale)').replace(/0,00/g,'…')}
 <ul><li><b>En N, ouvriers</b> : avis ONSS → 62100 Cot. patronales / 45400 ONSS.</li>
 <li><b>En N, employés</b> : 62020 (simple pécule) + 62021 (double pécule) + 62100 / 45300, 45400, 45500.</li>
-<li><b>Extourne de la provision N−1</b> : 45600 Pécules de vacances / 62501 (ouvriers), 62511 (employés) Utilisation de pécules.</li></ul>`}
+<li><b>Extourne de la provision N−1</b> : 45600 Pécules de vacances / 62501 (ouvriers), 62511 (employés) Utilisation de pécules.</li></ul>
+${trap(`<p>Le compte <b>625</b> utilisé par les slides 3.6 n'apparaît pas dans le PCMN du cours (la rubrique 62 s'arrête à 624 ; seul <b>456 Pécules de vacances</b> y figure). L'app garde la notation des slides : confirme avec la prof quel compte de charge elle attend à l'examen.</p>`,'Écart avec le PCMN')}`}
 ]},
 
 {id:'37',num:'3.7',title:'Analyse de l\'exploitation',sub:'Valeur ajoutée brute',sections:[
@@ -916,7 +918,7 @@ const EXOS=[
 {id:'e25',ch:'34',t:'Variation de stock de produits finis',q:'Produits finis : stock initial 12.000 €, stock final 15.500 €.',s:[['D','3','Stock produits finis',3500],['C','71','Variation de stock',3500]]},
 {id:'e26',ch:'35',t:'Virement interne',q:'Transfert de 500 € de la caisse vers la banque : écriture de sortie de caisse.',s:[['D','58','Virements internes',500],['C','57','Caisse',500]]},
 {id:'e27',ch:'35',t:'Paiement en devises',q:'Dette de 50.000 $ comptabilisée à 43.480 €. Paiement par banque : 45.045 €.',s:[['D','44','Fournisseurs',43480],['D','654','Différence de change',1565],['C','55','Banque',45045]]},
-{id:'e28',ch:'35',t:'Découvert à l\'inventaire',q:'Au 31/12, le compte bancaire présente un découvert de 500 € (solde créditeur dans nos livres).',s:[['D','55','Banque',500],['C','43','Dettes envers établissements de crédit',500]]},
+{id:'e28',ch:'35',t:'Découvert à l\'inventaire',q:'Au 31/12, le compte bancaire présente un découvert de 500 € (solde créditeur dans nos livres).',s:[['D','55','Banque',500],['C','433','Ets de crédit : dettes en compte courant',500]]},
 {id:'e29',ch:'36',t:'Fiche de paie (Simons)',q:'Employé : brut 2.500 € ; ONSS 326,75 € ; cotisation spéciale 22,01 € ; PP 620,75 € ; contribution chèques-repas 22,89 € ; net 1.507,60 €.',s:[['D','620','Rémunérations',2500],['C','454','ONSS',348.76],['C','453','Précompte professionnel',620.75],['C','740','Contribution chèques-repas',22.89],['C','455','Rémunérations dues',1507.6]]},
 {id:'e30',ch:'36',t:'Cotisations patronales',q:'Cotisations patronales sur le brut de 2.500 € au taux de 27,13 %.',s:[['D','621','Cotisations patronales',678.25],['C','454','ONSS',678.25]]},
 {id:'e31',ch:'36',t:'Provision pour pécules employés',q:'Fin N−1 : la masse brute annuelle des employés est de 120.000 €. Constitue la provision pour pécules (18,20 %).',s:[['D','625','Dotation pécules',21840],['C','456','Pécules de vacances',21840]]}
@@ -956,7 +958,7 @@ const QUIZ=[
 {ch:'32',q:'Une avance reçue d\'un client (prêt) est…',o:['soumise à TVA','une notion financière, sans TVA','un produit','un acompte'],a:1,e:'L\'acompte est facturé avec TVA ; l\'avance est purement financière.'},
 {ch:'32',q:'Facture d\'acompte de 4.500 € HTVA (21 %) : compte crédité pour 4.500 ?',o:['70','46','40','27'],a:1,e:'46 Acomptes reçus sur commandes (176 si à plus d\'un an).'},
 {ch:'33',q:'Achat de marchandises destinées à la revente : compte ?',o:['600','604','612','34'],a:1,e:'604 Achats de marchandises (lien avec le stock 34).'},
-{ch:'33',q:'Prime d\'assurance incendie : compte ?',o:['604','614','623','650'],a:1,e:'614 Assurances (61 services et biens divers).'},
+{ch:'33',q:'Prime d\'assurance incendie : compte ?',o:['6040','6100','6230','6500'],a:1,e:'6100 SBD (61 services et biens divers), sans TVA : avis d\'échéance.'},
 {ch:'33',q:'Frais de transport sur des biens à 6 % et 21 % livrés ensemble (simplification) :',o:['21 %','6 %','répartis 50/50','pas de TVA'],a:1,e:'Simplification admise : le taux le plus bas des biens facturés.'},
 {ch:'33',q:'Note de crédit reçue d\'un fournisseur : la TVA va…',o:['au débit 4110','au crédit 4514','au crédit 4110','au débit 4510'],a:1,e:'NC sur achat : crédit 4514 TVA à payer pour régularisation.'},
 {ch:'33',q:'Acompte versé sur une immobilisation corporelle :',o:['213','27','36','406'],a:1,e:'27 Immobilisations corporelles en cours et acomptes versés.'},
@@ -992,19 +994,475 @@ const QUIZ=[
 {ch:'37',q:'Valeur ajoutée brute :',o:['70 − 60','(70+71+72) − (60+61)','70 − 62','produits − charges'],a:1,e:'Production (70 à 72) − consommations intermédiaires (60 et 61).'}
 ];
 
-/* ============ PCMN (comptes utilisés au cours) ============ */
-const PCMN=[
-['10','Capital','P','C'],['11','Primes d\'émission','P','C'],['12','Plus-values de réévaluation','P','C'],['13','Réserves','P','C'],['14','Résultat reporté','P','C/D'],['15','Subsides en capital','P','C'],['16','Provisions et impôts différés','P','C'],['17','Dettes à plus d\'un an (173 établissements de crédit)','P','C'],['176','Acomptes reçus sur commandes (> 1 an)','P','C'],
-['20','Frais d\'établissement','A','D'],['21','Immobilisations incorporelles (213 acomptes versés)','A','D'],['22','Terrains et constructions','A','D'],['23','Installations, machines et outillage','A','D'],['24','Mobilier et matériel roulant','A','D'],['25','Biens en location-financement','A','D'],['26','Autres immobilisations corporelles','A','D'],['27','Immobilisations corporelles en cours et acomptes versés','A','D'],['28','Immobilisations financières','A','D'],['29','Créances à plus d\'un an','A','D'],
-['30','Matières premières','A','D'],['31','Fournitures','A','D'],['32','En-cours de fabrication','A','D'],['33','Produits finis','A','D'],['34','Marchandises','A','D'],['35','Immeubles destinés à la vente','A','D'],['36','Acomptes versés sur achats pour stocks','A','D'],['37','Commandes en cours d\'exécution','A','D'],
-['40','Créances commerciales (400 Clients)','A','D'],['406','Acomptes versés sur achats divers','A','D'],['4110','TVA à récupérer','A','D'],['4111','TVA à récupérer / AIC','A','D'],['4112','TVA à récupérer / importation','A','D'],['4114','TVA à récupérer pour régularisation (NC sur ventes)','A','D'],['4119','CP TVA (solde à récupérer)','A','D'],['416','Créances diverses (4161 avances au personnel)','A','D'],['42','Dettes > 1 an échéant dans l\'année (4230 Ets de crédit)','P','C'],['43','Dettes financières (430 établissements de crédit)','P','C'],['44','Dettes commerciales (440 Fournisseurs)','P','C'],['4510','TVA à payer','P','C'],['4511','TVA à payer / AIC ou / VIC','P','C'],['4514','TVA à payer pour régularisation (NC sur achats)','P','C'],['4519','CP TVA (solde à payer)','P','C'],['453','Précomptes retenus','P','C'],['454','ONSS','P','C'],['455','Rémunérations','P','C'],['456','Pécules de vacances','P','C'],['459','Autres dettes sociales (assurance groupe)','P','C'],['46','Acomptes reçus sur commandes','P','C'],['48','Dettes diverses','P','C'],['49','Comptes de régularisation et d\'attente','A/P','D/C'],
-['50-53','Placements de trésorerie','A','D'],['55','Établissements de crédit (5500 C.C.B.)','A','D'],['57','Caisses','A','D'],['58','Virements internes','A','0'],
-['600','Achats de matières premières','CH','D'],['601','Achats de fournitures','CH','D'],['602','Achats de services, travaux et études','CH','D'],['603','Sous-traitances générales','CH','D'],['604','Achats de marchandises','CH','D'],['608','RRR obtenues','CH','C'],['609','Variation de stocks (6094 marchandises)','CH','D/C'],
-['61','Services et biens divers (610 sous-traitants · 611 loyers · 612 fournitures · 613 rétributions de tiers · 614 assurances · 615 notoriété · 616 téléphone · 617 intérimaires · 618 administrateurs)','CH','D'],
-['620','Rémunérations et avantages sociaux directs','CH','D'],['621','Cotisations patronales d\'assurances sociales','CH','D'],['622','Primes patronales assurances extra-légales','CH','D'],['623','Autres frais de personnel','CH','D'],['624','Pensions de retraite et de survie','CH','D'],['625','Provisions pour pécules de vacances','CH','D'],
-['63','Amortissements, réductions de valeur, provisions','CH','D'],['64','Autres charges d\'exploitation','CH','D'],['65','Charges financières (6500 intérêts · 654 différences de change · 6570 escompte accordé)','CH','D'],['66','Charges non récurrentes (66A exploitation, 66B financières)','CH','D'],['67','Impôts sur le résultat','CH','D'],['68','Transferts aux impôts différés et réserves immunisées','CH','D'],['69','Affectations et prélèvements','CH','D'],
-['70','Chiffre d\'affaires (7040 ventes de marchandises · 7070 prestations de services · 7080 RRR accordés)','PR','C'],['71','Variation des stocks et commandes en cours (production)','PR','C/D'],['72','Production immobilisée','PR','C'],['74','Autres produits d\'exploitation (740 contribution chèques-repas · 743 réductions de charges sociales)','PR','C'],['75','Produits financiers (7510 intérêts créditeurs · 754 différences de change · 7570 escompte obtenu)','PR','C'],['76','Produits non récurrents (76A, 76B)','PR','C'],['77','Régularisations d\'impôts','PR','C'],['78','Prélèvements sur impôts différés et réserves immunisées','PR','C'],['79','Affectations et prélèvements','PR','C']
-];
+/* ============ PCMN (document officiel du cours) ============ */
+const PCMN_TXT=`1|FONDS PROPRES, PROVISIONS POUR RISQUES ET CHARGES ET DETTES À PLUS D'UN AN
+10|Capital
+100|Capital souscrit
+101|Capital non appelé (-)
+11|Apport hors capital
+110|Apport disponible hors capital
+1100|Prime d'émission
+1109|Autres
+111|Apport indisponible hors capital
+1110|Prime d'émission
+1119|Autres
+12|Plus-values de réévaluation
+120|Plus-values de réévaluation sur immobilisations incorporelles
+121|Plus-values de réévaluation sur immobilisations corporelles
+122|Plus-values de réévaluation sur immobilisations financières
+123|Plus-values de réévaluation sur stocks
+124|Reprises de réductions de valeur sur placements de trésorerie
+13|Réserves
+130|Réserves légales
+131|Autres réserves indisponibles
+1311|Réserves statutairement indisponibles
+1312|Réserves pour actions propres
+1313|Soutien financier
+1319|Autres
+132|Réserves immunisées
+133|Réserves disponibles
+14|Bénéfice reporté ou perte reportée (-)
+15|Subsides en capital
+16|Provisions et impôts différés
+160|Provisions pour pensions et obligations similaires
+161|Provisions pour charges fiscales
+162|Provisions pour grosses réparations et gros entretien
+163|Provisions pour obligations environnementales
+164-165|Provisions pour autres risques et charges
+168|Impôts différés
+1680|Impôts différés afférents à des subsides en capital
+1681|Impôts différés afférents à des plus-values réalisées sur immobilisations incorporelles
+1682|Impôts différés afférents à des plus-values réalisées sur immobilisations corporelles
+1687|Impôts différés afférents à des plus-values réalisées sur titres émis par le secteur public belge
+1688|Impôts différés étrangers
+17|Dettes à plus d'un an
+170|Emprunts subordonnés
+1700|Convertibles
+1701|Non convertibles
+171|Emprunts obligataires non subordonnés
+1710|Convertibles
+1711|Non convertibles
+172|Dettes de location-financement et assimilées
+173|Établissements de crédit
+1730|Dettes en compte
+1731|Promesses
+1732|Crédits d'acceptation
+174|Autres emprunts
+175|Dettes commerciales
+1750|Fournisseurs
+1751|Effets à payer
+176|Acomptes reçus sur commandes
+178|Cautionnements reçus en numéraire
+179|Dettes diverses
+19|Acompte aux associés sur le partage de l'actif net (-)
+2|FRAIS D'ÉTABLISSEMENT, ACTIFS IMMOBILISÉS ET CRÉANCES À PLUS D'UN AN
+20|Frais d'établissement
+200|Frais de constitution, d'augmentation de capital ou d'augmentation de l'apport
+201|Frais d'émission d'emprunts
+202|Autres frais d'établissement
+204|Frais de restructuration
+21|Immobilisations incorporelles
+210|Frais de recherche et de développement
+211|Concessions, brevets, licences, savoir-faire, marques et droits similaires
+212|Goodwill
+213|Acomptes versés
+22|Terrains et constructions
+220|Terrains
+221|Constructions
+222|Terrains bâtis
+223|Autres droits réels sur des immeubles
+23|Installations, machines et outillage
+24|Mobilier et matériel roulant
+25|Immobilisations détenues en location-financement et droits similaires
+250|Terrains et constructions
+251|Installations, machines et outillage
+252|Mobilier et matériel roulant
+26|Autres immobilisations corporelles
+27|Immobilisations corporelles en cours et acomptes versés
+28|Immobilisations financières
+280|Participations dans des entreprises liées
+2800|Valeur d'acquisition
+2801|Montants non appelés (-)
+2808|Plus-values actées
+2809|Réductions de valeur actées (-)
+281|Créances sur des entreprises liées
+2810|Créances en compte
+2811|Effets à recevoir
+2812|Titres à revenu fixe
+2817|Créances douteuses
+2819|Réductions de valeur actées (-)
+282|Participations dans des entreprises avec lesquelles il existe un lien de participation
+2820|Valeur d'acquisition
+2821|Montants non appelés (-)
+2828|Plus-values actées
+2829|Réductions de valeur actées (-)
+283|Créances sur des entreprises avec lesquelles il existe un lien de participation
+2830|Créances en compte
+2831|Effets à recevoir
+2832|Titres à revenu fixe
+2837|Créances douteuses
+2839|Réductions de valeur actées (-)
+284|Autres actions et parts
+2840|Valeur d'acquisition
+2841|Montants non appelés (-)
+2848|Plus-values actées
+2849|Réductions de valeur actées (-)
+285|Autres créances
+2850|Créances en compte
+2851|Effets à recevoir
+2852|Titres à revenu fixe
+2857|Créances douteuses
+2859|Réductions de valeur actées (-)
+288|Cautionnements versés en numéraire
+29|Créances à plus d'un an
+290|Créances commerciales
+2900|Clients
+2901|Effets à recevoir
+2906|Acomptes versés
+2907|Créances douteuses
+2909|Réductions de valeur actées (-)
+291|Autres créances
+2910|Créances en compte
+2911|Effets à recevoir
+2917|Créances douteuses
+2919|Réductions de valeur actées (-)
+3|STOCKS ET COMMANDES EN COURS D'EXÉCUTION
+30|Matières premières
+300|Valeur d'acquisition
+309|Réductions de valeur actées (-)
+31|Approvisionnements et fournitures
+310|Valeur d'acquisition
+319|Réductions de valeur actées (-)
+32|En-cours de fabrication
+320|Valeur d'acquisition
+329|Réductions de valeur actées (-)
+33|Produits finis
+330|Valeur d'acquisition
+339|Réductions de valeur actées (-)
+34|Marchandises
+340|Valeur d'acquisition
+349|Réductions de valeur actées (-)
+35|Immeubles destinés à la vente
+350|Valeur d'acquisition
+359|Réductions de valeur actées (-)
+36|Acomptes versés sur achats pour stocks
+360|Acomptes versés
+369|Réductions de valeur actées (-)
+37|Commandes en cours d'exécution
+370|Valeur d'acquisition
+371|Bénéfice pris en compte
+379|Réductions de valeur actées (-)
+4|CRÉANCES ET DETTES À UN AN AU PLUS
+40|Créances commerciales
+400|Clients
+401|Effets à recevoir
+404|Produits à recevoir
+406|Acomptes versés
+407|Créances douteuses
+409|Réductions de valeur actées (-)
+41|Autres créances
+410|Capital ou apport appelé, non versé
+411|T.V.A. à récupérer
+412|Impôts et précomptes à récupérer
+4120-4124|Impôts belges sur le résultat
+4125-4127|Autres impôts et taxes belges
+4128|Impôts et taxes étrangers
+414|Produits à recevoir
+416|Créances diverses
+417|Créances douteuses
+418|Cautionnements versés en numéraire
+419|Réductions de valeur actées (-)
+42|Dettes à plus d'un an échéant dans l'année (même subdivision que le compte 17)
+43|Dettes financières
+430|Établissements de crédit - Emprunts en compte à terme fixe
+431|Établissements de crédit - Promesses
+432|Établissements de crédit - Crédits d'acceptation
+433|Établissements de crédit - Dettes en compte courant
+439|Autres emprunts
+44|Dettes commerciales
+440|Fournisseurs
+441|Effets à payer
+444|Factures à recevoir
+45|Dettes fiscales, salariales et sociales
+450|Dettes fiscales estimées
+4500-4504|Impôts belges sur le résultat
+4505-4507|Autres impôts et taxes belges
+4508|Impôts et taxes étrangers
+451|T.V.A. à payer
+452|Impôts et taxes à payer
+4520-4524|Impôts belges sur le résultat
+4525-4527|Autres impôts et taxes belges
+4528|Impôts et taxes étrangers
+453|Précomptes retenus
+454|Office national de la Sécurité sociale
+455|Rémunérations
+456|Pécules de vacances
+459|Autres dettes sociales
+46|Acomptes reçus sur commandes
+47|Dettes découlant de l'affectation du résultat
+470|Dividendes et tantièmes d'exercices antérieurs
+471|Dividendes de l'exercice
+472|Tantièmes de l'exercice
+473|Autres allocataires
+48|Dettes diverses
+480|Obligations et coupons échus
+488|Cautionnements reçus en numéraire
+489|Autres dettes diverses
+49|Comptes de régularisation et comptes d'attente
+490|Charges à reporter
+491|Produits acquis
+492|Charges à imputer
+493|Produits à reporter
+499|Comptes d'attente
+5|PLACEMENTS DE TRÉSORERIE ET VALEURS DISPONIBLES
+50|Actions propres
+51|Actions, parts et placements de trésorerie autres que placements à revenu fixe
+510|Valeur d'acquisition
+5100|Actions et parts
+5101|Placements de trésorerie autres que placements à revenu fixe
+511|Montants non appelés (-)
+5110|Actions et parts
+519|Réductions de valeur actées (-)
+5190|Actions et parts
+5191|Placements de trésorerie autres que placements à revenu fixe
+52|Titres à revenu fixe
+520|Valeur d'acquisition
+529|Réductions de valeur actées (-)
+53|Dépôts à terme
+530|De plus d'un an
+531|De plus d'un mois et à un an au plus
+532|D'un mois au plus
+539|Réductions de valeur actées (-)
+54|Valeurs échues à l'encaissement
+55|Établissements de crédit
+550-559|Comptes ouverts auprès des divers établissements : …0 comptes courants, …1 chèques émis (-), …9 réductions de valeur actées (-)
+57|Caisses
+570-577|Caisses-espèces
+578|Caisses-timbres
+58|Virements internes
+6|CHARGES
+60|Approvisionnements et marchandises
+600|Achats de matières premières
+601|Achats de fournitures
+602|Achats de services, travaux et études
+603|Sous-traitances générales
+604|Achats de marchandises
+605|Achats d'immeubles destinés à la vente
+608|Remises, ristournes et rabais (-)
+609|Variation des stocks
+6090|de matières premières
+6091|de fournitures
+6094|de marchandises
+6095|d'immeubles achetés destinés à la vente
+61|Services et biens divers
+617|Personnel intérimaire et personnes mises à la disposition de l'entreprise
+618|Rémunérations, primes pour assurances extra-légales, pensions de retraite et de survie des administrateurs, gérants et associés actifs qui ne sont pas attribuées en vertu d'un contrat de travail
+62|Rémunérations, charges sociales et pensions
+620|Rémunérations et avantages sociaux directs
+6200|Administrateurs ou gérants
+6201|Personnel de direction
+6202|Employés
+6203|Ouvriers
+6204|Autres membres du personnel
+621|Cotisations patronales pour assurances sociales
+622|Primes patronales pour assurances extra-légales
+623|Autres frais de personnel
+624|Pensions de retraite et de survie
+6240|Administrateurs ou gérants
+6241|Personnel
+63|Amortissements, réductions de valeur et provisions pour risques et charges
+630|Dotations aux amortissements et aux réductions de valeur sur immobilisations
+6300|Dotations aux amortissements sur frais d'établissement
+6301|Dotations aux amortissements sur immobilisations incorporelles
+6302|Dotations aux amortissements sur immobilisations corporelles
+6308|Dotations aux réductions de valeur sur immobilisations incorporelles
+6309|Dotations aux réductions de valeur sur immobilisations corporelles
+631|Réductions de valeur sur stocks
+6310|Dotations
+6311|Reprises (-)
+632|Réductions de valeur sur commandes en cours d'exécution
+6320|Dotations
+6321|Reprises (-)
+633|Réductions de valeur sur créances commerciales à plus d'un an
+6330|Dotations
+6331|Reprises (-)
+634|Réductions de valeur sur créances commerciales à un an au plus
+6340|Dotations
+6341|Reprises (-)
+635|Provisions pour pensions et obligations similaires
+6350|Dotations
+6351|Utilisations et reprises (-)
+636|Provisions pour grosses réparations et gros entretiens
+6360|Dotations
+6361|Utilisations et reprises (-)
+637|Provisions pour obligations environnementales
+6370|Dotations
+6371|Utilisations et reprises (-)
+638|Provisions pour autres risques et charges
+6380|Dotations
+6381|Utilisations et reprises (-)
+64|Autres charges d'exploitation
+640|Charges fiscales d'exploitation
+641|Moins-values sur réalisations courantes d'immobilisations corporelles
+642|Moins-values sur réalisations de créances commerciales
+643-648|Charges d'exploitation diverses
+649|Charges d'exploitation portées à l'actif au titre de frais de restructuration (-)
+65|Charges financières
+650|Charges des dettes
+6500|Intérêts, commissions et frais afférents aux dettes
+6501|Amortissement des frais d'émission d'emprunts
+6502|Intérêts intercalaires portés à l'actif (-)
+651|Réductions de valeur sur actifs circulants
+6510|Dotations
+6511|Reprises (-)
+652|Moins-values sur réalisation d'actifs circulants
+653|Charges d'escompte de créances
+654|Différences de change
+655|Écarts de conversion des devises
+656|Provisions à caractère financier
+6560|Dotations
+6561|Utilisations et reprises (-)
+657-658|Charges financières diverses
+659|Charges financières portées à l'actif au titre de frais de restructuration
+66|Charges d'exploitation et charges financières non récurrentes
+660|Amortissements et réductions de valeur non récurrents (dotations)
+6600|sur frais d'établissement
+6601|sur immobilisations incorporelles
+6602|sur immobilisations corporelles
+661|Réductions de valeur sur immobilisations financières (dotations)
+662|Provisions pour risques et charges non récurrents
+6620|Provisions pour risques et charges d'exploitation non récurrents
+66200|Dotations
+66201|Utilisations (-)
+6621|Provisions pour risques et charges financiers non récurrents
+66210|Dotations
+66211|Utilisations (-)
+663|Moins-values sur réalisation d'actifs immobilisés
+6630|Moins-values sur réalisation d'immobilisations incorporelles et corporelles
+6631|Moins-values sur réalisation d'immobilisations financières
+664-667|Autres charges d'exploitation non récurrentes
+668|Autres charges financières non récurrentes
+669|Charges portées à l'actif au titre de frais de restructuration (-)
+6690|Charges d'exploitation non récurrentes portées à l'actif au titre de frais de restructuration (-)
+6691|Charges financières non récurrentes portées à l'actif au titre de frais de restructuration (-)
+67|Impôts sur le résultat
+670|Impôts belges sur le résultat de l'exercice
+6700|Impôts et précomptes dus ou versés
+6701|Excédent de versements d'impôts et de précomptes porté à l'actif (-)
+6702|Charges fiscales estimées
+671|Impôts belges sur le résultat d'exercices antérieurs
+6710|Suppléments d'impôts dus ou versés
+6711|Suppléments d'impôts estimés
+6712|Provisions fiscales constituées
+672|Impôts étrangers sur le résultat de l'exercice
+673|Impôts étrangers sur le résultat d'exercices antérieurs
+68|Transferts aux impôts différés et aux réserves immunisées
+680|Transferts aux impôts différés
+689|Transferts aux réserves immunisées
+69|Affectations et prélèvements
+690|Perte reportée de l'exercice précédent
+691|Affectation aux capitaux propres / à l'apport
+692|Dotation aux réserves
+6920|Dotation à la réserve légale
+6921|Dotation aux autres réserves
+693|Bénéfice à reporter
+694|Rémunération de l'apport
+695|Administrateurs ou gérants
+696|Travailleurs
+697|Autres allocataires
+7|PRODUITS
+70|Chiffre d'affaires
+700-707|Ventes et prestations de services
+708|Remises, ristournes et rabais accordés (-)
+71|Variation des stocks et des commandes en cours d'exécution
+712|Des en-cours de fabrication
+713|Des produits finis
+715|Des immeubles construits destinés à la vente
+717|Des commandes en cours d'exécution
+7170|Valeur d'acquisition
+7171|Bénéfice pris en compte
+72|Production immobilisée
+74|Autres produits d'exploitation
+740|Subsides d'exploitation et montants compensatoires
+741|Plus-values sur réalisations courantes d'immobilisations corporelles
+742|Plus-values sur réalisation de créances commerciales
+743-749|Produits d'exploitation divers
+75|Produits financiers
+750|Produits des immobilisations financières
+751|Produits des actifs circulants
+752|Plus-values sur réalisation d'actifs circulants
+753|Subsides en capital et en intérêts
+754|Différences de change
+755|Écarts de conversion des devises
+756-759|Produits financiers divers
+76|Produits d'exploitation ou financiers non récurrents
+760|Reprises d'amortissements et de réductions de valeur
+7600|sur immobilisations incorporelles
+7601|sur immobilisations corporelles
+761|Reprises de réductions de valeur sur immobilisations financières
+762|Reprises de provisions pour risques et charges non récurrents
+7620|Reprises de provisions pour risques et charges d'exploitation non récurrents
+7621|Reprises de provisions pour risques et charges financiers non récurrents
+763|Plus-values sur réalisation d'actifs immobilisés
+7630|Plus-values sur réalisation d'immobilisations incorporelles et corporelles
+7631|Plus-values sur réalisation d'immobilisations financières
+764-768|Autres produits d'exploitation non récurrents
+769|Autres produits financiers non récurrents
+77|Régularisations d'impôts et reprises de provisions fiscales
+771|Impôts belges sur le résultat
+7710|Régularisation d'impôts dus ou versés
+7711|Régularisation d'impôts estimés
+7712|Reprises de provisions fiscales
+773|Impôts étrangers sur le résultat
+78|Prélèvements sur les impôts différés et les réserves immunisées
+780|Prélèvements sur les impôts différés
+789|Prélèvements sur les réserves immunisées
+79|Affectations et prélèvements
+790|Bénéfice reporté de l'exercice précédent
+791|Prélèvement sur l'apport
+792|Prélèvement sur les réserves
+793|Perte à reporter
+794|Intervention d'associés (ou du propriétaire) dans la perte
+0|DROITS ET ENGAGEMENTS HORS BILAN
+00|Garanties constituées par des tiers pour compte de l'entreprise
+01|Garanties personnelles constituées pour compte de tiers
+02|Garanties réelles constituées sur avoirs propres
+03|Garanties reçues
+04|Biens et valeurs détenus par des tiers en leur nom mais aux risques et profits de l'entreprise
+05|Engagements d'acquisition et de cession d'immobilisations
+06|Marchés à terme
+07|Biens et valeurs de tiers détenus par l'entreprise
+09|Droits et engagements divers`;
+function pcmnMeta(n,l){
+  const c=n[0],corr=/\(-\)/.test(l);
+  if(n.length===1)return['',''];
+  if(c==='0')return['Hors bilan','—'];
+  let pl,so;
+  if(c==='1'){pl='P';so=n==='14'?'C/D':'C'}
+  else if(c==='2'||c==='3'||c==='5'){pl='A';so='D'}
+  else if(c==='4'){if(/^4[01]/.test(n)){pl='A';so='D'}else if(n.startsWith('49')){pl='A/P';so='D/C'}else{pl='P';so='C'}}
+  else if(c==='6'){pl='CH';so='D'}else{pl='PR';so='C'}
+  if(n.startsWith('58')){so='0'}
+  if(n.startsWith('609')||n.startsWith('71'))so='D/C';
+  if(corr)so=so==='D'?'C':so==='C'?'D':so;
+  return[pl,so];
+}
+const PCMN=PCMN_TXT.split('\n').map(x=>{const i=x.indexOf('|');const n=x.slice(0,i),l=x.slice(i+1);const [pl,so]=pcmnMeta(n,l);return[n,l,pl,so]});
+/* Subdivisions propres aux correctifs de la prof (appropriation du PCMN) */
+const PCMN_PROF=[
+['1000','Capital souscrit','100'],['1400','Bénéfice reporté','14'],['1730','Ets de crédit à plus d\'un an (dettes en compte)','173'],['4230','Ets de crédit : partie à un an au plus','42 (= subdivision du 17)'],
+['2200 · 2210','Terrain · Construction','220 · 221'],['2300','Installations, machines et outillage','23'],['2400 · 2401 · 2410 · 2420','Mobilier, matériel informatique et audiovisuel, voiture, chariot','24'],['2600','Autres immobilisations corporelles','26'],['2700','Acomptes versés sur immobilisations corporelles','27'],
+['3400 · 3410 · 3420','Stock de marchandises, un compte par article','34'],['3600','Acomptes versés sur achats pour stocks','36'],
+['4000','Clients','400'],['4110','TVA à récupérer','411'],['4111','TVA à récupérer / AIC','411'],['4112','TVA à récupérer / importation','411'],['4114','TVA à récupérer pour régularisation (NC sur ventes)','411'],['4119','CP TVA (solde à récupérer)','411'],
+['4400','Fournisseurs','440'],['4510','TVA à payer','451'],['4511','TVA à payer / AIC ou / VIC','451'],['4514','TVA à payer pour régularisation (NC sur achats)','451'],['4519','CP TVA (solde à payer)','451'],
+['4530 · 4540 · 4550 · 4590','Précomptes, ONSS, rémunérations, autres dettes sociales','453 · 454 · 455 · 459'],['4600','Acomptes reçus sur commandes','46'],
+['5500','Compte courant bancaire (CCB)','550'],['5700','Caisse','570'],['5800','Virements internes','58'],
+['6000 · 6010','Achats de matières premières · de fournitures','600 · 601'],['6040 · 6041 · 6042','Achats de marchandises, un compte par article','604'],['6094','Variation de stock marchandises','6094'],
+['6100','SBD : électricité, loyer, assurances, nettoyage, transport, entretien, site internet… (6110 en 2.18)','61'],
+['6202 · 6203','Rémunérations employés · ouvriers','6202 · 6203'],['6210 · 6220 · 6230','Cotisations patronales · assurances extra-légales · autres frais de personnel','621 · 622 · 623'],
+['6500','Intérêts sur dettes','6500'],['6540','Différences de change (perte)','654'],['6570','Escompte accordé','657-658'],
+['7000 · 7040 · 7041 · 7042','Chiffre d\'affaires, ventes par article','700-707'],['7070','Prestations de services','700-707'],['7080','RRR accordés','708'],
+['7510','Intérêts créditeurs sur actifs circulants','751'],['7540','Différences de change (gain)','754'],['7570','Escompte obtenu','756-759']];
 
 /* ============ MÉTHODE DE LA PROF ============ */
 const METHODE=`
@@ -1496,7 +1954,7 @@ function checkLines(sol,rows,keyFn){
 /* --- Cahier : livre journal → grand livre → balance --- */
 const OPEN_ALPHA=[['1000','Capital souscrit',0,90000],['1400','Bénéfice reporté',0,29000],['1730','Ets de crédit à plus d\'un an',0,105000],['2210','Construction',165000,0],['3400','Stock de portes en bois',18000,0],['4000','Clients',47526.38,23500],['4110','TVA à récupérer',3450.51,3450.51],['4400','Fournisseurs',10960,19881.51],['4510','TVA à payer',8248.38,8248.38],['4519','CP TVA',4797.87,4797.87],['5500','Compte courant bancaire',94500,46502.87],['5700','Caisse',745,0],['6040','Achats de portes en bois',15890,0],['6100','SBD',541,0],['7040','Ventes de portes en bois',0,39278]];
 const OPEN_INTERRO=[['1000','Capital souscrit',0,77000],['1400','Bénéfice reporté',0,12320],['2300','I.M.O.',55640,0],['2400','Mobilier de bureau',4500,0],['3400','Stock de panneaux solaires',76930,0],['3410','Stock de verres de protection',6523,0],['3420','Stock de rails de fixation',4210,0],['4000','Clients',174754.25,117866.65],['4110','TVA à récupérer',23329.95,13217.5],['4400','Fournisseurs',25564.08,134424.95],['4510','TVA à payer',22588.37,30329.25],['4519','CP TVA',3592.57,3592.57],['5500','CCB',50260.35,26156.65],['5700','Caisse',720,375],['6040','Achats de panneaux solaires',42500,0],['6041','Achats de verres de protection',6310,0],['6042','Achats de rails de fixation',3785,0],['6100','SBD',58500,0],['7040','Ventes de panneaux solaires',0,72763],['7041','Ventes de verres de protection',0,11232],['7042','Ventes de rails de fixation',0,32280],['7070','Prestations de services',0,28150]];
-const OPEN_LIBRA=[['1000','Capital souscrit',0,148000],['1730','Ets de crédit à plus d\'un an',0,30000],['2210','Construction',142000,0],['3400','Stock de marchandises',11000,0],['4000','Créances commerciales',16000,0],['4300','Ets de crédit à moins d\'un an',0,5000],['4400','Dettes commerciales',0,7500],['4500','Dettes fiscales',0,6200],['5500','Compte courant',27700,0]];
+const OPEN_LIBRA=[['1000','Capital souscrit',0,148000],['1730','Ets de crédit à plus d\'un an',0,30000],['2210','Construction',142000,0],['3400','Stock de marchandises',11000,0],['4000','Créances commerciales',16000,0],['4300','Ets de crédit à moins d\'un an',0,5000],['4400','Dettes commerciales',0,7500],['4520','Impôts et taxes à payer (dettes fiscales)',0,6200],['5500','Compte courant',27700,0]];
 const CSETS=[
 {id:'libre',l:'Feuille vierge',open:[],tp:null,r:[0,0]},
 {id:'interro',l:'Interrogation formative · SOLEIL PLUS (balance au 1/10)',open:OPEN_INTERRO,tp:'interro',r:[0,9]},
@@ -1728,16 +2186,24 @@ function calcChange(){
 }
 
 /* --- Plan comptable --- */
-let pQ='';
+let pQ='',pCls='all';
 function vPlan(){
-  return `<header class="grid" style="gap:10px"><span class="eyebrow">PCMN</span><h1 style="font-size:38px">Plan comptable</h1><p class="muted">Les comptes utilisés dans le cours, avec leur place et leur solde normal.</p>
-  <input type="search" class="search" id="pSearch" placeholder="Chercher un compte : 451, escompte, ONSS…" value="${esc(pQ)}" aria-label="Rechercher un compte"></header>
+  const cls=[['all','Tout'],['1','1'],['2','2'],['3','3'],['4','4'],['5','5'],['6','6'],['7','7'],['0','0'],['prof','Comptes des TP']];
+  return `<header class="grid" style="gap:10px"><span class="eyebrow">PCMN</span><h1 style="font-size:38px">Plan comptable minimum normalisé</h1><p class="muted" style="max-width:72ch">Le document officiel du cours : c'est la seule référence de comptes de l'app. Les comptes à 4 chiffres des TP (4110, 6040, 7041…) sont des subdivisions de ces comptes, choisies par la prof.</p>
+  <input type="search" class="search" id="pSearch" placeholder="Chercher : 451, escompte, ONSS, stock…" value="${esc(pQ)}" aria-label="Rechercher un compte">
+  <div class="chips" id="pChips">${cls.map(([k,l])=>`<button data-pc="${k}" aria-pressed="${pCls===k}">${k==='all'||k==='prof'?l:'Classe '+l}</button>`).join('')}</div></header>
   <div class="card" style="padding:0;overflow:hidden" id="pTable">${planTable()}</div>`;
 }
 function planTable(){
-  const q=pQ.trim().toLowerCase();const lab={A:'<span class="chip">Actif</span>',P:'<span class="chip red">Passif</span>',CH:'<span class="chip gold">Charge</span>',PR:'<span class="chip blue">Produit</span>','A/P':'<span class="chip">Actif</span> <span class="chip red">Passif</span>'};
-  const rows=PCMN.filter(r=>!q||r[0].startsWith(q)||r[1].toLowerCase().includes(q));
-  return rows.length?tbl(['N°','Compte','Place','Solde normal'],rows.map(r=>[`<span class="mono">${r[0]}</span>`,esc(r[1]),lab[r[2]],r[3]==='D'?'Débiteur':r[3]==='C'?'Créditeur':r[3]==='0'?'Soldé (transit)':'Selon le cas'])):'<p style="padding:20px" class="muted">Aucun compte ne correspond. Essaie un numéro (ex. 61) ou un mot (ex. stock).</p>';
+  const q=pQ.trim().toLowerCase();
+  const lab={A:'<span class="chip">Actif</span>',P:'<span class="chip red">Passif</span>',CH:'<span class="chip gold">Charge</span>',PR:'<span class="chip blue">Produit</span>','A/P':'<span class="chip">Actif</span> <span class="chip red">Passif</span>','Hors bilan':'<span class="chip">Hors bilan</span>','':''};
+  const sol=s=>s==='D'?'Débiteur':s==='C'?'Créditeur':s==='0'?'Soldé (transit)':s==='—'||!s?'':'Selon le cas';
+  if(pCls==='prof'){const rows=PCMN_PROF.filter(r=>!q||r[0].includes(q)||r[1].toLowerCase().includes(q));
+    return tbl(['Compte (TP)','Utilisation chez la prof','Compte du PCMN'],rows.map(r=>[`<span class="mono">${r[0]}</span>`,esc(r[1]),`<span class="mono">${r[2]}</span>`]))}
+  const rows=PCMN.filter(r=>(pCls==='all'||r[0][0]===pCls)&&(!q||r[0].startsWith(q)||r[1].toLowerCase().includes(q)));
+  if(!rows.length)return '<p style="padding:20px" class="muted">Aucun compte ne correspond. Essaie un numéro (ex. 61) ou un mot (ex. stock).</p>';
+  return tbl(['N°','Compte','Place','Solde normal'],rows.map(r=>{const lvl=r[0].replace(/-.*/,'').length;const head=lvl<=2;
+    return {cls:lvl===1?'hl':'',c:[`<span class="mono" style="padding-left:${Math.max(0,lvl-2)*12}px">${r[0]}</span>`,head?`<b>${esc(r[1])}</b>`:esc(r[1]),lab[r[2]]||'',sol(r[3])]}}));
 }
 
 /* ============ ROUTER ============ */
@@ -1776,6 +2242,7 @@ document.addEventListener('click',ev=>{
   if(t.dataset.qch){qFilter=t.dataset.qch;qOrder=null;qIdx=0;qAnswered=null;qScore={ok:0,n:0};return}
   if(t.dataset.done){const id=t.dataset.done;S.done[id]=!S.done[id];save();t.setAttribute('aria-pressed',!!S.done[id]);t.textContent=S.done[id]?'✓ Maîtrisé':'Marquer comme maîtrisé';
     const a=document.querySelector(`.toc a[data-sec="${id}"]`);if(a)a.classList.toggle('done',!!S.done[id]);const c=findSec(id).c,p=chProgress(c);const chip=document.querySelector('.ch-head .chip');if(chip)chip.textContent=`${p.d} / ${p.n} sections maîtrisées`;return}
+  if(t.dataset.pc){pCls=t.dataset.pc;route();return}
   // Cahier
   if(t.id==='ljAdd'){CH.rows.push(...blankRows(5));reCahier();return}
   if(t.dataset.ljdel!==undefined){CH.rows.splice(+t.dataset.ljdel,1);if(!CH.rows.length)CH.rows=blankRows(5);reCahier();return}
