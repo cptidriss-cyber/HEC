@@ -158,6 +158,16 @@ tr.hl td{background:var(--gold-soft)}
 .jp td.lblc{padding-left:40px}
 .jp tr.piece td{border-bottom:1.5px solid var(--ink);font-style:italic;color:var(--muted);text-align:center}
 .note-r{font-size:14px;color:var(--muted);border-left:2px solid var(--gold);padding-left:10px}
+.lj{min-width:720px;border:1.5px solid var(--ink)}
+.lj th,.lj td{border:1px solid var(--rule-2);padding:0}
+.lj th{padding:6px;text-align:center}
+.lj td.n{padding:4px 8px}
+.lj .c-n{width:44px}.lj .c-d{width:64px}.lj .c-a{width:86px}.lj .c-m{width:112px}.lj .c-x{width:28px}
+.lj input{width:100%;border:none;background:transparent;padding:5px 6px;font-size:14px;border-radius:0}
+.lj input.n{text-align:right}
+.lj input.cr{padding-left:36px}
+.lj input:focus{background:var(--green-soft);outline:none}
+.lj tr.rep td,.lj tr.tot td{padding:5px 8px;font-weight:600;background:var(--paper)}
 /* Exercices */
 .ex-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
 .ex-list{display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 220px);overflow:auto;position:sticky;top:20px}
@@ -1276,7 +1286,7 @@ ${tbl(['Charges','€','Produits','€'],[['Achats de draps de bain (1.062 − 5
 {d:'22/10',q:'Voiture pour le représentant : prix 25.500 € + frais accessoires 3.500 €. TVA déductible à 40 %. <span class="chip gold">2 pts</span>',c:[['Voiture (25.500 + 3.500)','29.000,00'],['TVA 21 %','6.090,00'],['TVA à récupérer (40 %)','2.436,00'],['Valeur voiture : 29.000 + 6.090 × 60 %','32.654,00']],s:[['D','2410','Voiture',32654],['D','4110','TVA à récupérer',2436],['C','4400','Fournisseurs',35090]],p:'Facture'},
 {d:'24/10',q:'Avis bancaire : paiement des factures du 10/10 (fournisseur + agence) et du 18/10 (client, dans les 8 jours). <span class="chip gold">2 pts</span>',c:[['Paiement TOPGLASS','25.540,00'],['Paiement agence','5.665,90'],['Encaissement client : 5.380,28 − 89,24','− 5.291,04'],['Sortie du CCB','25.914,86']],s:[['D','4400','Fournisseurs',31205.9],['D','6570','Escompte accordé',89.24],['C','4000','Clients',5380.28],['C','5500','Banque',25914.86]],p:'Avis bancaire',r:'−1 si en deux écritures.'}],
 outro:`<h3>Balance finale (comptes de bilan)</h3>
-${tbl(['N°','Libellé','Solde D','Solde C'],[['1000','Capital souscrit','',77000],['1400','Bénéfice reporté','',12320],['1730','Ets de crédit à + 1 an','',80000],['2300','IMO',190640,''],['2400','Mobilier de bureau',4500,''],['2410','Voiture',32654,''],['3400','Stock de panneaux',76930,''],['3410','Stock de verres',6523,''],['3420','Stock de rails',4210,''],['4000','Clients',69025.6,''],['4110','TVA à récupérer',41255.45,''],['4112','TVA à récupérer / Imp.',5363.4,''],['4400','Fournisseurs','',309055.37],['4510','TVA à payer','',8659.16],['4511','TVA à payer / VIC','',1938],['4519','CP TVA','',3592.57],['5500','CCB',78188.84,''],['5700','Caisse',345,''],{cls:'tot',c:['','Sous-total classes 1-5',509635.29,488972.53]}],{n:[2,3]})}
+${tbl(['N°','Libellé','Solde D','Solde C'],[['1000','Capital souscrit','',77000],['1400','Bénéfice reporté','',12320],['1730','Ets de crédit à + 1 an','',80000],['2300','IMO',190640,''],['2400','Mobilier de bureau',4500,''],['2410','Voiture',32654,''],['3400','Stock de panneaux',76930,''],['3410','Stock de verres',6523,''],['3420','Stock de rails',4210,''],['4000','Clients',69025.6,''],['4110','TVA à récupérer',41255.45,''],['4112','TVA à récupérer / Imp.',5363.4,''],['4400','Fournisseurs','',309055.37],['4510','TVA à payer','',8659.16],['4511','TVA à payer / VIC','',1938],['4519','CP TVA (soldé)','',''],['5500','CCB',78188.84,''],['5700','Caisse',345,''],{cls:'tot',c:['','Sous-total classes 1-5',509635.29,488972.53]}],{n:[2,3]})}
 <div class="box key"><b>Ce qu'il faut retenir (prof)</b><p>Lire attentivement l'énoncé et la balance (annoter, surligner) · gérer le temps · être cohérent.</p></div>`}
 ];
 const tpKey=a=>{a=String(a);if(a==='—')return null;if(/^(411|451)/.test(a))return a.slice(0,4);if(/^61/.test(a))return '61';return a.slice(0,3)};
@@ -1297,11 +1307,12 @@ const ICONS={
 accueil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>',
 cours:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>',
 tp:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 4h6l1 2h3v14H5V6h3z"/><path d="M9 13l2 2 4-4"/></svg>',
+cahier:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M4 8h16M9 3v18M15 8v13"/></svg>',
 exercices:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v16H4zM12 4v16M4 9h16"/></svg>',
 quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg>',
 outils:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2M16 15v3"/></svg>',
 plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2"/></svg>'};
-const NAV=[['accueil','Accueil'],['cours','Cours'],['tp','TP corrigés'],['exercices','Écritures'],['quiz','Quiz'],['outils','Outils'],['plan','Plan comptable']];
+const NAV=[['accueil','Accueil'],['cours','Cours'],['tp','TP corrigés'],['cahier','Cahier'],['exercices','Écritures'],['quiz','Quiz'],['outils','Outils'],['plan','Plan comptable']];
 function renderNav(cur){$('#nav').innerHTML=NAV.map(([k,l])=>`<a href="#${k==='cours'?'cours-'+S.last:k}" ${cur===k?'aria-current="page"':''}>${ICONS[k]}<span>${l}</span></a>`).join('')}
 
 /* ============ VUES ============ */
@@ -1331,7 +1342,7 @@ function vAccueil(){
     <span class="eyebrow">Correctifs de la prof</span>
     <h2 style="font-size:28px">TP corrigés et interrogation formative</h2>
     <p class="muted">${TPS.length} séries (TP1 à TP8, récap TVA, interro de novembre) avec la méthode exacte de la prof. Refais chaque écriture, l'app vérifie.</p>
-    <div class="row"><a class="btn primary" href="#tp-methode">Méthode de la prof</a><a class="btn" href="#tp-interro">Interrogation formative</a><span class="chip">${Object.keys(S.tp).length} écritures de TP réussies</span></div>
+    <div class="row"><a class="btn primary" href="#tp-methode">Méthode de la prof</a><a class="btn" href="#tp-interro">Interrogation formative</a><a class="btn" href="#cahier">Cahier (journal → grand livre → balance)</a><span class="chip">${Object.keys(S.tp).length} écritures de TP réussies</span></div>
   </section>
   <section class="grid" style="gap:12px">
     <div class="row" style="justify-content:space-between"><h2 style="font-size:28px">Les chapitres</h2></div>
@@ -1480,6 +1491,94 @@ function checkLines(sol,rows,keyFn){
   if(Math.abs(d-c)>0.011)out.push(`<span class="ko">Déséquilibre : débit ${fmt(d)} ≠ crédit ${fmt(c)}.</span>`);
   if(ok)out.unshift('<b class="ok">Correct, comme le correctif.</b>');
   return{ok,html:out.join('')};
+}
+
+/* --- Cahier : livre journal → grand livre → balance --- */
+const OPEN_ALPHA=[['1000','Capital souscrit',0,90000],['1400','Bénéfice reporté',0,29000],['1730','Ets de crédit à plus d\'un an',0,105000],['2210','Construction',165000,0],['3400','Stock de portes en bois',18000,0],['4000','Clients',47526.38,23500],['4110','TVA à récupérer',3450.51,3450.51],['4400','Fournisseurs',10960,19881.51],['4510','TVA à payer',8248.38,8248.38],['4519','CP TVA',4797.87,4797.87],['5500','Compte courant bancaire',94500,46502.87],['5700','Caisse',745,0],['6040','Achats de portes en bois',15890,0],['6100','SBD',541,0],['7040','Ventes de portes en bois',0,39278]];
+const OPEN_INTERRO=[['1000','Capital souscrit',0,77000],['1400','Bénéfice reporté',0,12320],['2300','I.M.O.',55640,0],['2400','Mobilier de bureau',4500,0],['3400','Stock de panneaux solaires',76930,0],['3410','Stock de verres de protection',6523,0],['3420','Stock de rails de fixation',4210,0],['4000','Clients',174754.25,117866.65],['4110','TVA à récupérer',23329.95,13217.5],['4400','Fournisseurs',25564.08,134424.95],['4510','TVA à payer',22588.37,30329.25],['4519','CP TVA',3592.57,3592.57],['5500','CCB',50260.35,26156.65],['5700','Caisse',720,375],['6040','Achats de panneaux solaires',42500,0],['6041','Achats de verres de protection',6310,0],['6042','Achats de rails de fixation',3785,0],['6100','SBD',58500,0],['7040','Ventes de panneaux solaires',0,72763],['7041','Ventes de verres de protection',0,11232],['7042','Ventes de rails de fixation',0,32280],['7070','Prestations de services',0,28150]];
+const OPEN_LIBRA=[['1000','Capital souscrit',0,148000],['1730','Ets de crédit à plus d\'un an',0,30000],['2210','Construction',142000,0],['3400','Stock de marchandises',11000,0],['4000','Créances commerciales',16000,0],['4300','Ets de crédit à moins d\'un an',0,5000],['4400','Dettes commerciales',0,7500],['4500','Dettes fiscales',0,6200],['5500','Compte courant',27700,0]];
+const CSETS=[
+{id:'libre',l:'Feuille vierge',open:[],tp:null,r:[0,0]},
+{id:'interro',l:'Interrogation formative · SOLEIL PLUS (balance au 1/10)',open:OPEN_INTERRO,tp:'interro',r:[0,9]},
+{id:'alpha',l:'Ex. 3.2 · ALPHA (balance au 30/11)',open:OPEN_ALPHA,tp:'tp32',r:[0,13]},
+{id:'cassoux',l:'Ex. 3.8 · CASSOUX (février)',open:[],tp:'tp38',r:[0,14]},
+{id:'photoprim',l:'Ex. 3.9 · PHOTOPRIM (décembre)',open:[],tp:'tp39',r:[0,13]},
+{id:'ardenne',l:'Récap 3.2 · ARDENNE OUTILS (mars)',open:[],tp:'tprecap',r:[0,14]},
+{id:'temo',l:'Ex. 3.13 · TEMO (décembre, stocks au 1/1)',open:[['3400','Stock de draps de bain',2160,0],['3410','Stock de draps de plage',5185,0],['AUT','Autres comptes (balance non fournie)',0,7345]],tp:'tp313',r:[0,14]},
+{id:'e218',l:'Ex. 2.18 avec TVA (ouverture incluse)',open:[],tp:'tp4',r:[0,8]},
+{id:'e221',l:'Ex. 2.21 avec TVA (ouverture incluse)',open:[],tp:'tp4',r:[8,19]},
+{id:'colin',l:'Ex. 2.15 · COLIN & CO (ouverture incluse)',open:[],tp:'tp3',r:[7,13]},
+{id:'libra',l:'Ex. 2.14 · LIBRA (bilan initial)',open:OPEN_LIBRA,tp:'tp3',r:[0,7]}];
+const blankRows=n=>Array.from({length:n},()=>({n:'',d:'',a:'',l:'',dm:'',cm:''}));
+let CH=store.get('cahier',{set:'interro',rows:blankRows(16),saved:{}});if(!CH.saved)CH.saved={};
+const saveCH=()=>store.set('cahier',CH);
+const accCode=a=>{a=String(a).trim();return a==='—'?'RES':a.replace(/\s/g,'')};
+function setOps(st){if(!st.tp)return[];const t=TPS.find(x=>x.id===st.tp);return t.ops.slice(st.r[0],st.r[1])}
+function opsToRows(ops,n0){const rows=[];ops.forEach((o,i)=>{o.s.forEach(([s,a,l,m],k)=>rows.push({n:k?'':String(n0+i),d:k?'':(o.d||''),a:a==='—'?'RES':a,l:(s==='C'?'à ':'')+l,dm:s==='D'?fmt(m):'',cm:s==='C'?fmt(m):''}));rows.push({n:'',d:'',a:'',l:o.p||'',dm:'',cm:''})});return rows}
+/* agrégation : open + lignes → comptes */
+function ledger(open,rows){
+  const acc={};const get=(a,l)=>acc[a]||(acc[a]={a,l:l||'',deb:[],cre:[]});
+  open.forEach(([a,l,d,c])=>{const x=get(a,l);if(d)x.deb.push(['(0)',d]);if(c)x.cre.push(['(0)',c])});
+  let curN='';rows.forEach(r=>{if(r.n.trim())curN=r.n.trim();const a=accCode(r.a);if(!a)return;const lbl=r.l.replace(/^\s*à\s+/i,'').trim();const x=get(a,a==='RES'?'Résultat':lbl);if(!x.l&&lbl)x.l=lbl;
+    const dm=parseAmt(r.dm),cm=parseAmt(r.cm);if(!isNaN(dm)&&dm)x.deb.push([`(${curN})`,dm]);if(!isNaN(cm)&&cm)x.cre.push([`(${curN})`,cm])});
+  return Object.values(acc).map(x=>{x.D=r2(x.deb.reduce((s,v)=>s+v[1],0));x.C=r2(x.cre.reduce((s,v)=>s+v[1],0));x.S=r2(x.D-x.C);return x}).sort((p,q)=>p.a.localeCompare(q.a,'fr',{numeric:true}));
+}
+const isBilan=a=>!/^[67]/.test(a);
+function balanceHtml(L){
+  const part=f=>L.filter(f);const sum=(arr,k)=>r2(arr.reduce((s,x)=>s+k(x),0));
+  const row=x=>[`<span class="mono">${x.a==='RES'?'—':x.a}</span>`,esc(x.l),x.D?x.D:'',x.C?x.C:'',x.S>0.004?x.S:'',x.S<-0.004?-x.S:''];
+  const sub=(arr,lab)=>({cls:'hl',c:['',lab,sum(arr,x=>x.D),sum(arr,x=>x.C),sum(arr,x=>Math.max(0,x.S)),sum(arr,x=>Math.max(0,-x.S))]});
+  const b=part(x=>isBilan(x.a)),g=part(x=>!isBilan(x.a));
+  const rows=[...b.map(row),sub(b,'Sous-total classes 1 à 5'),...(g.length?[...g.map(row),sub(g,'Sous-total classes 6 et 7')]:[]),{cls:'tot',c:['','TOTAUX',sum(L,x=>x.D),sum(L,x=>x.C),sum(L,x=>Math.max(0,x.S)),sum(L,x=>Math.max(0,-x.S))]}];
+  const okT=Math.abs(sum(L,x=>x.D)-sum(L,x=>x.C))<0.011;
+  return {html:tbl(['N° compte','Libellé','Total débit','Total crédit','Solde débiteur','Solde créditeur'],rows,{n:[2,3,4,5]}),ok:okT};
+}
+function vCahier(){
+  const st=CSETS.find(x=>x.id===CH.set)||CSETS[0];
+  const rep=st.open.length?[r2(st.open.reduce((s,x)=>s+x[2],0)),r2(st.open.reduce((s,x)=>s+x[3],0))]:null;
+  return `<header class="grid" style="gap:10px"><span class="eyebrow">Documents de TP</span><h1 style="font-size:38px">Cahier : journal, grand livre, balance</h1>
+  <p class="muted" style="max-width:74ch">Les trois documents de TP, au format de la prof. Tu remplis le <b>livre journal</b> ; le <b>grand livre</b> (comptes en T avec n° d'opération, SD / SC) et la <b>balance</b> se construisent tout seuls. Choisis un exercice pour partir de sa balance ou de son bilan initial, puis compare ta balance au correctif.</p>
+  <div class="row"><label style="min-width:260px;flex:1;max-width:460px">Exercice<select id="chSet">${CSETS.map(x=>`<option value="${x.id}" ${x.id===st.id?'selected':''}>${esc(x.l)}</option>`).join('')}</select></label>
+  ${st.tp?`<a class="btn sm" href="#tp-${st.tp}">Énoncé</a>`:''}<button class="btn sm" id="chLoadSol" ${st.tp?'':'disabled'}>Charger la correction</button><button class="btn sm ghost" id="chClear">Vider le journal</button></div></header>
+  <section class="card" style="display:flex;flex-direction:column;gap:10px;padding:16px">
+    <h2 style="font-size:22px;text-align:center;font-family:var(--body);font-weight:600;letter-spacing:.04em">LIVRE JOURNAL</h2>
+    <div class="tw"><table class="lj"><thead><tr><th class="c-n">N°</th><th class="c-d">Date</th><th class="c-a">N° compte</th><th>Libellé</th><th class="c-m">Débit</th><th class="c-m">Crédit</th><th class="c-x"></th></tr></thead><tbody id="ljBody">
+      <tr class="rep"><td></td><td></td><td></td><td style="text-align:right">Report :</td><td class="n">${rep?fmt(rep[0]):''}</td><td class="n">${rep?fmt(rep[1]):''}</td><td></td></tr>
+      ${CH.rows.map((r,i)=>`<tr><td><input data-c="n" data-i="${i}" id="lj-n${i}" value="${esc(r.n)}" aria-label="N°"></td><td><input data-c="d" data-i="${i}" id="lj-d${i}" value="${esc(r.d)}" aria-label="Date"></td><td><input class="mono" data-c="a" data-i="${i}" id="lj-a${i}" value="${esc(r.a)}" inputmode="numeric" aria-label="N° compte"></td><td><input data-c="l" data-i="${i}" id="lj-l${i}" value="${esc(r.l)}" aria-label="Libellé" class="${/^\s*à\s/i.test(r.l)?'cr':''}"></td><td><input class="mono n" data-c="dm" data-i="${i}" id="lj-dm${i}" value="${esc(r.dm)}" inputmode="decimal" aria-label="Débit"></td><td><input class="mono n" data-c="cm" data-i="${i}" id="lj-cm${i}" value="${esc(r.cm)}" inputmode="decimal" aria-label="Crédit"></td><td><button class="x" data-ljdel="${i}" aria-label="Supprimer la ligne">×</button></td></tr>`).join('')}
+      <tr class="tot"><td></td><td></td><td></td><td style="text-align:right">TOTAUX :</td><td class="n" id="ljTD"></td><td class="n" id="ljTC"></td><td></td></tr>
+    </tbody></table></div>
+    <div class="row"><button class="btn ghost sm" id="ljAdd">+ 5 lignes</button><span class="balance-line" id="ljCheck"></span></div>
+    <p class="muted" style="font-size:13px">Astuce : une ligne sans compte sert au nom de la pièce (« Facture d'achat »). Commence le libellé crédité par « à ». Le N° et la date se mettent sur la première ligne de l'écriture.</p>
+  </section>
+  <section class="card" style="display:flex;flex-direction:column;gap:12px;padding:16px">
+    <h2 style="font-size:22px;text-align:center;font-family:var(--body);font-weight:600;letter-spacing:.04em">GRAND LIVRE DES COMPTES</h2>
+    <div id="glOut"></div>
+  </section>
+  <section class="card" style="display:flex;flex-direction:column;gap:12px;padding:16px">
+    <h2 style="font-size:22px;text-align:center;font-family:var(--body);font-weight:600;letter-spacing:.04em">BALANCE DES COMPTES</h2>
+    <div id="balOut"></div>
+    ${st.tp?`<div class="row"><button class="btn primary sm" id="chCompare">Comparer ma balance au correctif</button></div><div class="fb" id="cmpOut"></div>`:''}
+  </section>`;
+}
+function calcCahier(){
+  const st=CSETS.find(x=>x.id===CH.set)||CSETS[0];
+  const L=ledger(st.open,CH.rows);
+  let d=0,c=0;CH.rows.forEach(r=>{const a=parseAmt(r.dm),b=parseAmt(r.cm);if(!isNaN(a))d+=a;if(!isNaN(b))c+=b});
+  const rd=r2(st.open.reduce((s,x)=>s+x[2],0)),rc=r2(st.open.reduce((s,x)=>s+x[3],0));
+  const td=$('#ljTD'),tc=$('#ljTC');if(!td)return;
+  td.textContent=fmt(rd+d);tc.textContent=fmt(rc+c);
+  $('#ljCheck').innerHTML=Math.abs(d-c)<0.011?(d?'<span style="color:var(--green)">Journal équilibré</span>':''):`<span style="color:var(--red)">Écart débit − crédit : ${fmt(d-c)}</span>`;
+  $('#glOut').innerHTML=L.length?Ts(L.map(x=>T(`${x.a==='RES'?'':x.a+' '}${esc(x.l)}`,x.deb,x.cre,Math.abs(x.S)<0.005?'soldé':(x.S>0?'SD '+fmt(x.S):'SC '+fmt(-x.S))))):'<p class="muted">Les comptes apparaîtront ici dès la première ligne du journal.</p>';
+  const B=balanceHtml(L);$('#balOut').innerHTML=L.length?B.html+(B.ok?'<p style="color:var(--green);font-size:14px">Total débit = total crédit : balance équilibrée.</p>':'<p style="color:var(--red);font-size:14px">Balance déséquilibrée : vérifie ton journal.</p>'):'<p class="muted">Vide.</p>';
+  saveCH();
+}
+function compareCahier(){
+  const st=CSETS.find(x=>x.id===CH.set);const mine=ledger(st.open,CH.rows),ref=ledger(st.open,opsToRows(setOps(st),1));
+  const m={};mine.forEach(x=>m[x.a]=x.S);const r={};ref.forEach(x=>r[x.a]={S:x.S,l:x.l});
+  const out=[];let ok=true;
+  Object.keys(r).forEach(a=>{const mv=m[a]||0,rv=r[a].S;if(Math.abs(mv-rv)>0.011){ok=false;out.push(`<span class="ko">✗ ${a==='RES'?'Résultat':a} ${esc(r[a].l)} : ton solde ${mv>=0?'SD':'SC'} ${fmt(Math.abs(mv))}, correctif ${rv>=0?'SD':'SC'} ${fmt(Math.abs(rv))}</span>`)}});
+  Object.keys(m).forEach(a=>{if(!(a in r)&&Math.abs(m[a])>0.004){ok=false;out.push(`<span class="ko">✗ Compte ${esc(a)} absent du correctif (solde ${fmt(m[a])})</span>`)}});
+  $('#cmpOut').innerHTML=ok?'<b class="ok">Balance identique au correctif.</b>':out.join('');
 }
 
 /* --- Outils --- */
@@ -1644,11 +1743,12 @@ function planTable(){
 /* ============ ROUTER ============ */
 function route(){
   const h=(location.hash||'#accueil').slice(1);let cur=h.split('-')[0];
-  if(!['accueil','cours','tp','exercices','quiz','outils','plan'].includes(cur))cur='accueil';
+  if(!['accueil','cours','tp','cahier','exercices','quiz','outils','plan'].includes(cur))cur='accueil';
   const v=$('#view');
   if(cur==='accueil')v.innerHTML=vAccueil();
   else if(cur==='cours')v.innerHTML=vCours(h.split('-')[1]||S.last);
   else if(cur==='tp')v.innerHTML=vTP(h.slice(3)||null);
+  else if(cur==='cahier'){v.innerHTML=vCahier();calcCahier()}
   else if(cur==='exercices')v.innerHTML=vExercices();
   else if(cur==='quiz')v.innerHTML=vQuiz();
   else if(cur==='outils'){v.innerHTML=vOutils();initTool()}
@@ -1659,6 +1759,7 @@ function route(){
   if(cur==='exercices')updBal();
 }
 let pendingSec=null;
+function reCahier(){const y=window.scrollY;$('#view').innerHTML=vCahier();calcCahier();window.scrollTo(0,y)}
 function rerender(){const y=window.scrollY;const h=(location.hash||'').slice(1);$('#view').innerHTML=vTP(h.slice(3)||null);window.scrollTo(0,y)}
 
 function initTool(){
@@ -1675,6 +1776,12 @@ document.addEventListener('click',ev=>{
   if(t.dataset.qch){qFilter=t.dataset.qch;qOrder=null;qIdx=0;qAnswered=null;qScore={ok:0,n:0};return}
   if(t.dataset.done){const id=t.dataset.done;S.done[id]=!S.done[id];save();t.setAttribute('aria-pressed',!!S.done[id]);t.textContent=S.done[id]?'✓ Maîtrisé':'Marquer comme maîtrisé';
     const a=document.querySelector(`.toc a[data-sec="${id}"]`);if(a)a.classList.toggle('done',!!S.done[id]);const c=findSec(id).c,p=chProgress(c);const chip=document.querySelector('.ch-head .chip');if(chip)chip.textContent=`${p.d} / ${p.n} sections maîtrisées`;return}
+  // Cahier
+  if(t.id==='ljAdd'){CH.rows.push(...blankRows(5));reCahier();return}
+  if(t.dataset.ljdel!==undefined){CH.rows.splice(+t.dataset.ljdel,1);if(!CH.rows.length)CH.rows=blankRows(5);reCahier();return}
+  if(t.id==='chLoadSol'){const st=CSETS.find(x=>x.id===CH.set);const ops=setOps(st);CH.rows=[...opsToRows(ops,ops[0]&&ops[0].p==='Ouverture'?0:1),...blankRows(4)];reCahier();return}
+  if(t.id==='chClear'){CH.rows=blankRows(16);reCahier();return}
+  if(t.id==='chCompare'){compareCahier();return}
   // TP
   if(t.dataset.tp){location.hash='tp-'+t.dataset.tp;return}
   if(t.id==='tpRev'){tpRev=!tpRev;store.set('tprev',tpRev);rerender();return}
@@ -1710,6 +1817,7 @@ document.addEventListener('click',ev=>{
 document.addEventListener('input',ev=>{
   const t=ev.target;
   if(t.closest('[data-tpop]')){const id=t.closest('[data-tpop]').dataset.tpop;tpRows[id][+t.dataset.r][t.dataset.k]=t.value;return}
+  if(t.closest('#ljBody')&&t.dataset.c){CH.rows[+t.dataset.i][t.dataset.c]=t.value;if(t.dataset.c==='l')t.classList.toggle('cr',/^\s*à\s/i.test(t.value));calcCahier();return}
   if(t.closest('#entry')&&t.dataset.i!==undefined){exRows[exCur][+t.dataset.i][t.dataset.k]=t.value;updBal();return}
   if(t.dataset.li!==undefined){const L=T_INV.lines[+t.dataset.li];L[t.dataset.k]=t.dataset.k==='l'?t.value:+t.value;calcInvoice();return}
   if(t.id==='invTr'||t.id==='invEsc'){T_INV[t.id==='invTr'?'tr':'esc']=+t.value;calcInvoice();return}
@@ -1725,6 +1833,7 @@ document.addEventListener('input',ev=>{
 document.addEventListener('change',ev=>{
   const t=ev.target;
   if(t.id==='chSel'){location.hash='cours-'+t.value;return}
+  if(t.id==='chSet'){CH.saved[CH.set]=CH.rows;CH.set=t.value;CH.rows=CH.saved[t.value]||blankRows(16);saveCH();reCahier();return}
   if(t.closest('[data-tpop]')){const id=t.closest('[data-tpop]').dataset.tpop;tpRows[id][+t.dataset.r][t.dataset.k]=t.value;return}
   if(t.closest('#entry')&&t.dataset.i!==undefined){exRows[exCur][+t.dataset.i][t.dataset.k]=t.value;updBal();return}
   if(t.dataset.li!==undefined&&t.dataset.k==='t'){T_INV.lines[+t.dataset.li].t=+t.value;calcInvoice();return}
