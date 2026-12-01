@@ -1,0 +1,1360 @@
+<title>Grand Livre HEC</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: un registre comptable — reliure verte à gauche (les "livres"), une page de grand livre à la fois, chiffres en colonnes mono. */
+:root{
+  --paper:#F4F6F2; --sheet:#FFFFFF; --ink:#17201C; --muted:#5D6862; --rule:#DCE2DB; --rule-2:#C9D2CA;
+  --green:#1C5A45; --green-soft:#E2EDE7; --red:#9A302A; --red-soft:#F5E4E2; --gold:#86661B; --gold-soft:#F2EAD6;
+  --blue:#2C4F86; --blue-soft:#E4EAF4;
+  --display:"Newsreader","Iowan Old Style",Georgia,serif;
+  --body:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --r:6px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#101513; --sheet:#171E1B; --ink:#E4EBE7; --muted:#93A199; --rule:#28322D; --rule-2:#34403A;
+  --green:#7DC6A6; --green-soft:#19291F; --red:#EF8B83; --red-soft:#2E1C1A; --gold:#D8B460; --gold-soft:#2A2416;
+  --blue:#93B2E8; --blue-soft:#1A2232; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#101513; --sheet:#171E1B; --ink:#E4EBE7; --muted:#93A199; --rule:#28322D; --rule-2:#34403A;
+  --green:#7DC6A6; --green-soft:#19291F; --red:#EF8B83; --red-soft:#2E1C1A; --gold:#D8B460; --gold-soft:#2A2416;
+  --blue:#93B2E8; --blue-soft:#1A2232; color-scheme:dark}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:4px}
+h1,h2,h3,h4{font-family:var(--display);font-weight:500;letter-spacing:-.005em;text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+a{color:var(--green)}
+.app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100%}
+.rail{position:sticky;top:0;height:100vh;padding:26px 16px;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:26px;background:var(--sheet)}
+.brand{padding-left:10px;display:flex;flex-direction:column;gap:6px}
+.brand b{font-family:var(--display);font-weight:500;font-size:28px;line-height:1}
+.brand small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:11px;padding:9px 10px;border-radius:6px;color:var(--muted);text-decoration:none;font-weight:500;font-size:14.5px}
+.nav a svg{width:18px;height:18px;flex:none}
+.nav a:hover{color:var(--ink);background:var(--paper)}
+.nav a[aria-current="page"]{color:var(--green);background:var(--green-soft)}
+.rail-foot{margin-top:auto;font-size:12px;color:var(--muted);padding-left:10px;display:flex;flex-direction:column;gap:8px}
+.theme-btn{align-self:flex-start;border:1px solid var(--rule);background:transparent;border-radius:999px;padding:4px 10px;font-size:12px;cursor:pointer;color:var(--muted)}
+main{padding-block:36px 120px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));min-width:0}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:26px}
+.eyebrow{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:var(--r);padding:20px;min-width:0}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--rule-2);background:var(--sheet);padding:7px 14px;border-radius:999px;cursor:pointer;font-weight:500;font-size:14px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--green);color:var(--sheet);border-color:var(--green)}
+.btn.ghost{border-color:transparent;background:transparent;color:var(--muted)}
+.btn.sm{padding:4px 10px;font-size:13px}
+.btn:disabled{opacity:.5;cursor:default}
+input[type=text],input[type=number],input[type=search],select{width:100%;background:var(--paper);border:1px solid var(--rule-2);border-radius:6px;padding:7px 10px}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--muted);font-weight:500;min-width:0}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--green-soft);color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chip.gold{background:var(--gold-soft);color:var(--gold)}
+.chip.red{background:var(--red-soft);color:var(--red)}
+.chip.blue{background:var(--blue-soft);color:var(--blue)}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--rule-2);background:var(--sheet);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer;color:var(--muted)}
+.chips button[aria-pressed="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+
+/* Accueil */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px}
+.hero-main{padding:30px;display:flex;flex-direction:column;gap:18px}
+.hero-main h1{font-size:clamp(32px,4vw,46px)}
+.equation{font-family:var(--display);font-size:clamp(24px,3vw,34px);display:flex;gap:2px 14px;flex-wrap:wrap;align-items:baseline;padding:16px 0;border-block:1px solid var(--rule)}
+.equation span{white-space:nowrap}
+.equation em{font-style:normal;color:var(--green)}
+.progress-big{display:flex;flex-direction:column;gap:14px;padding:24px}
+.bar{height:6px;background:var(--rule);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-radius:3px}
+.ch-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ch-card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);padding:18px}
+.ch-card:hover{border-color:var(--green)}
+.ch-card .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ch-card h3{font-size:21px}
+.ch-num{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.ess{counter-reset:e;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.ess li{list-style:none;padding:12px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:30px minmax(0,1fr);gap:6px}
+.ess li::before{counter-increment:e;content:counter(e,decimal-leading-zero);font-family:var(--mono);color:var(--gold);font-size:13px;padding-top:2px}
+.ess{padding:0;margin:0}
+
+/* Cours */
+.reader{display:grid;grid-template-columns:230px minmax(0,1fr);gap:34px;align-items:start}
+.toc{position:sticky;top:20px;display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 40px);overflow:auto;padding-right:4px}
+.toc .ch-sel{margin-bottom:12px}
+.toc a{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:6px;text-decoration:none;color:var(--muted);font-size:13.5px;line-height:1.35}
+.toc a:hover{background:var(--sheet);color:var(--ink)}
+.toc a .dot{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--rule-2);flex:none;margin-top:5px}
+.toc a.done .dot{background:var(--green);border-color:var(--green)}
+.content{display:flex;flex-direction:column;gap:22px;min-width:0;max-width:800px}
+.ch-head{display:flex;flex-direction:column;gap:10px;padding-bottom:18px;border-bottom:1px solid var(--rule)}
+.ch-head h1{font-size:clamp(30px,3.6vw,42px)}
+.sec{display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px;padding-bottom:26px;border-bottom:1px solid var(--rule)}
+.sec>header{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec h2{font-size:27px}
+.sec h3{font-size:20px;margin-top:6px}
+.sec h4{font-family:var(--body);font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:4px}
+.sec ul,.sec ol{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:4px}
+.sec li::marker{color:var(--muted)}
+.done-btn{border:1px solid var(--rule-2);background:var(--sheet);border-radius:999px;padding:4px 12px;font-size:13px;cursor:pointer;color:var(--muted);display:inline-flex;gap:6px;align-items:center}
+.done-btn[aria-pressed="true"]{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+.box{border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:8px;border:1px solid}
+.box>b:first-child{font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.box.key{background:var(--gold-soft);border-color:color-mix(in srgb,var(--gold) 35%,transparent)}
+.box.key>b:first-child{color:var(--gold)}
+.box.trap{background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 30%,transparent)}
+.box.trap>b:first-child{color:var(--red)}
+.box.todo{background:var(--blue-soft);border-color:color-mix(in srgb,var(--blue) 30%,transparent)}
+.box.todo>b:first-child{color:var(--blue)}
+.box ul{padding-left:20px}
+.ex{border:1px solid var(--rule);border-radius:var(--r);background:var(--sheet);overflow:hidden}
+.ex>.ex-h{padding:12px 16px;border-bottom:1px solid var(--rule);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.ex>.ex-h b{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+.ex>.ex-b{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.tw{overflow-x:auto;max-width:100%}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;background:var(--paper)}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td{font-weight:600;border-top:1.5px solid var(--ink);border-bottom:none}
+tr.hl td{background:var(--gold-soft)}
+.je{font-size:14px}
+.je td.acc{font-family:var(--mono);white-space:nowrap}
+.je tr.cr td.lbl{padding-left:34px}
+.je tr.cr td.lbl::before{content:"à ";color:var(--muted)}
+.je caption{caption-side:top;text-align:left;font-size:13px;color:var(--muted);padding:0 0 6px}
+.formula{font-family:var(--mono);font-size:14px;background:var(--paper);border:1px solid var(--rule);border-radius:6px;padding:10px 14px;line-height:1.75;overflow-x:auto}
+.formula .op{color:var(--muted)}
+.formula .res{color:var(--green);font-weight:500}
+.t-accounts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.tacc{font-family:var(--mono);font-size:13px;min-width:0}
+.tacc .tn{text-align:center;font-family:var(--body);font-weight:600;font-size:13px;border-bottom:1.5px solid var(--ink);padding-bottom:3px}
+.tacc .tb{display:grid;grid-template-columns:1fr 1fr}
+.tacc .tb>div{padding:4px 6px;display:flex;flex-direction:column;gap:2px}
+.tacc .tb>div:first-child{border-right:1.5px solid var(--ink)}
+.tacc .tb span{display:flex;justify-content:space-between;gap:6px}
+.tacc .tb span i{color:var(--muted);font-style:normal}
+.tacc .ts{font-size:12px;color:var(--green);text-align:center;padding-top:3px;border-top:1px dashed var(--rule-2)}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px}
+.flow span{border:1px solid var(--rule-2);background:var(--sheet);border-radius:6px;padding:5px 10px}
+.flow i{color:var(--muted);font-style:normal}
+
+/* Exercices */
+.ex-layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}
+.ex-list{display:flex;flex-direction:column;gap:2px;max-height:calc(100vh - 220px);overflow:auto;position:sticky;top:20px}
+.ex-list button{text-align:left;border:none;background:transparent;padding:8px 10px;border-radius:6px;cursor:pointer;display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;font-size:13.5px;line-height:1.35;color:var(--muted)}
+.ex-list button:hover{background:var(--sheet);color:var(--ink)}
+.ex-list button[aria-current="true"]{background:var(--sheet);color:var(--ink);box-shadow:0 0 0 1px var(--rule)}
+.ex-list .st{font-family:var(--mono);font-size:12px}
+.ex-list .st.ok{color:var(--green)}
+.entry-grid{display:flex;flex-direction:column;gap:6px}
+.entry-row{display:grid;grid-template-columns:76px minmax(0,1.2fr) minmax(0,1fr) 34px;gap:6px;align-items:center}
+.entry-row.head{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.entry-row input{font-family:var(--mono)}
+.entry-row .x{border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:18px;line-height:1}
+.fb{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.fb .ok{color:var(--green)}
+.fb .ko{color:var(--red)}
+.balance-line{font-family:var(--mono);font-size:13px;color:var(--muted)}
+
+/* Quiz */
+.quiz{max-width:760px;display:flex;flex-direction:column;gap:16px}
+.q-text{font-family:var(--display);font-size:24px;line-height:1.3}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opts button{text-align:left;border:1px solid var(--rule-2);background:var(--sheet);border-radius:var(--r);padding:11px 14px;cursor:pointer;display:grid;grid-template-columns:24px minmax(0,1fr);gap:8px}
+.opts button:hover:not(:disabled){border-color:var(--ink)}
+.opts button .l{font-family:var(--mono);color:var(--muted)}
+.opts button.right{border-color:var(--green);background:var(--green-soft)}
+.opts button.wrong{border-color:var(--red);background:var(--red-soft)}
+.opts button:disabled{cursor:default;color:var(--ink)}
+
+/* Outils */
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:0}
+.tabs button{border:none;background:transparent;padding:9px 14px;cursor:pointer;color:var(--muted);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--green);border-bottom-color:var(--green)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.inv-row{display:grid;grid-template-columns:minmax(0,1.4fr) 70px 90px 70px 80px 30px;gap:6px;align-items:end}
+.mv-row{display:grid;grid-template-columns:90px 80px 100px 30px;gap:6px;align-items:end}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{border:1px solid var(--rule);border-radius:var(--r);padding:12px;background:var(--paper)}
+.kpi span{display:block;font-size:12px;color:var(--muted)}
+.kpi b{font-family:var(--mono);font-size:19px;font-weight:500}
+.search{max-width:360px}
+
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .rail{position:sticky;top:env(safe-area-inset-top,0px);height:auto;flex-direction:row;align-items:center;padding:10px max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px));gap:12px;z-index:5;border-right:none;border-bottom:1px solid var(--rule);overflow-x:auto}
+  body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sheet)}
+  .brand small,.rail-foot{display:none}
+  .brand b{font-size:21px;white-space:nowrap}
+  .nav{flex-direction:row;gap:2px}
+  .nav a{padding:7px 9px;white-space:nowrap}
+  .nav a span{display:none}
+  .nav a[aria-current="page"] span{display:inline}
+  main{padding-top:22px}
+  .hero,.reader,.ex-layout,.tool{grid-template-columns:minmax(0,1fr)}
+  .toc{position:static;max-height:none}
+  .toc a{display:none}
+  .ex-list{position:static;max-height:240px}
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .ch-list,.ess,.g2,.g3,.g4,.form-grid,.kpis{grid-template-columns:minmax(0,1fr)}
+  .inv-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);}
+  .inv-row .wide{grid-column:1/-1}
+  .entry-row{grid-template-columns:64px minmax(0,1fr) minmax(0,1fr) 28px}
+  .sec h2{font-size:24px}
+  .hero-main{padding:22px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div class="app">
+  <aside class="rail">
+    <div class="brand"><b>Grand Livre</b><small>Comptabilité · HEC</small></div>
+    <nav class="nav" id="nav"></nav>
+    <div class="rail-foot">
+      <span>Cours ch. 2 → 3.7 · 2026-2027</span>
+      <button class="theme-btn" id="themeBtn" type="button">Thème : auto</button>
+    </div>
+  </aside>
+  <main><div class="wrap" id="view"></div></main>
+</div>
+
+<script>
+/* ============ Helpers ============ */
+const $=s=>document.querySelector(s);
+const fmt=(n,d=2)=>(Math.round(n*100)/100).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
+const r2=x=>Math.round((x+Number.EPSILON)*100)/100;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const store={get(k,d){try{const v=localStorage.getItem('grandlivre:'+k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem('grandlivre:'+k,JSON.stringify(v))}catch{}}};
+
+const key=(h,t='À retenir')=>`<div class="box key"><b>${t}</b>${h}</div>`;
+const trap=(h,t='Piège classique')=>`<div class="box trap"><b>${t}</b>${h}</div>`;
+const todo=h=>`<div class="box todo"><b>À compléter avec tes notes</b>${h}</div>`;
+const ex=(t,h)=>`<div class="ex"><div class="ex-h"><b>Exemple</b><span>${t}</span></div><div class="ex-b">${h}</div></div>`;
+const F=h=>`<div class="formula">${h}</div>`;
+function tbl(head,rows,opts={}){
+  const n=opts.n||[];
+  return `<div class="tw"><table><thead><tr>${head.map((h,i)=>`<th class="${n.includes(i)?'n':''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>{const cls=r.cls||'';const cells=r.c||r;return `<tr class="${cls}">${cells.map((c,i)=>`<td class="${n.includes(i)?'n':''}">${typeof c==='number'?fmt(c):c}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>`;
+}
+/* Écriture au journal : lignes [sens 'D'|'C', 'compte libellé', montant] */
+function J(lines,cap){
+  let d=0,c=0;
+  const rows=lines.map(([s,acc,a])=>{const m=acc.match(/^(\S+)\s+(.*)$/)||[0,acc,''];if(s==='D')d+=a;else c+=a;
+    return `<tr class="${s==='C'?'cr':''}"><td class="acc">${m[1]}</td><td class="lbl">${m[2]}</td><td class="n">${s==='D'?fmt(a):''}</td><td class="n">${s==='C'?fmt(a):''}</td></tr>`}).join('');
+  return `<div class="tw"><table class="je">${cap?`<caption>${cap}</caption>`:''}<thead><tr><th>Compte</th><th>Libellé</th><th class="n">Débit</th><th class="n">Crédit</th></tr></thead><tbody>${rows}<tr class="tot"><td></td><td>Total</td><td class="n">${fmt(d)}</td><td class="n">${fmt(c)}</td></tr></tbody></table></div>`;
+}
+/* Compte en T : [nom, [[ref,montant]...] débit, [...] crédit, solde texte] */
+function T(name,deb,cre,solde){
+  const side=a=>a.map(([r,v])=>`<span><i>${r}</i>${fmt(v)}</span>`).join('')||'<span>&nbsp;</span>';
+  return `<div class="tacc"><div class="tn">${name}</div><div class="tb"><div>${side(deb)}</div><div>${side(cre)}</div></div>${solde?`<div class="ts">${solde}</div>`:''}</div>`;
+}
+const Ts=arr=>`<div class="t-accounts">${arr.join('')}</div>`;
+
+/* ============ COURS ============ */
+const COURSE=[
+{id:'2',num:'2',title:'Principes fondamentaux',sub:'Bilan, partie double, comptes, plan comptable, comptabilité complète',sections:[
+{id:'2-1',t:'2.1 Le patrimoine et le bilan',h:`
+<p>Le <b>patrimoine</b> (au sens financier) est l'ensemble des éléments valorisables d'une entreprise, photographiés à un moment X. Il comprend :</p>
+${tbl(['Élément','Nature','Exemples'],[
+['Avoirs','positif','immeubles, terrains, stocks, argent'],
+['Droits','positif','créances, participations, acompte versé'],
+['Dettes','négatif','banque, associés, fournisseurs'],
+['Obligations','négatif','acompte reçu pour une livraison à faire']])}
+${ex('Patrimoine de M. X',`
+${tbl(['Éléments positifs (avoirs + droits)','€','Éléments négatifs (dettes)','€'],[
+['Maison',300000,'Emprunt hypothécaire (capital restant)',200000],
+['Terrain',50000,'Dette à un ami',1000],
+['Mobilier',15000,'Solde à payer sur mobilier',5000],
+['Acompte versé sur mobilier',500,'',''],
+['Créance sur sa sœur',2000,'',''],
+['Compte en banque',1200,'',''],
+['Argent en caisse',20,'',''],
+{cls:'tot',c:['Total positif',368720,'Total négatif',206000]}],{n:[1,3]})}
+${F(`Patrimoine net <span class="op">=</span> 368.720 <span class="op">−</span> 206.000 <span class="op">=</span> <span class="res">161.720 €</span>`)}
+`)}
+${trap(`<p>Les <b>intérêts futurs</b> de l'emprunt (90.000 € sur 20 ans) ne sont <b>pas</b> une dette aujourd'hui : seul le <b>capital restant dû</b> (200.000 €) figure au passif. Les intérêts deviendront des charges au fil du temps.</p><p>L'<b>acompte versé</b> (500 €) est un <b>droit</b> (actif) ; le <b>solde à payer</b> (5.000 €) est une <b>dette</b>.</p>`)}
+<h3>Notions de base</h3>
+<ul><li><b>Patrimoine net</b> (expression juridique) = avoirs et droits − dettes et obligations.</li>
+<li><b>Patrimoine brut</b> = moyens d'action = <b>ACTIF</b>.</li></ul>
+${key(`${F(`Actif <span class="op">−</span> Dettes <span class="op">=</span> Patrimoine net<br>Actif <span class="op">=</span> Dettes <span class="op">+</span> Patrimoine net <span class="op">=</span> <span class="res">PASSIF</span><br>Actif <span class="op">−</span> Passif <span class="op">=</span> 0`)}<p>Le bilan est <b>toujours équilibré</b> : à gauche l'actif (avoirs et droits), à droite le passif (patrimoine net + dettes).</p>`,'L\'équation fondamentale')}
+<h3>Origine et évolution du patrimoine net</h3>
+<ul><li><b>Origine</b> : la mise de fonds initiale (personne physique) ou les apports des associés (société). Les associés ont des droits mais ne peuvent pas retirer leurs apports librement.</li>
+<li><b>Évolution</b> : le <b>résultat</b> (bénéfice ou perte), les <b>subsides</b> en capital, les <b>apports nouveaux</b>.</li></ul>`},
+
+{id:'2-2',t:'2.2 Ressources et emplois',h:`
+<p>Lecture financière du bilan : le <b>passif</b> dit <b>d'où viennent les fonds</b> (ressources), l'<b>actif</b> dit <b>ce qu'on en a fait</b> (emplois).</p>
+<h3>Ressources (passif)</h3>
+<ul><li><b>Apports</b> (capital / apport) + <b>autofinancement</b> (bénéfices gardés) (+ subsides) = <b>fonds propres</b>.</li>
+<li><b>Capitaux de tiers</b> : dettes.</li></ul>
+${F(`Fonds propres <span class="op">+</span> Dettes à plus d'un an <span class="op">=</span> <span class="res">CAPITAUX PERMANENTS</span> <span class="op">→ financent le cycle d'investissement</span><br>Dettes à un an au plus <span class="op">→ financent le cycle d'exploitation</span>`)}
+<h3>Emplois (actif)</h3>
+<ul><li>Cycle d'investissement → <b>actifs immobilisés</b> (restent durablement).</li>
+<li>Cycle d'exploitation → <b>actifs circulants</b> (stocks, créances, trésorerie : tournent vite).</li></ul>
+${tbl(['Emplois (Actif)','Ressources (Passif)'],[
+['Frais d\'établissement','Capitaux propres <span class="chip">capitaux permanents</span>'],
+['Actifs immobilisés','Dettes à plus d\'un an <span class="chip">capitaux permanents</span>'],
+['Actifs circulants','Dettes à un an au plus']])}
+${key(`<p>Règle de bon sens financier : ce qui reste longtemps (immobilisés) doit être financé par des ressources longues (capitaux permanents).</p>`)}`},
+
+{id:'2-3',t:'2.3 Le contenu du bilan',h:`
+<p>Le bilan belge compte <b>10 rubriques à l'actif</b> et <b>10 au passif</b>.</p>
+${tbl(['Actif','Passif'],[
+['<b>Frais d\'établissement</b>','<b>Fonds propres</b>'],
+['<b>Actifs immobilisés</b>','Capital / Apport'],
+['· Immobilisations incorporelles','Primes d\'émission'],
+['· Immobilisations corporelles','Plus-values de réévaluation'],
+['· Immobilisations financières','Réserves'],
+['<b>Actifs circulants</b>','Résultat reporté (bénéfice ou perte)'],
+['· Créances à plus d\'un an','Subsides en capital'],
+['· Stocks (et commandes en cours)','<b>Provisions et impôts différés</b>'],
+['· Créances à un an au plus','· Provisions pour risques et charges'],
+['· Placements de trésorerie','· Impôts différés'],
+['· Valeurs disponibles','<b>Dettes</b>'],
+['· Comptes de régularisation','· Dettes à plus d\'un an'],
+['','· Dettes à un an au plus'],
+['','· Comptes de régularisation']])}
+${key(`<p>L'actif est classé par <b>liquidité croissante</b> (du plus durable au plus liquide : immobilisé → stocks → créances → trésorerie). Le passif est classé par <b>exigibilité croissante</b> (fonds propres → dettes long terme → dettes court terme).</p>`)}`},
+
+{id:'2-4',t:'2.4 Les mutations du bilan',h:`
+<p>Chaque opération modifie <b>au moins deux postes</b> du bilan, et le bilan reste équilibré après chaque opération.</p>
+${ex('Création d\'une SA et premières opérations',`
+${tbl(['#','Opération','Effet','Type'],[
+['1','Apport en liquide : 80.000 € (extrait n°1)','Banque +80.000 / Capital +80.000','A↑ P↑'],
+['2','Achat machine 2.200 €, paiement à 30 jours','Machine +2.200 / Fournisseur +2.200','A↑ P↑'],
+['3','Achat terrain 30.000 € financé par emprunt à 5 ans','Terrain +30.000 / Dette > 1 an +30.000','A↑ P↑'],
+['4','Paiement de la machine (extrait n°2)','Fournisseur −2.200 / Banque −2.200','P↓ A↓'],
+['5','Achat ordinateur 2.000 €, paiement immédiat','Ordinateur +2.000 / Banque −2.000','A↑ A↓'],
+['6','6.000 € de l\'emprunt à rembourser dans l\'année','Dette > 1 an −6.000 / Dette ≤ 1 an +6.000','P↓ P↑'],
+['7','Services prestés : 7.000 €','Clients +7.000 / Résultat +7.000','A↑ P↑ (PN)'],
+['8','Encaissement clients 1.500 € (extrait n°4)','Banque +1.500 / Clients −1.500','A↑ A↓'],
+['9','Vol de la carte bancaire : 150 €','Banque −150 / Résultat −150','A↓ P↓ (PN)']])}
+<h4>Bilan après les 9 opérations</h4>
+${tbl(['Actif','€','Passif','€'],[
+['Terrain',30000,'Capital',80000],
+['Machine',2200,'Résultat (7.000 − 150)',6850],
+['Ordinateur',2000,'Dettes à plus d\'un an',24000],
+['Clients',5500,'Dettes à plus d\'un an échéant dans l\'année',6000],
+['Banque',77150,'',''],
+{cls:'tot',c:['Total',116850,'Total',116850]}],{n:[1,3]})}
+`)}
+${key(`<p>Les opérations 7 et 9 touchent le <b>patrimoine net</b> via le <b>résultat</b> : la prestation enrichit (produit), le vol appauvrit (charge). Toutes les autres opérations ne changent que la <b>composition</b> du patrimoine.</p>`)}
+${trap(`<p>La partie d'un emprunt long terme remboursable dans l'année doit être <b>reclassée</b> en dettes à un an au plus (op. 6). Le total de la dette ne change pas, seule sa classification change.</p>`)}`},
+
+{id:'2-5',t:'2.5 Le principe de la partie double',h:`
+<p>Toute opération a <b>deux faces</b> de même montant : un <b>emploi</b> de fonds et une <b>source</b> (ressource) de fonds.</p>
+${tbl(['Emploi de fonds (débit)','Source de fonds (crédit)','Exemple'],[
+['Augmentation d\'actif','Augmentation de passif','Achat à crédit, apport en capital'],
+['Augmentation d\'actif','Diminution d\'actif','Achat au comptant, encaissement client'],
+['Diminution de passif','Augmentation de passif','Reclassement d\'une dette'],
+['Diminution de passif','Diminution d\'actif','Paiement d\'un fournisseur']])}
+<p>Si on détaille le passif en <b>dettes</b> et <b>patrimoine net</b>, les opérations qui touchent le patrimoine net font apparaître la notion de <b>résultat</b> (enrichissement ou appauvrissement).</p>
+${key(`${F(`Pour chaque écriture : <span class="res">Σ débits = Σ crédits</span>`)}<p>C'est ce qui garantit que le bilan reste équilibré.</p>`)}`},
+
+{id:'2-6',t:'2.6 Les comptes',h:`
+<p>Le bilan est une photo. Pour suivre les variations, on ouvre un <b>compte</b> par élément : « un instrument destiné à enregistrer les mouvements qui agissent sur les éléments du patrimoine de l'entreprise ».</p>
+<h3>Fonctionnement : débit à gauche, crédit à droite</h3>
+${tbl(['Type de compte','Augmentation','Diminution','Solde normal'],[
+['Actif (classes 2-5)','Débit','Crédit','Débiteur'],
+['Passif (classes 1, 4)','Crédit','Débit','Créditeur'],
+['Charges (classe 6)','Débit','Crédit (annulation)','Débiteur'],
+['Produits (classe 7)','Crédit','Débit (annulation)','Créditeur']])}
+${key(`<p><b>Actif</b> : entrées, augmentations, emplois au <b>débit</b>. <b>Passif</b> : entrées, augmentations, ressources au <b>crédit</b>. Les <b>charges</b> fonctionnent comme l'actif (débit), les <b>produits</b> comme le passif (crédit).</p>`,'Le sens des comptes')}
+<h3>Les comptes de l'exemple 2.4</h3>
+${Ts([
+T('Banque',[['(1)',80000],['(8)',1500]],[['(4)',2200],['(5)',2000],['(9)',150]],'SD 77.150'),
+T('Capital',[],[['(1)',80000]],'SC 80.000'),
+T('Machine',[['(2)',2200]],[],'SD 2.200'),
+T('Fournisseur',[['(4)',2200]],[['(2)',2200]],'soldé'),
+T('Terrain',[['(3)',30000]],[],'SD 30.000'),
+T('Dette > 1 an',[['(6)',6000]],[['(3)',30000]],'SC 24.000'),
+T('Ordinateur',[['(5)',2000]],[],'SD 2.000'),
+T('Dettes ≤ 1 an',[],[['(6)',6000]],'SC 6.000'),
+T('Clients',[['(7)',7000]],[['(8)',1500]],'SD 5.500'),
+T('Résultat',[['(9)',150]],[['(7)',7000]],'SC 6.850')])}
+<h3>Le solde d'un compte</h3>
+<ul><li>Débit > Crédit → <b>solde débiteur</b> (SD)</li>
+<li>Débit < Crédit → <b>solde créditeur</b> (SC)</li>
+<li>Débit = Crédit → compte <b>soldé</b></li></ul>
+${trap(`<p>Pour <b>équilibrer</b> (clôturer) un compte, le solde débiteur s'inscrit <b>au crédit</b> et le solde créditeur <b>au débit</b>. Le compte est nommé selon le côté le plus gros, mais le solde s'écrit du côté le plus petit.</p>`)}
+<h3>Forme du compte</h3>
+<ul><li><b>Compte simple</b> : une colonne de montants signés (+/−) avec solde après chaque opération (comme un extrait bancaire).</li>
+<li><b>Compte à 2 colonnes</b> : débit (entrée des valeurs) / crédit (sortie des valeurs), chaque côté avec date, libellé, n° de pièce, montant.</li></ul>
+<h3>Des comptes au bilan</h3>
+<p>Exercice comptable (en général 12 mois) → <b>ouverture</b> des comptes → enregistrement pendant la période → <b>clôture</b>. Les soldes des comptes de situation forment le bilan.</p>
+<h3>Un compte particulier : le résultat</h3>
+<ul><li>Composante du patrimoine net, inscrit <b>toujours au passif</b>.</li>
+<li>Solde <b>créditeur</b> : l'entreprise s'est enrichie (bénéfice). Solde <b>débiteur</b> : elle s'est appauvrie (perte).</li>
+<li>On éclate ce compte en <b>compte de résultats</b> : charges (appauvrissement, coûts) et produits (enrichissement).</li></ul>
+${F(`ACTIF <span class="op">=</span> DETTES <span class="op">+</span> PATRIMOINE NET (mise initiale + résultat + subsides)<br>RÉSULTAT <span class="op">=</span> PRODUITS <span class="op">−</span> CHARGES`)}
+<h3>La balance des comptes</h3>
+<p>Tableau qui reprend, pour chaque compte, le total débit, le total crédit et le solde. Contrôle : <b>total débits = total crédits</b> et <b>total soldes débiteurs = total soldes créditeurs</b>.</p>`},
+
+{id:'2-7',t:'2.7 Le compte de résultats',h:`
+<p>Le compte de résultats détaille <b>comment</b> le patrimoine net a évolué pendant la période. Son solde (le résultat) est ensuite <b>affecté</b> et rejoint le bilan (résultat reporté, réserves…).</p>
+${key(`${F(`ACTIF <span class="op">−</span> PASSIF (hors résultat) <span class="op">=</span> PRODUITS <span class="op">−</span> CHARGES <span class="op">→</span> <span class="res">bénéfice</span><br>PASSIF (hors résultat) <span class="op">−</span> ACTIF <span class="op">=</span> CHARGES <span class="op">−</span> PRODUITS <span class="op">→</span> <span class="res">perte</span>`)}`,'Équilibre global')}
+<h3>Structure</h3>
+${tbl(['Niveau','Comptes'],[
+['Résultat d\'exploitation','60 à 64 / 70 à 74 (récurrents) + 66A / 76A (non récurrents)'],
+['Résultat financier','65 / 75 (récurrents) + 66B / 76B (non récurrents)'],
+['Impôts','67 / 77'],
+['= Résultat de l\'exercice','solde'],
+['Transferts et prélèvements (réserves immunisées, impôts différés)','68 / 78'],
+['Affectations et prélèvements','69 / 79']])}`},
+
+{id:'2-8',t:'2.8 Le plan comptable (PCMN)',h:`
+<p>Les comptes sont inscrits dans un <b>plan comptable approprié</b> à l'activité (art. III.84 CDE, AR 30/01/2001 art. 27). L'<b>AR du 21 octobre 2018</b> fixe la teneur minimale et la classification : le <b>PCMN</b> (plan comptable minimum normalisé).</p>
+<h3>Les classes</h3>
+${tbl(['Classe','Contenu','Solde','Va au'],[
+['1','Fonds propres, provisions pour risques et charges, dettes à plus d\'un an (ressources permanentes)','Créditeur','Passif'],
+['2','Frais d\'établissement, actifs immobilisés, créances à plus d\'un an ("biens destinés à rester durablement")','Débiteur','Actif'],
+['3','Stocks et commandes en cours d\'exécution','Débiteur','Actif'],
+['4','Créances et dettes à un an au plus (≤ 365 jours)','Débiteur (créances) / Créditeur (dettes)','Actif / Passif'],
+['5','Placements de trésorerie et valeurs disponibles','Débiteur','Actif'],
+['6','Charges','Débiteur','CR → diminue le passif (PN)'],
+['7','Produits','Créditeur','CR → augmente le passif (PN)'],
+['8-9','Comptabilité analytique (coûts, prix de revient)','—','—'],
+['0','Droits et engagements hors bilan','—','—']])}
+${key(`<p>Classes <b>1 à 5 = bilan</b>. Classes <b>6 et 7 = compte de résultats</b>. Moyen mnémotechnique de l'actif : 2 (long) → 3 → 4 → 5 (cash) ; le passif : 1 puis 4.</p>`)}
+<h3>Classes 6 et 7 en détail</h3>
+${tbl(['Nature','Charges','Produits'],[
+['Exploitation récurrente','60 à 64','70 à 74'],
+['Exploitation non récurrente','66A','76A'],
+['Financier récurrent','65','75'],
+['Financier non récurrent','66B','76B'],
+['Fiscal','67','77'],
+['Transferts / prélèvements','68','78'],
+['Affectations (synthèse)','69','79']])}
+<h3>Décimalisation</h3>
+${tbl(['Niveau','Exemple'],[['Classe','2'],['Compte de synthèse','24'],['Compte principal','240'],['Compte divisionnaire','2400'],['Sous-compte','24000']])}
+<p>Immobilisations corporelles : 22 terrains et constructions · 23 installations, machines et outillage · 24 mobilier et matériel roulant · 25 location-financement · 26 autres. Ex. : <span class="mono">240000</span> Mobilier, <span class="mono">240009</span> Amortissements actés sur mobilier, <span class="mono">241000</span> Matériel roulant. Le chiffre final <b>9</b> signale souvent un compte correcteur (amortissements, réductions de valeur).</p>
+<h3>Appropriation du plan</h3>
+<p>Le plan doit refléter l'activité, les besoins d'information et les modes de gestion. Voies possibles :</p>
+<ol type="a"><li>ouvrir des subdivisions des comptes du PCMN ;</li><li>ne pas reprendre les comptes sans objet ;</li><li>ouvrir des comptes complémentaires en respectant la structure ;</li><li>adapter les libellés ;</li><li>utiliser les classes 8 et 9 ;</li><li>plans comptables sectoriels ;</li><li>comptes pour besoins fiscaux.</li></ol>
+<h3>Des comptes aux comptes annuels</h3>
+<p>Le bilan et le compte de résultats procèdent <b>sans addition ni omission</b> de la balance des comptes.</p>
+${ex('De la balance aux comptes annuels',`
+${tbl(['N°','Compte','Total D','Total C','Solde D','Solde C'],[
+['1000','Capital','',90000,'',90000],
+['1730','Ets de crédit à plus d\'un an','',11250,'',11250],
+['2400','Matériel de bureau',3000,'',3000,''],
+['2401','Matériel audiovisuel',4500,'',4500,''],
+['2410','Voiture',12000,'',12000,''],
+['4000','Clients',13500,'',13500,''],
+['4230','Dettes > 1 an échéant dans l\'année','',3750,'',3750],
+['4400','Fournisseurs',22500,22500,'',''],
+['5500','C.C.B.',105000,22500,82500,''],
+{cls:'hl',c:['','Sous-total classes 1-5',160500,150000,115500,105000]},
+['6100','SBD',3000,'',3000,''],
+['7000','Chiffre d\'affaires','',13500,'',13500],
+{cls:'hl',c:['','Sous-total classes 6-7',3000,13500,3000,13500]},
+{cls:'tot',c:['','TOTAUX',163500,163500,118500,118500]}],{n:[2,3,4,5]})}
+<p>Compte de résultats : produits 13.500 − charges 3.000 = <b>bénéfice 10.500</b>. Bilan : actif 115.500 = capital 90.000 + bénéfice 10.500 + dettes 11.250 + 3.750.</p>
+${F(`Écart des sous-totaux classes 1-5 : 115.500 − 105.000 <span class="op">=</span> <span class="res">10.500</span> <span class="op">=</span> résultat des classes 6-7 (13.500 − 3.000)`)}
+`)}`},
+
+{id:'2-9',t:'2.9 La comptabilité complète',h:`
+<h3>Pièces justificatives</h3>
+<ul><li>« Toute écriture s'appuie sur une pièce justificative datée et porte un indice de référence à celle-ci » (art. III.86 CDE).</li><li>Conservées <b>7 ans</b> ; peuvent être dématérialisées (EDI).</li></ul>
+<h3>Livres</h3>
+<ul><li><b>Grand livre</b> : document à forme libre qui rassemble tous les comptes utilisés.</li>
+<li><b>Livre journal unique</b> : toutes les opérations dans l'ordre chronologique, puis report systématique dans les comptes.</li>
+<li><b>Journaux auxiliaires</b> (achats, ventes, financiers, opérations diverses) + <b>livre centralisateur</b> : mise à jour des comptes simultanée ou par centralisation mensuelle des totaux.</li>
+<li>Comptabilité électronique (AR 25/01/2005) ou papier (livres cotés, reliés ou brochés, nombre de pages imprimé).</li></ul>
+${key(`<p>Tenue des livres : opérations inscrites <b>sans retard</b>, de manière <b>fidèle</b> (pièce justificative) et <b>complète</b>, <b>par ordre de date</b>, <b>sans blanc ni omission</b>. Les livres garantissent la <b>continuité</b> matérielle, la <b>régularité</b> et l'<b>irréversibilité</b> des écritures.</p>`)}
+<h3>Les balances</h3>
+<ul><li><b>Balances de vérification</b> : en cours d'exercice, puis avant les travaux d'inventaire.</li>
+<li><b>Balance après inventaire</b> (avant affectation du résultat).</li>
+<li><b>Balance définitive</b> (après affectation).</li></ul>
+<h3>L'inventaire (art. III.89 CDE)</h3>
+<p>Ensemble des opérations de <b>relevé, d'examen et d'évaluation</b> des avoirs, droits, dettes, obligations et engagements. Au moins <b>une fois par an</b>, transcrit dans le <b>livre d'inventaire</b>. Il sert à mettre les comptes en concordance avec la réalité via des <b>écritures de redressement</b> :</p>
+<ul><li>amortissements et réductions de valeur ;</li><li>provisions ;</li><li>plus-values de réévaluation ;</li><li>variations de stocks ;</li><li>régularisations de valeur des dettes et créances ;</li><li>régularisations de charges et de produits.</li></ul>
+<h3>Les comptes annuels</h3>
+<ul><li><b>Bilan + compte de résultats + annexe</b> : forment un tout (art. 22 AR 30/01/2001). Le <b>bilan social</b> est incorporé à l'annexe.</li>
+<li>Comptes annuels <b>internes</b> (présentés à l'Assemblée générale) et <b>externes</b> (déposés à la Centrale des bilans de la BNB).</li>
+<li>Trois schémas : <b>micro, abrégé, complet</b>.</li></ul>
+<h3>Le cycle complet</h3>
+<div class="flow"><span>Pièces justificatives</span><i>→</i><span>Journal(aux)</span><i>→</i><span>Grand livre</span><i>→</i><span>Balances de vérification</span><i>→</i><span>Inventaire et redressements</span><i>→</i><span>Calcul et affectation du résultat</span><i>→</i><span>Balance définitive</span><i>→</i><span>Comptes annuels</span></div>`}
+]},
+
+{id:'31',num:'3.1',title:'La TVA',sub:'Principes, assujettis, taux, déductibilité, intracommunautaire, comptabilisation',sections:[
+{id:'31-intro',t:'3.0 Le cycle d\'exploitation',h:`
+<p>Le chapitre 3 traite du <b>cycle court</b> : les opérations courantes de l'entreprise.</p>
+<div class="flow"><span>Ventes (clients)</span><span>Achats (fournisseurs)</span><span>Paiements (financement)</span><span>TVA</span><span>Frais de personnel</span></div>`},
+{id:'31-a',t:'a) Principes de la TVA',h:`
+<p>Définition (directive 2006/112/CE) : « impôt général sur la consommation exactement proportionnel au prix des biens et des services, quel que soit le nombre de transactions intervenues dans le processus de production et de distribution antérieur au stade d'imposition ».</p>
+<p>La TVA est un <b>impôt indirect</b> : <b>à charge du consommateur final</b>, <b>calculé sur la valeur ajoutée</b>, <b>perçu par les assujettis</b>.</p>
+${ex('La TVA le long de la chaîne (21 %)',`
+${tbl(['Stade','Achat HTVA','VA','Vente HTVA','TVA à récup.','TVA à payer','Vente TVAC','Versé à l\'État'],[
+['Mine',0,100,100,0,21,121,21],
+['Sidérurgie',100,50,150,21,31.5,181.5,10.5],
+['Transformation',150,100,250,31.5,52.5,302.5,21],
+['Fabricant',250,300,550,52.5,115.5,665.5,63],
+['Grossiste',550,100,650,115.5,136.5,786.5,21],
+['Détaillant',650,150,800,136.5,168,968,31.5],
+{cls:'tot',c:['Total','',800,'','','','',168]}],{n:[1,2,3,4,5,6,7]})}
+${F(`Σ versements à l'État <span class="op">=</span> 168 € <span class="op">=</span> 21 % × 800 € (valeur ajoutée totale) <span class="op">=</span> <span class="res">TVA payée par le consommateur final</span>`)}`)}
+${key(`<p>Pour l'assujetti, la TVA est <b>neutre</b> : il paie la TVA sur ses achats (à récupérer), facture la TVA sur ses ventes (à payer), et verse la <b>différence</b> à l'État. Elle ne touche <b>jamais</b> son compte de résultats (sauf TVA non déductible).</p>`)}
+<p>Trois zones géographiques à distinguer : <b>Belgique</b>, <b>intracommunautaire</b> (UE), <b>import / export</b> (reste du monde).</p>`},
+{id:'31-b',t:'b) Les assujettis',h:`
+<p>Est assujetti (art. 4 Code TVA) : <b>quiconque</b> (personne physique ou morale, même sans personnalité juridique), dans l'exercice d'une <b>activité économique</b>, de manière <b>habituelle et indépendante</b>, à titre principal ou d'appoint, avec ou sans esprit de lucre, qui effectue des livraisons de biens ou prestations de services, quel que soit le lieu.</p>
+${tbl(['Type','Droit à déduction','Exemples'],[
+['<b>Ordinaire</b>','Oui, total','La plupart des entreprises'],
+['<b>Exempté</b> (art. 44)','Non','Médecins, dentistes, kinés, enseignement, maisons de repos, crèches, secteur bancaire et financier'],
+['<b>Mixte</b>','Partiel','Hôpital (soins exemptés / cafétéria et parking taxés) ; banque (crédit exempté / location de coffres taxée)'],
+['<b>Partiel</b>','Partiel : prorata général ou affectation réelle','Commune : assujettie pour la distribution d\'eau, pas pour les cartes d\'identité'],
+['<b>Occasionnel</b>','Pour l\'opération','Particulier qui vend un bâtiment neuf ; livraison d\'un moyen de transport neuf dans un autre État membre'],
+['<b>Forfaitaire</b>','Oui','Bouchers, boulangers, coiffeurs ; régime supprimé au 1/1/2028'],
+['<b>Franchise</b> petites entreprises','Non (pas de TVA facturée)','CA annuel ≤ 25.000 € HTVA ; depuis 2026, communication du CA via Intervat au plus tard le 31 mars']])}
+${trap(`<p>Ne confonds pas <b>exempté</b> (activité visée à l'art. 44, ne facture pas de TVA et ne récupère rien) et <b>non assujetti</b> (pas d'activité économique, ex. un particulier).</p>`)}`},
+{id:'31-c',t:'c) Opérations soumises et taux',h:`
+<ul><li><b>À l'entrée</b> : achats ou production de biens d'investissement ; achats de matières premières, fournitures, marchandises, services et biens divers.</li>
+<li><b>À la sortie</b> : ventes de marchandises, semi-produits, produits finis, services et biens divers.</li></ul>
+${tbl(['Taux','Application'],[
+['0 %','Journaux et périodiques'],
+['6 %','Première nécessité : alimentation, médicaments, livres, eau, transport de personnes'],
+['12 %','Taux spécial : margarine, nuitées d\'hôtel'],
+['21 %','Taux normal']])}
+${key(`${F(`HTVA × (1 + taux) <span class="op">=</span> TVAC<br>TVAC ÷ (1 + taux) <span class="op">=</span> HTVA<br>TVA incluse <span class="op">=</span> TVAC × taux ÷ (1 + taux) <span class="op">→</span> 5.082 × 21/121 <span class="op">=</span> <span class="res">882</span>`)}`,'Calculs de base')}`},
+{id:'31-d',t:'d) Régime normal et limites à la déduction',h:`
+<ul><li><b>TVA à payer</b> sur : les ventes ; les avantages ou prélèvements pour besoins privés.</li>
+<li><b>TVA à récupérer</b> sur : les achats (marchandises, biens et services, investissements).</li>
+<li><b>Révision</b> (art. 10 AR n°3) : la TVA déduite sur un bien d'investissement peut être révisée pendant <b>5 ans</b> (<b>15 ans</b> pour les bâtiments).</li></ul>
+<h3>Limites à la déductibilité</h3>
+${tbl(['Dépense','Déduction TVA'],[
+['Voitures','Maximum <b>50 %</b>, selon 3 méthodes (circulaire 36/2015)'],
+['Cadeaux professionnels','Non déductible si > <b>50 € HTVA</b> par cadeau'],
+['Frais de réception','<b>Non</b> déductible'],
+['GSM, smartphone, laptop','Limitée à l\'usage professionnel ; tolérance forfaitaire <b>75 %</b> si usage mixte']])}
+<h3>Les 3 méthodes pour les voitures</h3>
+${F(`1. Usage réel : (km totaux − domicile-travail × 2 − km privés) ÷ km totaux × 100<br>2. Semi-forfaitaire : [1 − (200 j × distance domicile-travail × 2 + 6.000 km privés) ÷ km totaux] × 100<br>3. Forfait général : <span class="res">35 %</span> (engagement minimum 4 ans)`)}
+<p>Le forfait général vise tous les frais de voiture (entretien, carburant, lavage, réparation, parking, location, leasing) mais pas les camions/camionnettes ni les voitures destinées à la vente, à la location ou au transport rémunéré. Dans tous les cas : <b>plafond 50 %</b>. Un calculateur est dans <a href="#outils">Outils</a>.</p>
+<h3>Régimes particuliers</h3>
+<ul><li>Régime forfaitaire (en voie de disparition), franchise, régime agricole, véhicules d'occasion, tabacs…</li>
+<li><b>Autoliquidation</b> (art. 51 Code TVA, art. 20 AR n°1) pour les <b>travaux immobiliers</b> : le cocontractant est assujetti déposant des déclarations périodiques, utilise les travaux pour son activité, et c'est <b>lui qui déclare la TVA</b>. Le prestataire facture sans TVA.</li></ul>`},
+{id:'31-e',t:'e) Opérations intracommunautaires',h:`
+<p>Question à se poser : <b>bien ou service ? acheteur assujetti (B2B) ou non (B2C) ? montage/installation ?</b></p>
+<h3>Acquisitions (un Belge achète dans l'UE)</h3>
+${tbl(['Objet','Acheteur belge','TVA'],[
+['Bien sans montage','Assujetti','TVA belge <b>à déclarer</b> par l\'acheteur (autoliquidation)'],
+['Bien sans montage','Non assujetti','TVA étrangère (du vendeur)'],
+['Bien avec montage/installation','Assujetti','TVA belge à déclarer ; ou TVA belge sur facture si le vendeur a un n° TVA belge'],
+['Bien avec montage/installation','Non assujetti','TVA belge'],
+['Service (règle générale)','Assujetti (B2B)','TVA du lieu du <b>preneur</b> (belge, autoliquidée)'],
+['Service (règle générale)','Non assujetti (B2C)','TVA du lieu du <b>prestataire</b>']])}
+<h3>Livraisons (un Belge vend dans l'UE)</h3>
+${tbl(['Objet','Client','TVA'],[
+['Bien sans montage','Assujetti','<b>Pas de TVA belge</b> (exemptée ; le client autoliquide)'],
+['Bien sans montage','Non assujetti','TVA belge'],
+['Bien avec montage/installation','Assujetti','TVA du pays d\'arrivée si n° TVA ou représentant là-bas ; sinon pas de TVA'],
+['Bien avec montage/installation','Non assujetti','TVA du pays d\'arrivée'],
+['Service (règle générale)','Assujetti','TVA du lieu du preneur (pas de TVA belge)'],
+['Service (règle générale)','Non assujetti','TVA du prestataire (belge)']])}
+<p><b>Exceptions services</b> : travaux immobiliers → lieu de l'immeuble ; prestations culturelles, artistiques et restaurants → lieu de l'exécution matérielle.</p>
+${key(`<p>En <b>B2B intracommunautaire</b>, la TVA est due dans le pays du preneur : c'est l'<b>acheteur qui l'autoliquide</b>. Il passe simultanément <b>411 TVA à récupérer</b> et <b>451 TVA à payer</b> du même montant : effet net nul.</p>`)}`},
+{id:'31-f',t:'f) Opérations hors UE et obligations',h:`
+<ul><li><b>Exportations</b> → pas de TVA belge (la TVA est perçue à l'arrivée, sur base des documents de douane).</li>
+<li><b>Importations</b> → TVA belge, payée au dédouanement (avec ou sans agence en douane) + éventuelles taxes à l'importation.</li></ul>
+<h3>Obligations de l'assujetti ordinaire</h3>
+<ul><li><b>Facturation électronique structurée obligatoire en B2B depuis le 1/1/2026</b> (format UBL, réseau Peppol).</li>
+<li>Déclaration TVA <b>mensuelle</b>, ou <b>trimestrielle</b> si CA < <b>2.500.000 €</b> ; dépôt électronique via <b>Intervat</b>.</li>
+<li>Dépôt et paiement : le <b>20</b> du mois suivant (mensuelle) ; le <b>25</b> du mois suivant (trimestrielle).</li>
+<li>Liste annuelle des clients assujettis ; relevé des livraisons intracommunautaires.</li></ul>`},
+{id:'31-g',t:'g) Comptabilisation de la TVA',h:`
+<h3>Comptes</h3>
+${tbl(['Compte','Libellé'],[
+['411000','TVA à récupérer sur achats'],['411010','TVA à récupérer sur NC sur ventes'],['411020','TVA à récupérer sur acquisitions intracommunautaires'],
+['451000','TVA à payer sur ventes'],['451010','TVA à payer sur NC sur achats'],['451020','TVA à payer sur acquisitions intracommunautaires'],
+['411900','Compte-provisions TVA (si 411 > 451 : crédit d\'impôt)'],['451900','Compte-provisions TVA (si 451 > 411 : à payer)']])}
+<p>Depuis le <b>1/5/2026</b>, le solde de la déclaration est inscrit sur le <b>compte-provisions TVA</b>.</p>
+${ex('Achat d\'une machine : 3.000 € HTVA (21 %)',J([['D','2300 Machines',3000],['D','4110 TVA à récupérer',630],['C','4400 Fournisseurs',3630]]))}
+${ex('Achat d\'imprimantes : 5.000 € HTVA (21 %)',J([['D','2400 Imprimantes (mobilier/matériel)',5000],['D','4110 TVA à récupérer',1050],['C','4400 Fournisseurs',6050]]))}
+${ex('Vente de marchandises : 5.082 € TVAC (21 %)',`${F(`HTVA = 5.082 ÷ 1,21 = <span class="res">4.200</span> ; TVA = 882`)}${J([['D','4000 Clients',5082],['C','7040 Ventes de marchandises',4200],['C','4510 TVA à payer',882]])}`)}
+${ex('Déclaration périodique : 451 = 882, 411 = 630',`${J([['D','4510 TVA à payer',882],['C','4110 TVA à récupérer',630],['C','4519 Compte-provisions TVA',252]])}<p>On solde 411 et 451 ; la différence (252 € dus à l'État) va au compte-provisions. Au paiement : 4519 au débit, 5500 Banque au crédit.</p>`)}
+<h3>Intracommunautaire</h3>
+${ex('Société belge achète des matières premières en Italie : 4.000 €',`${J([['D','6000 Achats de matières premières',4000],['D','4112 TVA à récupérer sur acquisitions IC',840],['C','4400 Fournisseurs',4000],['C','4512 TVA à payer sur acquisitions IC',840]])}<p>Fournisseur crédité du montant <b>HTVA</b> : il n'a pas facturé de TVA.</p>`)}
+${ex('Cuisine installée par un vendeur français : 20.000 € HTVA',`<p><b>Cas 1</b> : le vendeur n'a pas de n° TVA belge → facture sans TVA, A autoliquide.</p>${J([['D','2210 Constructions',20000],['D','4112 TVA à récupérer sur acq. IC',4200],['C','4400 Fournisseurs',20000],['C','4512 TVA à payer sur acq. IC',4200]])}<p><b>Cas 2</b> : le vendeur a un n° TVA (ou représentant fiscal) en Belgique → il facture la TVA belge.</p>${J([['D','2210 Constructions',20000],['D','4110 TVA à récupérer',4200],['C','4400 Fournisseurs',24200]])}`)}
+${ex('Avis fiscal d\'un expert-comptable français pour une société belge : 2.500 € HTVA',`${J([['D','6100 Honoraires',2500],['D','4112 TVA à récupérer sur AI',525],['C','4400 Fournisseurs',2500],['C','4512 TVA à payer sur AI',525]])}<p>Service B2B : TVA du pays du preneur, autoliquidée. (Un <b>particulier</b> belge paierait la TVA française ; pour une rénovation d'immeuble en Belgique, TVA belge.)</p>`)}
+${ex('Un Espagnol (particulier) achète une tablette en Belgique : 450 € TVAC',`${J([['D','4000 Clients',450],['C','7040 Ventes de marchandises',371.9],['C','4510 TVA à payer',78.1]])}<p>B2C sans montage : TVA belge 21 % (450 × 21/121 = 78,10).</p>`)}
+${ex('Vente à une société espagnole : 12.000 € HTVA (bien sans montage)',J([['D','4000 Clients',12000],['C','7040 Ventes de marchandises',12000]]))}
+${ex('Vente + installation d\'une machine à un assujetti allemand : 82.000 € HTVA',`<p><b>Cas 1</b> : le vendeur belge a un n° TVA allemand → TVA allemande 19 %.</p>${J([['D','4000 Clients',97580],['C','7040 Ventes de marchandises',82000],['C','4511 TVA à payer sur ventes IC',15580]])}<p><b>Cas 2</b> : pas de n° TVA en Allemagne → pas de TVA, le client allemand déclare.</p>${J([['D','4000 Clients',82000],['C','7040 Ventes de marchandises',82000]])}`)}
+${ex('Expert-comptable belge → particulier français : 1.300 € HTVA',J([['D','4000 Clients',1573],['C','7000 Chiffre d\'affaires',1300],['C','4510 TVA à payer',273]]))}
+${ex('Campagne de pub belge pour une société espagnole : 15.000 € HTVA',`${J([['D','4000 Clients',15000],['C','7000 Chiffre d\'affaires',15000]])}<p>Service B2B : TVA espagnole, due par le client en Espagne.</p>`)}
+<h3>Hors UE</h3>
+${ex('Import de composants de Singapour : 18.000 €',`<p><b>Avec agence en douane</b> : l'agence facture son service (480 € + TVA 100,80) et avance la TVA à l'import (3.780 €).</p>${J([['D','6040 Achats composants',18000],['C','4400 Fournisseurs (vendeur)',18000]],'(1) Facture du fournisseur de Singapour')}${J([['D','6040 Achats composants (service agence)',480],['D','4113 TVA à récupérer sur importations',3780],['D','4110 TVA à récupérer',100.8],['C','4400 Fournisseurs (agence)',4360.8]],'(2) Facture de l\'agence en douane')}<p><b>Sans agence</b> : la TVA est payée directement au dédouanement.</p>${J([['D','4113 TVA à récupérer sur importations',3780],['C','5500 Banque',3780]],'(2) Paiement de la TVA au dédouanement')}`)}
+${ex('Export en Turquie : 27.000 €',J([['D','4000 Clients',27000],['C','7040 Ventes de marchandises',27000]]))}`}
+]},
+
+{id:'32',num:'3.2',title:'Les relations avec les clients',sub:'Factures, notes de crédit, RRR, escompte, acomptes, devises',sections:[
+{id:'32-a',t:'a) Pièces justificatives et facture',h:`
+<ul><li><b>Facture</b> papier ou électronique. <b>E-facture obligatoire depuis le 1/1/2026</b> pour les assujettis en B2B : format structuré <b>UBL</b>, via le réseau <b>Peppol</b>. En B2G : obligatoire depuis 2024. Objectifs : transparence et lutte contre la fraude, simplification administrative, réduction des coûts.</li>
+<li>Facture simplifiée, <b>note de crédit</b>, journal des recettes, relevé journalier de la caisse enregistreuse, souche / ticket TVA d'un système de caisse.</li></ul>
+<h3>Logique d'une facture</h3>
+${F(`Prix unitaire × Quantité <span class="op">=</span> Prix total<br><span class="op">−</span> Réductions commerciales (RRR)<br><span class="op">=</span> Prix commercial net<br><span class="op">−</span> Escompte <span class="op">=</span> Base TVA<br>Total à payer <span class="op">=</span> <span class="res">Prix commercial net + TVA (taux × base)</span>`)}
+${ex('Facture à deux taux',`<p>Article X : 150 p. à 11,20 € HTVA, TVA 21 %, remise 5 %. Article Y : 300 p. à 16,50 € HTVA, TVA 6 %, remise 10 %.</p>
+${tbl(['Libellé','Qté','PU','Prix total','Remise','Prix net'],[['Article X (21 %)',150,'11,20',1680,84,1596],['Article Y (6 %)',300,'16,50',4950,495,4455]],{n:[1,2,3,4,5]})}
+${tbl(['','6 %','21 %','Total'],[['Base',4455,1596,6051],['TVA',267.3,335.16,602.46],{cls:'tot',c:['Total',4722.3,1931.16,6653.46]}],{n:[1,2,3]})}
+${J([['D','4000 Clients',6653.46],['C','7040 Ventes de marchandises',6051],['C','4510 TVA à payer',602.46]])}`)}`},
+{id:'32-b',t:'b) Ventes et notes de crédit',h:`
+${ex('(1) Vente de marchandises 6.800 € HTVA 21 % puis (2) annulation',`${J([['D','4000 Clients',8228],['C','7040 Ventes de marchandises',6800],['C','4510 TVA à payer',1428]],'(1) Facture de vente')}${J([['D','7040 Ventes de marchandises',6800],['D','4110 TVA à récupérer (sur NC s/ventes)',1428],['C','4000 Clients',8228]],'(2) Note de crédit émise')}`)}
+${key(`<p>Une note de crédit <b>inverse</b> l'écriture d'origine. Mais la TVA d'une NC sur <b>vente</b> va au <b>débit du 411</b> (TVA à récupérer sur NC s/ventes), pas en diminution du 451. Inversement, une NC reçue sur <b>achat</b> → TVA au <b>crédit du 451</b>.</p>`,'La TVA des notes de crédit')}`},
+{id:'32-c',t:'c) Les réductions commerciales (RRR)',h:`
+${tbl(['Réduction','Motif'],[['<b>Rabais</b>','Défaut de qualité ou non-conformité'],['<b>Remise</b>','Quantité achetée'],['<b>Ristourne</b>','Fidélité de l\'acheteur (souvent en fin de période)']])}
+<p>Les RRR <b>diminuent la base imposable TVA</b>.</p>
+<ul><li><b>Sur la facture</b> : on comptabilise directement le <b>montant net</b>, la réduction n'apparaît pas en compte.</li>
+<li><b>Après la facture</b> (note de crédit) : diminution du compte de vente concerné si la RRR est individualisable, sinon compte <b>708</b> RRR accordées (décimalisé).</li></ul>
+${ex('Vente 800 € HTVA 21 %, remise 10 %, puis NC rabais 20 € HTVA',`${F(`800 − 10 % = 720 ; TVA 151,20 ; total 871,20`)}${J([['D','4000 Clients',871.2],['C','7040 Chiffre d\'affaires',720],['C','4510 TVA à payer',151.2]],'(1) Facture')}${J([['D','7040 Chiffre d\'affaires (ou 7080 RRR accordées)',20],['D','4110 TVA à récupérer s/NC',4.2],['C','4000 Clients',24.2]],'(2) Note de crédit : rabais 20 € HTVA')}`)}`},
+{id:'32-d',t:'d) L\'escompte',h:`
+<p>Réduction <b>financière</b> pour paiement rapide.</p>
+<ul><li>Non soumis à TVA <b>dans tous les cas</b> : la TVA est calculée sur la base <b>après escompte</b>.</li>
+<li>Escompte <b>sur facture</b> (acquis) : traité comme une RRR.</li>
+<li>Escompte <b>conditionnel</b> (si paiement comptant) : s'il est pris, on l'enregistre en <b>657</b> (charge financière) chez le vendeur.</li></ul>
+${ex('Facture 5.000 € HTVA 21 %, remise 5 %, escompte 2 % si paiement comptant',`
+${tbl(['Calcul','€'],[['Principal',5000],['Remise 5 %',-250],{cls:'hl',c:['Prix commercial net',4750]},['Escompte 2 %',-95],['Base TVA',4655],['TVA 21 %',977.55],{cls:'tot',c:['Total à payer (PCN + TVA)',5727.55]}],{n:[1]})}
+${J([['D','4000 Clients',5727.55],['C','7000 Chiffre d\'affaires',4750],['C','4510 TVA à payer',977.55]],'(1) Facture')}
+${J([['D','5500 Banque',5632.55],['D','6570 Escomptes accordés',95],['C','4000 Clients',5727.55]],'(2) Paiement comptant : le client déduit l\'escompte')}`)}
+${trap(`<p>Le total facturé = <b>prix commercial net (avant escompte) + TVA calculée sur la base après escompte</b>. Si le client ne paie pas comptant, il paie 5.727,55 € et on ne touche pas au 657 ; la TVA n'est pas régularisée.</p>`)}`},
+{id:'32-e',t:'e) Les acomptes reçus',h:`
+<ul><li><b>Acompte</b> : paiement avant livraison, <b>facturé et soumis à TVA</b>.</li>
+<li><b>Avance</b> : notion purement financière (prêt), pas de TVA.</li>
+<li><b>Paiement partiel</b> : paiement d'une partie d'une facture déjà émise.</li></ul>
+${ex('Acompte de 15 % sur une commande de 30.000 € HTVA 21 %, puis facture du solde',`
+${J([['D','4000 Clients',5445],['C','4600 Acomptes reçus (1760 si > 1 an)',4500],['C','4510 TVA à payer',945]],'(1) Facture d\'acompte : 15 % × 30.000')}
+${J([['D','4000 Clients',30855],['D','4600 Acomptes reçus',4500],['C','7000 Chiffre d\'affaires',30000],['C','4510 TVA à payer (21 % × 25.500)',5355]],'(2) Facture finale : solde 25.500 € HTVA')}`)}
+${key(`<p>La vente est enregistrée pour son <b>montant total</b> (30.000) à la livraison ; l'acompte est <b>soldé</b> (débit 46). La TVA de la facture finale ne porte que sur le <b>solde</b>, l'acompte ayant déjà été taxé.</p>`)}`},
+{id:'32-f',t:'f) Ventes en devises',h:`
+<p>On convertit en euros au cours du jour de l'opération.</p>
+${F(`3.000 $ ÷ 1,12 ($ par €) <span class="op">=</span> <span class="res">2.678,57 €</span>`)}
+<p>L'écart entre le cours de facturation et le cours d'encaissement donne une <b>différence de change</b> (654 / 754, voir 3.5).</p>`}
+]},
+
+{id:'33',num:'3.3',title:'Les relations avec les fournisseurs',sub:'Notion d\'achat, frais accessoires, RRR, escompte, acomptes versés',sections:[
+{id:'33-a',t:'a) Où comptabiliser un achat ?',h:`
+${tbl(['Rubrique','Contenu','Lien'],[
+['<b>60</b> Approvisionnements et marchandises','600 matières premières · 601 fournitures · 602 services, travaux et études · 603 sous-traitances générales · 604 marchandises','Lien avec le <b>stock</b>'],
+['<b>61</b> Services et biens divers','610 sous-traitants · 611 loyers et entretien · 612 fournitures · 613 rétributions de tiers · 614 assurances · 615 notoriété · 616 téléphone · 617 intérimaires · 618 administrateurs','Pas de lien avec le stock'],
+['<b>20 à 27</b> Investissements','Durée de vie > 1 an et valeur significative','Actif immobilisé']])}
+${key(`<p><b>Prix d'acquisition</b> = prix commercial net + <b>frais accessoires</b> (transport, installation, droits non déductibles…). Ce sont les coûts nécessaires pour rendre le bien utilisable.</p>`)}`},
+{id:'33-b',t:'b) Pièces justificatives',h:`
+<ul><li>Facture, note de crédit, souches TVA, acte notarié, contrat.</li>
+<li><b>Fiches 281.50</b> (commissions, courtages, honoraires, gratifications) si montant annuel > <b>250 €</b> par bénéficiaire.</li></ul>`},
+{id:'33-c',t:'c) Facture d\'achat et frais de transport',h:`
+<p>Frais de transport sur des biens à <b>taux différents</b> (Manuel TVA n°148/3) : en principe <b>répartis</b> proportionnellement aux prix. Simplification admise : appliquer <b>le taux le plus bas</b> si les biens sont normalement livrés ensemble. Même règle pour assurance, commission, emballages perdus.</p>
+${ex('Facture d\'achat de marchandises',`<p>Article X : 100 p. à 15 € HTVA 6 %, remise 5 %. Article Y : 50 p. à 40 € HTVA 21 %. Transport : 250 € HTVA.</p>
+${tbl(['Libellé','Qté','PU','Prix total','Remise','Prix net'],[['Article X (6 %)',100,'15,00',1500,75,1425],['Article Y (21 %)',50,'40,00',2000,'',2000],['Frais de transport (au taux le plus bas : 6 %)',1,'250,00',250,'',250]],{n:[1,2,3,4,5]})}
+${tbl(['','6 %','21 %','Total'],[['Base',1675,2000,3675],['TVA',100.5,420,520.5],{cls:'tot',c:['Total',1775.5,2420,4195.5]}],{n:[1,2,3]})}
+${J([['D','6041 Marchandises X',1425],['D','6042 Marchandises Y',2000],['D','6100 Frais de transport',250],['D','4110 TVA à récupérer',520.5],['C','4400 Fournisseurs',4195.5]],'Comptes détaillés par article, transport séparé')}
+<p>Variante : tout en <span class="mono">604</span> Achats de marchandises pour 3.675 € (frais de transport intégrés au prix d'acquisition).</p>`)}
+${todo(`<p>Le cours présente une <b>Version 1</b> et une <b>Version 2</b> de cette écriture : vérifie dans tes notes laquelle intègre le transport au 604 et laquelle utilise un compte séparé.</p>`)}
+${ex('Note de crédit reçue : renvoi de marchandises Y, 150 € HTVA',`${J([['D','4400 Fournisseurs',181.5],['C','6042 Marchandises Y',150],['C','4510 TVA à payer (sur NC s/achats)',31.5]])}<p>NC reçue sur achat → TVA au <b>crédit du 451</b>.</p>`)}
+${ex('Achat de fournitures de bureau : 170 € HTVA, remise 3 %',`${F(`170 − 5,10 = 164,90 ; TVA 21 % = 34,63 ; total 199,53`)}${J([['D','6120 Fournitures de bureau',164.9],['D','4110 TVA à récupérer',34.63],['C','4400 Fournisseurs',199.53]])}<p>Remise sur facture : on enregistre le net, pas la remise.</p>`)}
+${ex('NC reçue : rabais 200 € HTVA sur la facture 1 (hypothèse : sur Y, 21 %)',J([['D','4400 Fournisseurs',242],['C','6042 Marchandises Y (ou 6080 RRR obtenues)',200],['C','4510 TVA à payer s/NC',42]]))}`},
+{id:'33-d',t:'d) L\'escompte obtenu',h:`
+<p>Même logique que côté client : non soumis à TVA ; s'il est conditionnel et pris, l'acheteur l'enregistre en <b>757</b> (produit financier).</p>
+${ex('Facture 2.100 € HTVA 21 %, remise 7 %, escompte 2 % si paiement comptant',`
+${tbl(['Calcul','€'],[['Principal',2100],['Remise 7 %',-147],{cls:'hl',c:['Prix commercial net',1953]},['Escompte 2 %',-39.06],['Base TVA',1913.94],['TVA 21 %',401.93],{cls:'tot',c:['Total à payer (PCN + TVA)',2354.93]}],{n:[1]})}
+${J([['D','6040 Achats de marchandises',1953],['D','4110 TVA à récupérer',401.93],['C','4400 Fournisseurs',2354.93]],'(1) Facture reçue')}
+${J([['D','4400 Fournisseurs',2354.93],['C','5500 Banque',2315.87],['C','7570 Escomptes obtenus',39.06]],'(2) Paiement comptant')}`)}`},
+{id:'33-e',t:'e) Les acomptes versés',h:`
+<p>Acompte = facturé, soumis à TVA. Compte selon la <b>nature</b> de l'achat :</p>
+${tbl(['Acompte sur','Compte'],[['Immobilisations incorporelles','213'],['Immobilisations corporelles','27'],['Stocks','36'],['Achats divers','406']])}
+${ex('Acompte de 20 % sur une commande d\'outillage de 32.000 € HTVA, puis facture du solde',`
+${J([['D','2700 Acomptes versés s/immo. corporelles',6400],['D','4110 TVA à récupérer',1344],['C','4400 Fournisseurs',7744]],'(1) Facture d\'acompte : 20 % × 32.000')}
+${J([['D','2300 Outillage',32000],['D','4110 TVA à récupérer (21 % × 25.600)',5376],['C','2700 Acomptes versés',6400],['C','4400 Fournisseurs',30976]],'(2) Facture du solde : 25.600 € HTVA')}`)}`}
+]},
+
+{id:'34',num:'3.4',title:'Le traitement des stocks',sub:'Types, valorisation, variation de stock, PRMP / FIFO / LIFO',sections:[
+{id:'34-a',t:'a) Types de stocks et rubriques',h:`
+<p>Les stocks sont les biens qui interviennent dans le cycle d'exploitation pour être vendus en l'état, vendus après transformation, ou consommés.</p>
+${tbl(['Compte','Stock','Définition'],[
+['30','Matières premières','Destinées à être incorporées aux produits fabriqués'],
+['31','Fournitures','Concourent indirectement à la fabrication ; emballages non récupérables'],
+['32','En-cours de fabrication','Produits en voie de formation ou de transformation'],
+['33','Produits finis','Fabriqués par l\'entreprise, destinés à être vendus'],
+['34','Marchandises','Achetées pour être <b>revendues en l\'état</b>'],
+['35','Immeubles destinés à la vente','Pour une entreprise de promotion ou de construction immobilière'],
+['36','Acomptes versés sur achats pour stocks',''],
+['37','Commandes en cours d\'exécution','Travaux pour des clients déterminés, non achevés à la clôture']])}
+<p>Trois catégories : biens <b>acquis de tiers</b> (30, 31, 34, 35) ; biens <b>produits</b> par l'entreprise (32, 33, 35) ; <b>commandes en cours</b> (37). Suffixe <span class="mono">…0</span> = valeur d'acquisition, <span class="mono">…9</span> = réductions de valeur.</p>`},
+{id:'34-b',t:'b) Suivi du stock',h:`
+<ul><li><b>Procédure minimale</b> : stock mis à jour en comptabilité en fin de période + suivi régulier extra-comptable (permanent ou intermittent, manuel ou informatique, fiche par article).</li>
+<li><b>Inventaire permanent hors comptabilité</b> : fiches de stock ; le compte 3 n'est mouvementé qu'en fin de période (variation de stock).</li>
+<li><b>Inventaire permanent en comptabilité</b> : chaque entrée et sortie passe par le compte 3.</li></ul>
+<div class="flow"><span>Stock théorique (fiches)</span><i>→</i><span>Vérification physique</span><i>→</i><span>Valorisation</span><i>→</i><span>Stock final après inventaire</span><i>→</i><span>« Rossignols » : réduction de valeur (ch. 4)</span></div>`},
+{id:'34-c',t:'c) Valorisation',h:`
+${tbl(['Stock','Valeur'],[
+['Biens acquis de tiers (30, 31, 34, 35, 36)','<b>Prix d\'acquisition</b> : prix d\'achat − RRR + emballages, droits et taxes non déductibles, frais accessoires identifiables, frais internes (ou prix du marché, ch. 4)'],
+['Production (32, 33, 35)','<b>Coût de revient</b> : matières et fournitures + coûts de fabrication directs + quote-part des frais indirects (ou coûts standards)'],
+['Commandes en cours (37)','Prix de fabrication, éventuellement majoré du bénéfice selon l\'état d\'avancement']])}
+${trap(`<p>Commandes en cours avec acomptes reçus : à la clôture, seul le <b>solde</b> (commandes en cours − acomptes) figure au bilan ; les montants avant compensation vont dans l'annexe (AR 18/12/2015).</p>`)}`},
+{id:'34-d',t:'d) Fonctionnement des comptes : variation de stock',h:`
+${key(`${F(`Variation de stock <span class="op">=</span> Stock final <span class="op">−</span> Stock initial`)}<ul><li><b>Biens acquis</b> : variation < 0 → <b>609</b> D / <b>3</b> C ; variation > 0 → <b>3</b> D / <b>609</b> C.</li><li><b>Production</b> : variation > 0 → <b>3</b> D / <b>71</b> C ; variation < 0 → <b>71</b> D / <b>3</b> C.</li></ul><p>Consommation (coût des ventes) = Achats − Variation de stock = SI + Achats − SF.</p>`,'La formule clé')}
+${ex('Inventaire permanent hors comptabilité',`<p>Stock initial 5.753 €, achats 3.100,50 €, stock final 2.971 €.</p>${F(`Variation <span class="op">=</span> 2.971 − 5.753 <span class="op">=</span> <span class="res">−2.782</span> (diminution)<br>Consommation <span class="op">=</span> 3.100,50 + 2.782 <span class="op">=</span> 5.882,50`)}${J([['D','6090 Variation de stock',2782],['C','3400 Stock de marchandises',2782]])}${Ts([T('34 Stock',[['(0)',5753]],[['(2)',2782]],'SD 2.971'),T('604 Achats',[['(1)',3100.5]],[],''),T('609 Var. stock',[['(2)',2782]],[],'')])}`)}
+${ex('Inventaire permanent en comptabilité',`<p>Stock initial 5.115 €, achats 8.211,50 €, sorties (consommations) 9.560,50 €.</p>
+${J([['D','3400 Stock',8211.5],['C','6040 Achats',8211.5]],'(1) Les achats sont portés en stock')}
+${J([['D','6040 Achats (consommations)',9560.5],['C','3400 Stock',9560.5]],'(2) Les sorties, au prix d\'inventaire, sont transférées en charges')}
+${F(`Stock final <span class="op">=</span> 5.115 + 8.211,50 − 9.560,50 <span class="op">=</span> <span class="res">3.766</span>`)}
+<p><b>Présentation légale</b> : le compte de résultats belge doit séparer achats et variation de stock. Ajustement en fin d'exercice :</p>
+${J([['D','6090 Variation de stock',1349],['C','6040 Achats',1349]],'(3) Variation = 3.766 − 5.115 = −1.349')}
+<p>Résultat : 604 montre les achats réels (8.211,50) et 609 la variation (1.349). Total = 9.560,50 = consommation.</p>`)}`},
+{id:'34-e',t:'e) Fiches de stock : PRMP, FIFO, LIFO',h:`
+<p>Quatre méthodes (AR 29/04/2019, art. 3:21) :</p>
+<ul><li><b>Prix individualisé</b> : lourd ; pour des biens chers et identifiables ; déconseillé pour des éléments interchangeables.</li>
+<li><b>PRMP</b> (prix de revient moyen pondéré) : nouveau prix moyen après chaque entrée ; les sorties sortent au prix moyen.</li>
+<li><b>FIFO</b> (premier entré, premier sorti) : on sort d'abord les lots les plus anciens.</li>
+<li><b>LIFO</b> (dernier entré, premier sorti) : on sort d'abord les lots les plus récents.</li></ul>
+<p>La fiche de stock est un outil de <b>valorisation</b>, indépendant de la gestion physique.</p>
+${ex('Fiche de stock de janvier',`<p>Stock début 300 u. à 12,50 · 06/1 vente 150 · 11/1 achat 175 à 14,05 · 17/1 vente 110 · 19/1 vente 195 · 23/1 achat 180 à 16,65 · 25/1 achat 50 à 16,20 · 30/1 vente 115. Stock final théorique : 135 unités.</p>
+${tbl(['Méthode','Coût des ventes','Stock final (135 u.)','Marge brute (CA 17.566,50)'],[
+['PRMP',7815.96,2199.79,9750.54],['FIFO',7790.5,2225.25,9776],['LIFO',7851,2164.75,9715.5]],{n:[1,2,3]})}
+<p>Détail ligne par ligne : outil <a href="#outils">Fiche de stock</a> (données préchargées).</p>`)}
+${key(`<p>En période de <b>hausse des prix</b> : <b>FIFO</b> donne le stock final le plus élevé et le résultat le plus élevé (on vend les vieux lots bon marché) ; <b>LIFO</b> l'inverse ; <b>PRMP</b> entre les deux. Le total « coût des ventes + stock final » est identique pour les trois (10.015,75 = SI + achats).</p>`)}`}
+]},
+
+{id:'35',num:'3.5',title:'Modalités de paiement',sub:'Caisse, banque, virements, change, cartes, découvert',sections:[
+{id:'35-a',t:'a) Principe',h:`
+<p>Le paiement <b>éteint</b> une dette ou une créance. En principe, il n'a <b>aucun effet</b> sur la TVA ni sur le compte de résultats (exceptions : escompte, différence de change, commissions bancaires).</p>
+${ex('Un client paie 50 € TVAC',`${J([['D','5700 Caisse',50],['C','4000 Clients',50]],'En espèces (PJ : reçu)')}${J([['D','5500 C.C.B.',50],['C','4000 Clients',50]],'Par la banque (PJ : avis de crédit / extrait)')}`)}`},
+{id:'35-b',t:'b) Institutions financières et virements',h:`
+<ul><li>Ouvrir un compte auprès d'une institution financière est une obligation des commerçants. L'IF joue le rôle de caissier ; PJ = <b>avis de débit / avis de crédit</b> (extraits).</li>
+<li>Virements via papier, homebanking ou plateformes multibancaires (ISABEL).</li>
+<li><b>Virement SEPA</b> (euros, espace SEPA) : <b>IBAN</b> (code pays + clé de contrôle + identifiant national), <b>BIC</b> (identifie la banque), nom du bénéficiaire obligatoire.</li></ul>
+${ex('Paiement d\'un fournisseur par virement : 262 € TVAC',J([['D','4400 Fournisseurs',262],['C','5500 C.C.B.',262]],'À la réception de l\'avis bancaire (extrait)'))}
+${todo(`<p>Le cours distingue (1) l'émission du virement et (2) la réception de l'avis bancaire. Vérifie dans tes notes si une écriture intermédiaire (compte transitoire) est passée à l'émission.</p>`)}
+<h3>Virements internes : compte 58</h3>
+<p>Compte <b>transitoire</b> pour les transferts entre deux comptes de trésorerie (banque ↔ banque, caisse ↔ banque). Chaque pièce est enregistrée dans son journal sans risque de double comptage.</p>
+${ex('Transfert de 500 € de la caisse vers la banque',`${J([['D','5800 Virements internes',500],['C','5700 Caisse',500]],'(1) Sortie de caisse')}${J([['D','5500 C.C.B.',500],['C','5800 Virements internes',500]],'(2) Avis bancaire')}<p>Le 58 est soldé une fois les deux pièces passées.</p>`)}`},
+{id:'35-c',t:'c) Différences de change',h:`
+<p>Perte ou gain de change <b>réalisé</b> au moment de l'encaissement ou du décaissement : <b>654</b> (perte, charge financière) / <b>754</b> (gain, produit financier).</p>
+${ex('Achat d\'une machine aux États-Unis : 50.000 $',`<p>05/10 : cours 1 € = 1,15 $ → 1 $ = 0,8696 €. 12/11 paiement : 1 € = 1,11 $ → 1 $ = 0,9009 €.</p>
+${J([['D','2300 Machines',43480],['C','4400 Fournisseurs',43480]],'(1) 05/10 : 50.000 × 0,8696')}
+${J([['D','4400 Fournisseurs',43480],['D','6540 Différences de change',1565],['C','5500 C.C.B.',45045]],'(2) 12/11 : 50.000 × 0,9009')}
+${F(`Perte <span class="op">=</span> (0,9009 − 0,8696) × 50.000 <span class="op">=</span> <span class="res">1.565 €</span>`)}`)}
+${key(`<p>L'euro <b>baisse</b> (1,15 → 1,11 $) : il faut <b>plus d'euros</b> pour payer la même dette en dollars → <b>perte</b> pour le débiteur, <b>gain</b> pour un créancier. La machine reste à sa valeur d'origine : l'écart va en résultat financier.</p>`)}`},
+{id:'35-d',t:'d) Cartes de paiement',h:`
+<ul><li><b>Carte de débit</b> : prélèvement immédiat ; coût commerçant = location du terminal + frais par transaction.</li>
+<li><b>Carte de crédit</b> : retrait différé, crédit jusqu'à un plafond ; coût commerçant = commission sur la transaction + cotisation annuelle + terminal.</li>
+<li>Cartes prépayées ; paiements en ligne (PayPal, Payline, Amazon Pay, Revolut Business).</li></ul>
+<p>Circuit : souscription de la carte auprès de l'émetteur → vente → paiement par carte → le gestionnaire paie le commerçant moins commission → relevé mensuel au porteur → paiement des dépenses par la banque du porteur.</p>
+${ex('Achat d\'un ordinateur 600 € HTVA payé par carte de crédit',`${J([['D','2400 Matériel informatique',600],['D','4110 TVA à récupérer',126],['C','4400 Fournisseurs',726]],'(0) Facture')}${J([['D','4400 Fournisseurs',726],['C','4890 Carte de crédit (dette)',726]],'(1) Paiement par carte')}${J([['D','4890 Carte de crédit',726],['C','5500 C.C.B.',726]],'(2) Décompte mensuel et avis bancaire')}`)}
+${ex('Vente d\'un ordinateur 600 € HTVA payée par carte (commission 1,5 %)',`${J([['D','4000 Clients',726],['C','7040 Ventes',600],['C','4510 TVA à payer',126]],'(0) Facture')}${J([['D','4160 Cartes de crédit à recevoir',726],['C','4000 Clients',726]],'(1) Paiement par carte')}${J([['D','5500 C.C.B.',715.11],['D','6570 Commissions / frais bancaires',10.89],['C','4160 Cartes de crédit à recevoir',726]],'(2) Extrait : 726 × 1,5 % = 10,89')}`)}
+${todo(`<p>Numéros des comptes transitoires « carte de crédit » (4890, 4160) et de la commission : aligne-les sur ceux utilisés au cours.</p>`)}`},
+{id:'35-e',t:'e) À l\'inventaire : le découvert bancaire',h:`
+${ex('Au 31/12, le compte bancaire est en découvert de 500 €',`${J([['D','5500 C.C.B.',500],['C','4300 Dettes envers établissements de crédit',500]])}`)}
+${trap(`<p>« Solde débiteur » du point de vue de <b>la banque</b> = solde <b>créditeur</b> dans <b>nos</b> livres (découvert). Un compte de la classe 5 ne peut pas figurer en négatif à l'actif : on reclasse le découvert en <b>dette</b> (43).</p>`)}`}
+]},
+
+{id:'36',num:'3.6',title:'Les relations avec le personnel',sub:'Brut, ONSS, précompte, net, coût employeur, comptabilisation, pécules',sections:[
+{id:'36-a',t:'a) Notions et types de personnel',h:`
+<ul><li>Pour le <b>travailleur</b> : la rémunération est ce qu'il encaisse (<b>net</b>). Pour l'<b>employeur</b> : l'ensemble des coûts (<b>masse salariale</b>).</li>
+<li><b>Salaire</b> : payé à l'heure, à la tâche, à la pièce (ouvriers). <b>Appointement</b> : payé au mois (employés).</li></ul>
+${tbl(['Personnel','Compte'],[
+['Sous contrat de travail (lien de subordination) : ouvriers (manuel), employés (intellectuel), dirigeants salariés','620'],
+['Cas particuliers : étudiants, représentants de commerce, domestiques, marins, bateliers, sportifs rémunérés','620'],
+['Personnel intérimaire','617'],
+['Administrateurs, gérants indépendants','618']])}
+<p>Contexte belge : droit du travail (loi du 03/07/1978, CCT sectorielles), droit de la sécurité sociale, droit fiscal (IPP).</p>`},
+{id:'36-b',t:'b) Principes de la rémunération',h:`
+<ul><li><b>Rémunération brute</b> : fixée par le contrat et les barèmes sectoriels ; + heures supplémentaires, primes.</li>
+<li><b>Rémunération sans prestation</b> : vacances annuelles, jours fériés, petits chômages (événements familiaux, obligations civiques), congé-éducation payé (l'employeur est remboursé), maladie ou accident (salaire garanti).</li>
+<li><b>Avantages de toute nature (ATN)</b> : évalués à leur valeur réelle ou forfaitairement (exception : voiture de société, formule spécifique).</li>
+<li>Rémunération alternative (plan cafétéria / mobilité), flexijob.</li></ul>
+<h3>Retenues</h3>
+${tbl(['Retenue','Calcul'],[
+['ONSS travailleur — employé','<b>13,07 %</b> du brut'],
+['ONSS travailleur — ouvrier','<b>13,07 % de 108 %</b> du brut'],
+['Cotisation spéciale de sécurité sociale','montant selon barème'],
+['Précompte professionnel (PP)','sur la rémunération <b>imposable</b> (brut − ONSS), selon barème (isolé / ménage, personnes à charge)'],
+['Autres','saisies, avances déjà versées, cotisations d\'assurance groupe']])}
+<h3>Chèques-repas et éco-chèques</h3>
+<ul><li><b>Chèques-repas</b> exonérés si : intervention employeur max <b>8,91 €</b> (depuis 1/1/2026), intervention travailleur min <b>1,09 €</b>, nombre de chèques = nombre de <b>jours prestés</b>.</li>
+<li><b>Éco-chèques</b> : max <b>10 €</b> par chèque, valables <b>2 ans</b>, max <b>250 €/an</b> par travailleur, exonérés de cotisations et d'impôt, sans lien avec les jours prestés.</li></ul>`},
+{id:'36-c',t:'c) Du brut au net, et le coût employeur',h:`
+${key(`${F(`Rémunération brute<br><span class="op">−</span> Retenues sociales travailleur (ONSS)<br><span class="op">=</span> Rémunération imposable<br><span class="op">−</span> Précompte professionnel<br><span class="op">=</span> <span class="res">Rémunération nette</span><br><span class="op">−</span> Retenues diverses (saisies, avances, cotisations)<br><span class="op">+</span> Autres éléments (chèques-repas, déplacements)<br><span class="op">=</span> <span class="res">Rémunération à verser</span>`)}`,'La cascade du travailleur')}
+${key(`${F(`Rémunération brute<br><span class="op">+</span> Cotisations patronales (ONSS employeur)<br><span class="op">−</span> Réductions de charges sociales et primes<br><span class="op">+</span> Assurances (loi, extra-légales) et autres frais de personnel<br><span class="op">=</span> <span class="res">MASSE SALARIALE</span>`)}<p>Autres frais : vêtements de travail, restaurant d'entreprise, formation, activités, CPPT/CE. Aides : convention premier emploi, réductions groupes-cibles, travailleurs âgés, primes régionales (SESAM…).</p>`,'Le coût pour l\'employeur')}
+${ex('M. Gilson, ouvrier',`<p>150 h à 22 € brut ; 1 jour (8 h) de petit chômage (mariage de son fils) ; ONSS 13,07 % travailleur, 32,70 % patronal ; PP 846,75 € ; 19 chèques-repas de 6 € ; frais de déplacement 80 € ; avance de 500 € versée le 15.</p>
+${tbl(['Secrétariat social','€'],[
+['Salaire presté (150 × 22)',3300],['Petit chômage (8 × 22)',176],{cls:'hl',c:['Salaire soumis à ONSS',3476]},
+['ONSS travailleur (13,07 % × 108 % × 3.476)',-490.66],{cls:'hl',c:['Salaire imposable',2985.34]},['Précompte professionnel',-846.75],
+['Contribution chèques-repas (19 × 1,09)',-20.71],{cls:'hl',c:['Salaire net',2117.88]},['Chèques-repas (19 × 6)',114],['Salaire total',2231.88],
+['Frais de déplacement',80],['Avance reçue',-500],{cls:'tot',c:['Salaire à payer',1811.88]},
+['Cotisations patronales (32,70 % × 108 % × 3.476)',1227.58]],{n:[1]})}`)}
+${ex('M. Gilles, employé',`<p>Brut 4.000 € ; ONSS 13,07 % / 27,13 % ; cotisation spéciale 32,53 € ; cotisation ONSS CO2 92,12 € ; PP 1.113,20 € ; 20 chèques-repas (120 €) ; assurance groupe 100 € dont 30 € à sa charge ; ATN voiture 370 € ; ATN ordinateur + internet 11 €.</p>
+${tbl(['Secrétariat social','€'],[
+['Appointement brut',4000],['ATN ordinateur',11],{cls:'hl',c:['Soumis à ONSS',4011]},['ONSS travailleur (13,07 %)',-524.24],['ATN voiture',370],
+{cls:'hl',c:['Appointement imposable',3856.76]},['Précompte professionnel',-1113.2],['ATN ordinateur (déjà reçu en nature)',-11],['ATN voiture (déjà reçu en nature)',-370],
+['Cotisation spéciale sécurité sociale',-32.53],['Contribution assurance groupe',-30],['Contribution chèques-repas (20 × 1,09)',-21.8],
+{cls:'hl',c:['Appointement net',2278.23]},['Chèques-repas',120],{cls:'tot',c:['Appointement total',2398.23]},
+['Cotisations patronales (27,13 % × 4.011)',1088.18],['Cotisation ONSS CO2',92.12]],{n:[1]})}`)}
+${trap(`<p>Les <b>ATN</b> sont ajoutés pour calculer l'ONSS (ordinateur) ou l'impôt (voiture), puis <b>retirés</b> du net : le travailleur les a déjà reçus en nature. Ouvriers : ONSS sur <b>108 %</b> du brut (compensation du pécule de vacances payé par la caisse).</p>`)}`},
+{id:'36-d',t:'d) Comptes et formalités',h:`
+${tbl(['Bilan','Compte de résultats'],[
+['4161 Avances au personnel','620 Rémunérations et avantages sociaux directs (6201 direction, 6202 employés, 6203 ouvriers)'],
+['453 Précompte professionnel retenu','621 Cotisations patronales d\'assurances sociales'],
+['454 ONSS à payer','622 Primes patronales pour assurances extra-légales'],
+['455 Rémunérations à payer','623 Autres frais de personnel'],
+['456 Pécules de vacances','624 Pensions de retraite et de survie'],
+['459 Autres dettes sociales','625 Provisions (pécules)']])}
+<p>Formalités : fiche de paie, Dimona / DmfA, déclaration du PP, déclaration ONSS, récapitulatif annuel, fiches 281 et relevé 325, bilan social.</p>`},
+{id:'36-e',t:'e) Comptabilisation',h:`
+${tbl(['Débit','Élément','Crédit'],[
+['620/623','Rémunération brute',''],['','− Retenues sociales travailleur','454'],['','− Précompte professionnel','453'],['','= Rémunération nette','455'],
+['621','+ Cotisations patronales','454'],['454','− Réductions de charges et primes','743 [621]'],['622/623','+ Assurances, autres charges','…']])}
+${ex('M. Simons, employé — chèques-repas (méthode 1, avec impact sur le net)',`<p>Brut 2.500 € ; ONSS 13,07 % ; PP 620,75 € ; cotisation spéciale 22,01 € ; 21 chèques-repas pour 147 € ; patronal 27,13 % ; facture Sodexo : frais de gestion 30 € HTVA.</p>
+${tbl(['Secrétariat social','€'],[['Appointement brut',2500],['ONSS (13,07 %)',-326.75],['Imposable',2173.25],['Précompte professionnel',-620.75],['Cotisation spéciale',-22.01],['Contribution chèques-repas (21 × 1,09)',-22.89],{cls:'hl',c:['Appointement net',1507.6]},['Chèques-repas',147],['Appointement total',1654.6],['Cotisations patronales (27,13 %)',678.25]],{n:[1]})}
+${J([['D','6230 Autres frais de personnel (valeur des chèques)',147],['D','6110 Frais de gestion',30],['D','4110 TVA à récupérer',6.3],['C','4400 Fournisseurs (Sodexo)',183.3]],'(1) Facture Sodexo')}
+${J([['D','6202 Rémunérations employés',2500],['C','4540 ONSS (326,75 + 22,01)',348.76],['C','4530 Précomptes retenus',620.75],['C','7400 Contribution chèques-repas',22.89],['C','4550 Rémunérations dues',1507.6]],'(2) Fiche de paie')}
+${J([['D','6210 Cotisations patronales d\'assurances sociales',678.25],['C','4540 ONSS',678.25]],'(3) Cotisations patronales')}
+${J([['D','4550 Rémunérations dues',1507.6],['C','5500 C.C.B.',1507.6]],'(4) Paiement du net')}`)}
+${todo(`<p>La <b>méthode 2</b> (sans impact sur le salaire net) utilise les mêmes comptes : reprends sa logique depuis tes notes.</p>`)}
+${ex('Assurance groupe : prime 100 € dont 30 € à charge de l\'employé',`${J([['D','6220 Primes patronales assurances extra-légales',70],['C','4590 Assurance groupe',70]],'Part employeur')}${J([['D','4550 Rémunérations',30],['C','4590 Assurance groupe',30]],'Part employé (retenue sur le net)')}${J([['D','4590 Assurance groupe',100],['C','4400 Fournisseurs',100]],'Réception de la prime')}${J([['D','4400 Fournisseurs',100],['C','5500 C.C.B.',100]],'Paiement')}`)}
+${ex('Écriture de paie de M. Gilles',`${J([['D','6202 Rémunérations employés',4000],['C','4540 ONSS (524,24 + 32,53)',556.77],['C','4530 Précompte professionnel',1113.2],['C','4590 Assurance groupe (part employé)',30],['C','7400 Contribution chèques-repas',21.8],['C','4550 Rémunérations dues',2278.23]],'Fiche de paie')}${J([['D','6210 Cotisations patronales (1.088,18 + CO2 92,12)',1180.3],['C','4540 ONSS',1180.3]],'Cotisations patronales')}<p>Les ATN ne génèrent pas d'écriture de paie : ils s'annulent dans le calcul du net.</p>`)}
+${ex('Écriture de paie de M. Gilson',`${J([['D','4161 Avances au personnel',500],['C','5500 C.C.B.',500]],'Le 15 : avance')}${J([['D','6203 Rémunérations ouvriers',3476],['D','6230 Frais de déplacement',80],['C','4540 ONSS',490.66],['C','4530 Précompte professionnel',846.75],['C','7400 Contribution chèques-repas',20.71],['C','4161 Avances au personnel',500],['C','4550 Rémunérations dues',1697.88]],'Fiche de paie')}${J([['D','6210 Cotisations patronales',1227.58],['C','4540 ONSS',1227.58]],'Cotisations patronales')}<p>4550 = 1.811,88 − 114 de chèques remis en nature (déjà en 6230 via la facture de l'émetteur).</p>`)}
+${todo(`<p>Écritures de Gilson et Gilles reconstruites selon la logique de l'exemple Simons : compare avec la correction vue en cours.</p>`)}`},
+{id:'36-f',t:'f) ATN voiture de société',h:`
+${F(`Diesel : ATN annuel <span class="op">=</span> [5,5 % + (CO2 − 58) × 0,1 %] × prix catalogue × 6/7<br>Essence : ATN annuel <span class="op">=</span> [5,5 % + (CO2 − 70) × 0,1 %] × prix catalogue × 6/7<br>Électrique : ATN annuel <span class="op">=</span> 4 % × prix catalogue × 6/7`)}
+<ul><li>Émissions de référence 2026 : <b>58 g/km</b> (diesel), <b>70 g/km</b> (essence).</li>
+<li>Coefficient : + ou − 0,1 % par gramme ; <b>minimum 4 %</b>, <b>maximum 18 %</b>.</li>
+<li>Prix catalogue : valeur facturée <b>TVA et options comprises</b>, sans remises.</li>
+<li>ATN minimum : <b>1.690 €</b> par an (2026).</li></ul>
+${ex('Diesel, 100 g/km, catalogue 40.000 €',F(`[5,5 % + (100 − 58) × 0,1 %] <span class="op">=</span> 9,7 %<br>9,7 % × 40.000 × 6/7 <span class="op">=</span> <span class="res">3.325,71 €/an</span> (277,14 €/mois)`))}`},
+{id:'36-g',t:'g) Pécules de vacances et 13e mois',h:`
+<ul><li>Droit au pécule sur base des prestations de l'année écoulée.</li>
+<li><b>Ouvriers</b> : payé par la caisse de vacances annuelles, financée par une cotisation ONSS unique en avril N+1. Coût prévisionnel : <b>10,27 % de 108 %</b> du brut annuel.</li>
+<li><b>Employés</b> : simple et double pécule payés directement par l'employeur. Coût prévisionnel : <b>18,20 %</b> des rémunérations brutes.</li></ul>
+${J([['D','62500 Dotation pécules ouvriers (10,27 % × 108 %)',0],['D','62510 Dotation pécules employés (18,20 %)',0],['C','45600 Pécules de vacances',0]],'Constitution en N−1 (montants selon la masse salariale)').replace(/0,00/g,'…')}
+<ul><li><b>En N, ouvriers</b> : avis ONSS → 62100 Cot. patronales / 45400 ONSS.</li>
+<li><b>En N, employés</b> : 62020 (simple pécule) + 62021 (double pécule) + 62100 / 45300, 45400, 45500.</li>
+<li><b>Extourne de la provision N−1</b> : 45600 Pécules de vacances / 62501 (ouvriers), 62511 (employés) Utilisation de pécules.</li></ul>`}
+]},
+
+{id:'37',num:'3.7',title:'Analyse de l\'exploitation',sub:'Valeur ajoutée brute',sections:[
+{id:'37-a',t:'a) La valeur ajoutée brute',h:`
+<p>La <b>valeur ajoutée brute</b> représente l'accroissement de richesse créé par l'entreprise à partir des biens et services achetés à d'autres entreprises.</p>
+${key(`${F(`VAB <span class="op">=</span> Valeur de la production (70 + 71 + 72) <span class="op">−</span> Consommations intermédiaires (60 + 61)`)}<ul><li>70 chiffre d'affaires (production vendue), 71 production stockée (variation des stocks de produits), 72 production immobilisée.</li><li>60 approvisionnements et marchandises, 61 services et biens divers.</li></ul>`)}
+${ex('Balance du 2.8',F(`VAB <span class="op">=</span> 13.500 (CA) − 3.000 (SBD) <span class="op">=</span> <span class="res">10.500</span>`))}
+<p>Lien avec la TVA : la TVA est prélevée à chaque stade sur cette valeur ajoutée (voir 3.1 a).</p>`}
+]}
+];
+
+/* ============ ESSENTIELS ============ */
+const ESSENTIALS=[
+['Actif = Passif','Actif = Dettes + Patrimoine net. Chaque opération garde le bilan équilibré.','2-1'],
+['Partie double','Toute écriture : Σ débits = Σ crédits. Un emploi = une ressource.','2-5'],
+['Sens des comptes','Actif et charges augmentent au débit ; passif et produits augmentent au crédit.','2-6'],
+['Classes PCMN','1-5 bilan (1 passif LT, 2 immo, 3 stocks, 4 tiers CT, 5 trésorerie) ; 6 charges ; 7 produits.','2-8'],
+['Résultat','Produits − charges : enrichit (bénéfice, SC) ou appauvrit (perte, SD) le patrimoine net.','2-7'],
+['TVA neutre','411 à récupérer (achats) / 451 à payer (ventes) ; solde au compte-provisions à la déclaration.','31-g'],
+['Notes de crédit','NC sur vente : TVA au débit du 411. NC sur achat : TVA au crédit du 451.','32-b'],
+['Intracom B2B','Autoliquidation : l\'acheteur passe 411 et 451 du même montant ; le vendeur facture sans TVA.','31-e'],
+['RRR et escompte','RRR et escompte réduisent la base TVA. Total = PCN + TVA. Escompte pris : 657 (vendeur) / 757 (acheteur).','32-d'],
+['Acomptes','Acompte = facturé avec TVA (46 reçus, 27/36/406 versés). Avance = financier, sans TVA.','32-e'],
+['Variation de stock','SF − SI ; biens achetés via 609, production via 71. FIFO > PRMP > LIFO en hausse de prix.','34-d'],
+['Paie','Brut − ONSS = imposable − PP = net. Écriture : 620 D / 454, 453, 455 C ; patronal 621 / 454.','36-c'],
+['Change','Écart entre cours de comptabilisation et cours de paiement : 654 perte / 754 gain.','35-c']
+];
+
+/* ============ EXERCICES ============ */
+/* lignes solution : [sens, clé(s) de compte séparées par |, libellé, montant] */
+const EXOS=[
+{id:'e1',ch:'2',t:'Apport en capital',q:'Création d\'une SA : apport en liquide de 80.000 €, versé sur le compte bancaire.',s:[['D','55','Banque',80000],['C','10','Capital',80000]]},
+{id:'e2',ch:'2',t:'Achat d\'une machine à crédit',q:'Achat d\'une machine de 2.200 €, paiement à 30 jours (ignore la TVA).',s:[['D','23','Machines',2200],['C','44','Fournisseurs',2200]]},
+{id:'e3',ch:'2',t:'Terrain financé par emprunt',q:'Achat d\'un terrain de 30.000 € financé par un emprunt bancaire remboursable en 5 ans.',s:[['D','22','Terrains',30000],['C','17','Dettes à plus d\'un an',30000]]},
+{id:'e4',ch:'2',t:'Reclassement d\'une dette',q:'6.000 € de l\'emprunt de 5 ans doivent être remboursés dans l\'année.',s:[['D','17','Dettes à plus d\'un an',6000],['C','42','Dettes > 1 an échéant dans l\'année',6000]]},
+{id:'e5',ch:'2',t:'Vol de la carte bancaire',q:'La carte bancaire est volée : 150 € débités du compte (charge exceptionnelle).',s:[['D','6','Charge (vol)',150],['C','55','Banque',150]]},
+{id:'e6',ch:'31',t:'Achat d\'imprimantes',q:'Achat d\'imprimantes pour 5.000 € HTVA, TVA 21 %, à crédit.',s:[['D','24','Mobilier et matériel',5000],['D','411','TVA à récupérer',1050],['C','44','Fournisseurs',6050]]},
+{id:'e7',ch:'31',t:'Vente TVA comprise',q:'Facture de vente de marchandises : 5.082 € TVA 21 % comprise.',s:[['D','40','Clients',5082],['C','70','Ventes',4200],['C','451','TVA à payer',882]]},
+{id:'e8',ch:'31',t:'Déclaration TVA',q:'Fin de période : TVA à payer 882 €, TVA à récupérer 630 €. Solde les comptes et inscris le solde au compte-provisions TVA.',s:[['D','451','TVA à payer',882],['C','411','TVA à récupérer',630],['C','4519','Compte-provisions TVA',252]]},
+{id:'e9',ch:'31',t:'Acquisition intracommunautaire',q:'Société belge assujettie : achat de matières premières en Italie pour 4.000 € (sans montage).',s:[['D','600','Achats de matières premières',4000],['D','411','TVA à récupérer sur acq. IC',840],['C','44','Fournisseurs',4000],['C','451','TVA à payer sur acq. IC',840]]},
+{id:'e10',ch:'31',t:'Import avec dédouanement',q:'Achat de composants à Singapour pour 18.000 € (facture du fournisseur), puis paiement par banque de la TVA à l\'importation de 3.780 € au dédouanement.',s:[['D','604','Achats',18000],['C','44','Fournisseurs',18000],['D','411','TVA à récupérer sur importations',3780],['C','55','Banque',3780]]},
+{id:'e11',ch:'31',t:'Service B2B à une société espagnole',q:'Une agence de pub belge facture une campagne de 15.000 € HTVA à une société espagnole.',s:[['D','40','Clients',15000],['C','70','Chiffre d\'affaires',15000]]},
+{id:'e12',ch:'32',t:'Vente avec remise',q:'Vente de marchandises : 800 € HTVA 21 %, remise 10 % sur facture.',s:[['D','40','Clients',871.2],['C','70','Ventes',720],['C','451','TVA à payer',151.2]]},
+{id:'e13',ch:'32',t:'Note de crédit émise',q:'Note de crédit pour un rabais de 20 € HTVA (21 %) sur la vente précédente.',s:[['D','70','Ventes / RRR accordées',20],['D','411','TVA à récupérer s/NC',4.2],['C','40','Clients',24.2]]},
+{id:'e14',ch:'32',t:'Facture avec escompte',q:'Facture : 5.000 € HTVA 21 %, remise 5 %, escompte 2 % si paiement comptant.',s:[['D','40','Clients',5727.55],['C','70','Chiffre d\'affaires',4750],['C','451','TVA à payer',977.55]]},
+{id:'e15',ch:'32',t:'Paiement comptant avec escompte',q:'Le client de la facture précédente (5.727,55 €) paie comptant par banque en déduisant l\'escompte de 2 %.',s:[['D','55','Banque',5632.55],['D','657','Escompte accordé',95],['C','40','Clients',5727.55]]},
+{id:'e16',ch:'32',t:'Facture d\'acompte',q:'Facturation d\'un acompte de 15 % sur une commande de 30.000 € HTVA (21 %), livrable dans 3 mois.',s:[['D','40','Clients',5445],['C','46|176','Acomptes reçus',4500],['C','451','TVA à payer',945]]},
+{id:'e17',ch:'32',t:'Facture du solde après acompte',q:'Livraison de la commande de 30.000 € HTVA (21 %) ; un acompte de 4.500 € HTVA avait été facturé.',s:[['D','40','Clients',30855],['D','46|176','Acomptes reçus',4500],['C','70','Chiffre d\'affaires',30000],['C','451','TVA à payer',5355]]},
+{id:'e18',ch:'33',t:'Facture d\'achat à deux taux',q:'Marchandises X : 100 p. à 15 € HTVA 6 %, remise 5 %. Marchandises Y : 50 p. à 40 € HTVA 21 %. Transport 250 € (taux le plus bas). Comptes : 604 pour les marchandises, 61 pour le transport.',s:[['D','604','Marchandises X + Y',3425],['D','61','Frais de transport',250],['D','411','TVA à récupérer',520.5],['C','44','Fournisseurs',4195.5]]},
+{id:'e19',ch:'33',t:'Note de crédit reçue',q:'Renvoi de marchandises Y : note de crédit reçue de 150 € HTVA (21 %).',s:[['D','44','Fournisseurs',181.5],['C','604','Marchandises',150],['C','451','TVA à payer s/NC',31.5]]},
+{id:'e20',ch:'33',t:'Fournitures de bureau',q:'Achat de fournitures de bureau : 170 € HTVA (21 %), remise 3 %.',s:[['D','61','Fournitures',164.9],['D','411','TVA à récupérer',34.63],['C','44','Fournisseurs',199.53]]},
+{id:'e21',ch:'33',t:'Escompte obtenu',q:'Facture de 2.354,93 € (PCN 1.953 + TVA 401,93, escompte 2 % de 39,06). Tu paies comptant par banque.',s:[['D','44','Fournisseurs',2354.93],['C','55','Banque',2315.87],['C','757','Escompte obtenu',39.06]]},
+{id:'e22',ch:'33',t:'Acompte versé sur outillage',q:'Facture d\'acompte de 20 % sur une commande d\'outillage de 32.000 € HTVA (21 %).',s:[['D','27','Acomptes versés s/immo.',6400],['D','411','TVA à récupérer',1344],['C','44','Fournisseurs',7744]]},
+{id:'e23',ch:'33',t:'Facture du solde d\'outillage',q:'Réception de l\'outillage (32.000 € HTVA, 21 %) ; l\'acompte de 6.400 € HTVA avait été facturé.',s:[['D','23','Outillage',32000],['D','411','TVA à récupérer',5376],['C','27','Acomptes versés',6400],['C','44','Fournisseurs',30976]]},
+{id:'e24',ch:'34',t:'Variation de stock (diminution)',q:'Marchandises : stock initial 5.753 €, stock final 2.971 €. Passe l\'écriture de variation.',s:[['D','609','Variation de stock',2782],['C','3','Stock',2782]]},
+{id:'e25',ch:'34',t:'Variation de stock de produits finis',q:'Produits finis : stock initial 12.000 €, stock final 15.500 €.',s:[['D','3','Stock produits finis',3500],['C','71','Variation de stock',3500]]},
+{id:'e26',ch:'35',t:'Virement interne',q:'Transfert de 500 € de la caisse vers la banque : écriture de sortie de caisse.',s:[['D','58','Virements internes',500],['C','57','Caisse',500]]},
+{id:'e27',ch:'35',t:'Paiement en devises',q:'Dette de 50.000 $ comptabilisée à 43.480 €. Paiement par banque : 45.045 €.',s:[['D','44','Fournisseurs',43480],['D','654','Différence de change',1565],['C','55','Banque',45045]]},
+{id:'e28',ch:'35',t:'Découvert à l\'inventaire',q:'Au 31/12, le compte bancaire présente un découvert de 500 € (solde créditeur dans nos livres).',s:[['D','55','Banque',500],['C','43','Dettes envers établissements de crédit',500]]},
+{id:'e29',ch:'36',t:'Fiche de paie (Simons)',q:'Employé : brut 2.500 € ; ONSS 326,75 € ; cotisation spéciale 22,01 € ; PP 620,75 € ; contribution chèques-repas 22,89 € ; net 1.507,60 €.',s:[['D','620','Rémunérations',2500],['C','454','ONSS',348.76],['C','453','Précompte professionnel',620.75],['C','740','Contribution chèques-repas',22.89],['C','455','Rémunérations dues',1507.6]]},
+{id:'e30',ch:'36',t:'Cotisations patronales',q:'Cotisations patronales sur le brut de 2.500 € au taux de 27,13 %.',s:[['D','621','Cotisations patronales',678.25],['C','454','ONSS',678.25]]},
+{id:'e31',ch:'36',t:'Provision pour pécules employés',q:'Fin N−1 : la masse brute annuelle des employés est de 120.000 €. Constitue la provision pour pécules (18,20 %).',s:[['D','625','Dotation pécules',21840],['C','456','Pécules de vacances',21840]]}
+];
+
+/* ============ QUIZ ============ */
+const QUIZ=[
+{ch:'2',q:'M. X a un emprunt hypothécaire : 200.000 € de capital restant et 90.000 € d\'intérêts futurs. Quelle dette figure au bilan ?',o:['290.000 €','200.000 €','90.000 €','110.000 €'],a:1,e:'Seul le capital restant dû est une dette. Les intérêts futurs ne sont pas encore dus ; ils deviendront des charges.'},
+{ch:'2',q:'Un acompte versé sur l\'achat de mobilier est…',o:['une dette','un droit (actif)','une charge','un élément du patrimoine net'],a:1,e:'L\'acompte versé donne un droit à recevoir le bien : c\'est un actif.'},
+{ch:'2',q:'Le paiement d\'un fournisseur par banque correspond à…',o:['A↑ P↑','A↑ A↓','P↓ A↓','P↓ P↑'],a:2,e:'La dette fournisseur diminue (passif ↓) et la banque diminue (actif ↓).'},
+{ch:'2',q:'Un compte d\'actif augmente…',o:['au débit','au crédit','selon le cas','jamais'],a:0,e:'Actif et charges : augmentation au débit. Passif et produits : augmentation au crédit.'},
+{ch:'2',q:'Pour équilibrer un compte à solde débiteur, on inscrit le solde…',o:['au débit','au crédit','dans le compte de résultats','nulle part'],a:1,e:'Le solde s\'inscrit du côté le plus faible : un solde débiteur s\'inscrit au crédit.'},
+{ch:'2',q:'Le compte Résultat a un solde créditeur. Cela signifie…',o:['une perte','un bénéfice','une dette envers l\'État','une erreur'],a:1,e:'Solde créditeur = enrichissement = bénéfice. Il augmente le passif (patrimoine net).'},
+{ch:'2',q:'Les capitaux permanents sont…',o:['fonds propres + dettes ≤ 1 an','fonds propres + dettes > 1 an','actifs immobilisés','dettes > 1 an seulement'],a:1,e:'Fonds propres + dettes à plus d\'un an : ils financent le cycle d\'investissement.'},
+{ch:'2',q:'Quelle classe du PCMN contient les dettes à un an au plus ?',o:['1','2','4','5'],a:2,e:'Classe 4 : créances et dettes à un an au plus. La classe 1 contient les dettes à plus d\'un an.'},
+{ch:'2',q:'Les charges financières récurrentes se trouvent en…',o:['64','65','66B','67'],a:1,e:'65 charges financières récurrentes ; 66B non récurrentes ; 67 impôts.'},
+{ch:'2',q:'Combien de temps faut-il conserver les pièces justificatives ?',o:['5 ans','7 ans','10 ans','15 ans'],a:1,e:'7 ans (elles peuvent être dématérialisées).'},
+{ch:'2',q:'Les comptes annuels comprennent…',o:['bilan et compte de résultats','bilan, compte de résultats et annexe','balance et grand livre','bilan et livre d\'inventaire'],a:1,e:'Bilan + compte de résultats + annexe forment un tout (le bilan social est dans l\'annexe).'},
+{ch:'2',q:'Lequel n\'est PAS une écriture d\'inventaire ?',o:['amortissements','variation de stock','paiement d\'un fournisseur','régularisation de charges'],a:2,e:'Un paiement est une opération courante. L\'inventaire couvre amortissements, RV, provisions, plus-values, stocks, régularisations.'},
+{ch:'31',q:'Qui supporte finalement la TVA ?',o:['le producteur','l\'assujetti','le consommateur final','l\'État'],a:2,e:'La TVA est neutre pour les assujettis ; elle est à charge du consommateur final.'},
+{ch:'31',q:'Un dentiste est un assujetti…',o:['ordinaire','exempté (art. 44)','mixte','franchisé'],a:1,e:'Activité exemptée par l\'article 44 : pas de TVA facturée, pas de droit à déduction.'},
+{ch:'31',q:'Seuil du régime de franchise des petites entreprises :',o:['10.000 €','25.000 € HTVA','2.500.000 €','50.000 € TVAC'],a:1,e:'CA annuel ≤ 25.000 € HTVA ; depuis 2026, communication du CA via Intervat avant le 31 mars.'},
+{ch:'31',q:'Taux de TVA sur une nuitée d\'hôtel :',o:['0 %','6 %','12 %','21 %'],a:2,e:'12 % : taux spécial (nuitées d\'hôtel, margarine).'},
+{ch:'31',q:'Déduction maximale de TVA sur une voiture :',o:['35 %','50 %','75 %','100 %'],a:1,e:'Plafond 50 % quelle que soit la méthode ; le forfait général donne 35 %.'},
+{ch:'31',q:'TVA sur un cadeau professionnel de 80 € HTVA :',o:['déductible à 100 %','déductible à 50 %','non déductible','déductible à 75 %'],a:2,e:'Non déductible si le cadeau dépasse 50 € HTVA.'},
+{ch:'31',q:'Société belge achète des biens (sans montage) à une société allemande. La TVA est…',o:['allemande, sur la facture','belge, autoliquidée par l\'acheteur','inexistante','belge, facturée par le vendeur allemand'],a:1,e:'Acquisition intracommunautaire B2B : l\'acheteur déclare la TVA belge (411 et 451).'},
+{ch:'31',q:'Un expert-comptable belge preste pour un particulier français. TVA ?',o:['française','belge','aucune','au choix'],a:1,e:'Service B2C, règle générale : TVA du lieu du prestataire (Belgique).'},
+{ch:'31',q:'Rénovation par un entrepreneur français d\'un immeuble en Belgique pour un particulier belge :',o:['TVA française','TVA belge','pas de TVA','TVA autoliquidée par le particulier'],a:1,e:'Exception : travaux immobiliers imposables au lieu de l\'immeuble.'},
+{ch:'31',q:'Date limite d\'une déclaration TVA trimestrielle :',o:['le 20 du mois suivant','le 25 du mois suivant','le dernier jour du trimestre','le 31 mars'],a:1,e:'Trimestrielle : le 25 ; mensuelle : le 20 du mois qui suit.'},
+{ch:'31',q:'Une exportation hors UE se facture…',o:['avec TVA belge','sans TVA belge','avec TVA du pays d\'arrivée','avec 6 %'],a:1,e:'Exportation : pas de TVA belge ; la TVA est perçue à l\'arrivée.'},
+{ch:'31',q:'À la déclaration, 451 = 882 et 411 = 630. L\'écriture :',o:['411 D 252 / 451 C 252','451 D 882 / 411 C 630 / 4519 C 252','451 D 630 / 411 C 630','4519 D 252 / 5500 C 252'],a:1,e:'On solde 451 (débit) et 411 (crédit) ; le solde dû va au compte-provisions TVA (4519) au crédit.'},
+{ch:'32',q:'Note de crédit émise à un client : où va la TVA ?',o:['crédit 451','débit 411','débit 451','crédit 411'],a:1,e:'TVA sur NC sur ventes : débit 411 (TVA à récupérer sur NC s/ventes).'},
+{ch:'32',q:'La ristourne récompense…',o:['un défaut de qualité','la quantité','la fidélité','le paiement rapide'],a:2,e:'Rabais : qualité ; remise : quantité ; ristourne : fidélité ; escompte : paiement rapide.'},
+{ch:'32',q:'Facture 5.000 € HTVA, remise 5 %, escompte 2 %, TVA 21 %. Base TVA ?',o:['5.000','4.750','4.655','4.900'],a:2,e:'5.000 − 250 = 4.750 ; − 2 % (95) = 4.655.'},
+{ch:'32',q:'Même facture : total à payer (sans paiement comptant) ?',o:['5.632,55','5.727,55','5.747,50','5.775,00'],a:1,e:'PCN 4.750 + TVA 977,55 (21 % × 4.655) = 5.727,55.'},
+{ch:'32',q:'Escompte conditionnel pris par le client : compte chez le vendeur ?',o:['708','657','757','451'],a:1,e:'657 escompte accordé (charge financière). Chez l\'acheteur : 757.'},
+{ch:'32',q:'Une avance reçue d\'un client (prêt) est…',o:['soumise à TVA','une notion financière, sans TVA','un produit','un acompte'],a:1,e:'L\'acompte est facturé avec TVA ; l\'avance est purement financière.'},
+{ch:'32',q:'Facture d\'acompte de 4.500 € HTVA (21 %) : compte crédité pour 4.500 ?',o:['70','46','40','27'],a:1,e:'46 Acomptes reçus sur commandes (176 si à plus d\'un an).'},
+{ch:'33',q:'Achat de marchandises destinées à la revente : compte ?',o:['600','604','612','34'],a:1,e:'604 Achats de marchandises (lien avec le stock 34).'},
+{ch:'33',q:'Prime d\'assurance incendie : compte ?',o:['604','614','623','650'],a:1,e:'614 Assurances (61 services et biens divers).'},
+{ch:'33',q:'Frais de transport sur des biens à 6 % et 21 % livrés ensemble (simplification) :',o:['21 %','6 %','répartis 50/50','pas de TVA'],a:1,e:'Simplification admise : le taux le plus bas des biens facturés.'},
+{ch:'33',q:'Note de crédit reçue d\'un fournisseur : la TVA va…',o:['au débit 411','au crédit 451','au crédit 411','au débit 451'],a:1,e:'TVA sur NC sur achats : crédit 451 (TVA à payer sur NC s/achats).'},
+{ch:'33',q:'Acompte versé sur une immobilisation corporelle :',o:['213','27','36','406'],a:1,e:'27 Immobilisations corporelles en cours et acomptes versés.'},
+{ch:'33',q:'Fiche 281.50 obligatoire au-delà de…',o:['125 €','250 € par an','500 €','1.000 €'],a:1,e:'Commissions, honoraires, courtages : fiche 281.50 si > 250 € par an et par bénéficiaire.'},
+{ch:'34',q:'Stock initial 5.753, stock final 2.971. Écriture :',o:['34 D / 609 C 2.782','609 D / 34 C 2.782','71 D / 33 C 2.782','604 D / 44 C 2.782'],a:1,e:'Variation = SF − SI = −2.782 (diminution) : 609 au débit, stock au crédit.'},
+{ch:'34',q:'Augmentation du stock de produits finis :',o:['609 D / 33 C','33 D / 71 C','71 D / 33 C','33 D / 609 C'],a:1,e:'Production : variation positive → stock D / 71 C (produit).'},
+{ch:'34',q:'Prix croissants : quelle méthode donne le stock final le plus élevé ?',o:['LIFO','FIFO','PRMP','identique'],a:1,e:'FIFO garde en stock les lots récents (plus chers).'},
+{ch:'34',q:'Le prix d\'acquisition d\'un stock acheté inclut…',o:['la TVA déductible','les frais accessoires','l\'escompte','la marge'],a:1,e:'Prix d\'achat − RRR + emballages, droits non déductibles, frais accessoires.'},
+{ch:'34',q:'Les marchandises sont des biens…',o:['incorporés aux produits','revendus en l\'état','en cours de fabrication','fabriqués'],a:1,e:'Marchandises (34) : achetées pour être revendues sans transformation.'},
+{ch:'35',q:'Le compte 58 Virements internes sert à…',o:['payer les fournisseurs','transférer entre deux comptes de trésorerie','enregistrer les cartes','les opérations en devises'],a:1,e:'Compte transitoire entre caisse et banque ou entre banques.'},
+{ch:'35',q:'Dette de 7.500 $ comptabilisée à 1 € = 1,15 $, payée à 1 € = 1,12 $ :',o:['gain de change','perte de change','pas d\'écart','écart en TVA'],a:1,e:'L\'euro baisse : il faut plus d\'euros (6.696,43 au lieu de 6.521,74) → perte 654.'},
+{ch:'35',q:'Découvert bancaire au 31/12 :',o:['on le laisse en 55','on le reclasse en dette 43','on le passe en charge','on le passe en 58'],a:1,e:'La trésorerie ne peut pas être négative à l\'actif : 55 D / 43 C.'},
+{ch:'35',q:'Commission de 1,5 % sur un paiement par carte de 726 € :',o:['7,26 €','10,89 €','15,00 €','1,09 €'],a:1,e:'726 × 1,5 % = 10,89 € : charge financière.'},
+{ch:'36',q:'ONSS travailleur d\'un ouvrier :',o:['13,07 % du brut','13,07 % de 108 % du brut','27,13 %','32,70 %'],a:1,e:'Ouvriers : 13,07 % de 108 % ; employés : 13,07 % du brut.'},
+{ch:'36',q:'Le précompte professionnel est calculé sur…',o:['le brut','le brut − ONSS (imposable)','le net','le coût employeur'],a:1,e:'Sur la rémunération imposable = brut − ONSS travailleur.'},
+{ch:'36',q:'Intervention maximale de l\'employeur par chèque-repas (2026) :',o:['6,91 €','8,91 €','10,00 €','1,09 €'],a:1,e:'8,91 € max employeur ; 1,09 € min travailleur.'},
+{ch:'36',q:'Plafond annuel des éco-chèques par travailleur :',o:['100 €','250 €','500 €','8,91 € par jour'],a:1,e:'250 €/an, chèques de 10 € max, valables 2 ans.'},
+{ch:'36',q:'Les cotisations patronales sont débitées en…',o:['620','621','454','453'],a:1,e:'621 Cotisations patronales d\'assurances sociales, au crédit de 454 ONSS.'},
+{ch:'36',q:'Le précompte retenu sur la fiche de paie est crédité en…',o:['453','454','455','620'],a:0,e:'453 Précompte professionnel retenu ; 454 ONSS ; 455 rémunérations dues.'},
+{ch:'36',q:'Personnel intérimaire : compte ?',o:['620','617','618','623'],a:1,e:'617 (61 SBD) : pas de contrat de travail avec l\'entreprise utilisatrice.'},
+{ch:'36',q:'ATN voiture électrique : coefficient',o:['4 %','5,5 %','18 %','dépend du CO2'],a:0,e:'Électrique : 4 % × prix catalogue × 6/7 (minimum 1.690 €/an en 2026).'},
+{ch:'36',q:'Provision pécules employés : taux prévisionnel',o:['10,27 %','18,20 %','13,07 %','27,13 %'],a:1,e:'Employés 18,20 % du brut ; ouvriers 10,27 % de 108 %.'},
+{ch:'37',q:'Valeur ajoutée brute :',o:['70 − 60','(70+71+72) − (60+61)','70 − 62','produits − charges'],a:1,e:'Production (70 à 72) − consommations intermédiaires (60 et 61).'}
+];
+
+/* ============ PCMN (comptes utilisés au cours) ============ */
+const PCMN=[
+['10','Capital','P','C'],['11','Primes d\'émission','P','C'],['12','Plus-values de réévaluation','P','C'],['13','Réserves','P','C'],['14','Résultat reporté','P','C/D'],['15','Subsides en capital','P','C'],['16','Provisions et impôts différés','P','C'],['17','Dettes à plus d\'un an (173 établissements de crédit)','P','C'],['176','Acomptes reçus sur commandes (> 1 an)','P','C'],
+['20','Frais d\'établissement','A','D'],['21','Immobilisations incorporelles (213 acomptes versés)','A','D'],['22','Terrains et constructions','A','D'],['23','Installations, machines et outillage','A','D'],['24','Mobilier et matériel roulant','A','D'],['25','Biens en location-financement','A','D'],['26','Autres immobilisations corporelles','A','D'],['27','Immobilisations corporelles en cours et acomptes versés','A','D'],['28','Immobilisations financières','A','D'],['29','Créances à plus d\'un an','A','D'],
+['30','Matières premières','A','D'],['31','Fournitures','A','D'],['32','En-cours de fabrication','A','D'],['33','Produits finis','A','D'],['34','Marchandises','A','D'],['35','Immeubles destinés à la vente','A','D'],['36','Acomptes versés sur achats pour stocks','A','D'],['37','Commandes en cours d\'exécution','A','D'],
+['40','Créances commerciales (400 Clients)','A','D'],['406','Acomptes versés sur achats divers','A','D'],['411','TVA à récupérer (4119 compte-provisions TVA)','A','D'],['416','Créances diverses (4161 avances au personnel)','A','D'],['42','Dettes > 1 an échéant dans l\'année','P','C'],['43','Dettes financières (430 établissements de crédit)','P','C'],['44','Dettes commerciales (440 Fournisseurs)','P','C'],['451','TVA à payer (4519 compte-provisions TVA)','P','C'],['453','Précomptes retenus','P','C'],['454','ONSS','P','C'],['455','Rémunérations','P','C'],['456','Pécules de vacances','P','C'],['459','Autres dettes sociales (assurance groupe)','P','C'],['46','Acomptes reçus sur commandes','P','C'],['48','Dettes diverses','P','C'],['49','Comptes de régularisation et d\'attente','A/P','D/C'],
+['50-53','Placements de trésorerie','A','D'],['55','Établissements de crédit (5500 C.C.B.)','A','D'],['57','Caisses','A','D'],['58','Virements internes','A','0'],
+['600','Achats de matières premières','CH','D'],['601','Achats de fournitures','CH','D'],['602','Achats de services, travaux et études','CH','D'],['603','Sous-traitances générales','CH','D'],['604','Achats de marchandises','CH','D'],['608','RRR obtenues','CH','C'],['609','Variation de stocks','CH','D/C'],
+['61','Services et biens divers (610 sous-traitants · 611 loyers · 612 fournitures · 613 rétributions de tiers · 614 assurances · 615 notoriété · 616 téléphone · 617 intérimaires · 618 administrateurs)','CH','D'],
+['620','Rémunérations et avantages sociaux directs','CH','D'],['621','Cotisations patronales d\'assurances sociales','CH','D'],['622','Primes patronales assurances extra-légales','CH','D'],['623','Autres frais de personnel','CH','D'],['624','Pensions de retraite et de survie','CH','D'],['625','Provisions pour pécules de vacances','CH','D'],
+['63','Amortissements, réductions de valeur, provisions','CH','D'],['64','Autres charges d\'exploitation','CH','D'],['65','Charges financières (654 différences de change · 657 escomptes accordés)','CH','D'],['66','Charges non récurrentes (66A exploitation, 66B financières)','CH','D'],['67','Impôts sur le résultat','CH','D'],['68','Transferts aux impôts différés et réserves immunisées','CH','D'],['69','Affectations et prélèvements','CH','D'],
+['70','Chiffre d\'affaires (7040 ventes de marchandises · 708 RRR accordées)','PR','C'],['71','Variation des stocks et commandes en cours (production)','PR','C/D'],['72','Production immobilisée','PR','C'],['74','Autres produits d\'exploitation (740 contribution chèques-repas · 743 réductions de charges sociales)','PR','C'],['75','Produits financiers (754 différences de change · 757 escomptes obtenus)','PR','C'],['76','Produits non récurrents (76A, 76B)','PR','C'],['77','Régularisations d\'impôts','PR','C'],['78','Prélèvements sur impôts différés et réserves immunisées','PR','C'],['79','Affectations et prélèvements','PR','C']
+];
+
+/* ============ ÉTAT ============ */
+const S={done:store.get('done',{}),ex:store.get('ex',{}),quiz:store.get('quiz',{}),last:store.get('last','2')};
+const save=()=>{store.set('done',S.done);store.set('ex',S.ex);store.set('quiz',S.quiz);store.set('last',S.last)};
+const chProgress=ch=>{const n=ch.sections.length,d=ch.sections.filter(s=>S.done[s.id]).length;return{n,d,p:n?d/n:0}};
+const findSec=id=>{for(const c of COURSE)for(const s of c.sections)if(s.id===id)return{c,s};return null};
+
+/* ============ NAV ============ */
+const ICONS={
+accueil:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 11l8-6 8 6v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg>',
+cours:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>',
+exercices:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 4h16v16H4zM12 4v16M4 9h16"/></svg>',
+quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7M12 17h.01"/></svg>',
+outils:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h2M12 18h2M16 15v3"/></svg>',
+plan:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="18" cy="18" r="2"/></svg>'};
+const NAV=[['accueil','Accueil'],['cours','Cours'],['exercices','Écritures'],['quiz','Quiz'],['outils','Outils'],['plan','Plan comptable']];
+function renderNav(cur){$('#nav').innerHTML=NAV.map(([k,l])=>`<a href="#${k==='cours'?'cours-'+S.last:k}" ${cur===k?'aria-current="page"':''}>${ICONS[k]}<span>${l}</span></a>`).join('')}
+
+/* ============ VUES ============ */
+function vAccueil(){
+  const tot=COURSE.reduce((a,c)=>a+c.sections.length,0),done=COURSE.reduce((a,c)=>a+chProgress(c).d,0);
+  const exDone=EXOS.filter(e=>S.ex[e.id]).length;
+  const qa=Object.values(S.quiz),qok=qa.filter(x=>x.ok).length;
+  const lastCh=COURSE.find(c=>c.id===S.last)||COURSE[0];
+  return `
+  <section class="hero">
+    <div class="card hero-main">
+      <span class="eyebrow">Comptabilité générale · cours HEC 2026-2027</span>
+      <h1>Ton grand livre de révision</h1>
+      <div class="equation"><span>Actif</span><em>=</em><span>Dettes</span><em>+</em><span>Patrimoine net</span></div>
+      <p class="muted">Le cours des chapitres 2 à 3.7 réécrit et resserré, avec les écritures chiffrées, des exercices d'écritures corrigés automatiquement, un quiz et des calculateurs (facture, stock, paie, ATN, change).</p>
+      <div class="row"><a class="btn primary" href="#cours-${lastCh.id}">Reprendre : ${lastCh.num} ${esc(lastCh.title)}</a><a class="btn" href="#exercices">S'entraîner aux écritures</a></div>
+    </div>
+    <div class="card progress-big">
+      <span class="eyebrow">Ta progression</span>
+      <div><div class="row" style="justify-content:space-between"><span>Sections maîtrisées</span><b class="num">${done} / ${tot}</b></div><div class="bar"><i style="width:${tot?done/tot*100:0}%"></i></div></div>
+      <div><div class="row" style="justify-content:space-between"><span>Écritures réussies</span><b class="num">${exDone} / ${EXOS.length}</b></div><div class="bar"><i style="width:${exDone/EXOS.length*100}%"></i></div></div>
+      <div><div class="row" style="justify-content:space-between"><span>Questions de quiz justes</span><b class="num">${qok} / ${QUIZ.length}</b></div><div class="bar"><i style="width:${qok/QUIZ.length*100}%"></i></div></div>
+      <p class="muted" style="font-size:13px">Progression enregistrée dans ce navigateur.</p>
+    </div>
+  </section>
+  <section class="grid" style="gap:12px">
+    <div class="row" style="justify-content:space-between"><h2 style="font-size:28px">Les chapitres</h2></div>
+    <div class="ch-list">${COURSE.map(c=>{const p=chProgress(c);return `<a class="card ch-card" href="#cours-${c.id}"><div class="top"><span class="ch-num">${c.num}</span><span class="chip ${p.d===p.n?'':'gold'}">${p.d}/${p.n}</span></div><h3>${esc(c.title)}</h3><p class="muted" style="font-size:13.5px">${esc(c.sub)}</p><div class="bar"><i style="width:${p.p*100}%"></i></div></a>`}).join('')}</div>
+  </section>
+  <section class="card" style="display:flex;flex-direction:column;gap:8px">
+    <span class="eyebrow">À savoir par cœur</span>
+    <h2 style="font-size:28px">Les ${ESSENTIALS.length} notions essentielles</h2>
+    <ol class="ess">${ESSENTIALS.map(([t,d,id])=>`<li><div><b>${t}</b><br><span class="muted" style="font-size:14px">${d}</span> <a href="#cours-${findSec(id).c.id}" data-sec="${id}" style="font-size:13px">→ cours</a></div></li>`).join('')}</ol>
+  </section>`;
+}
+
+function vCours(chId){
+  const c=COURSE.find(x=>x.id===chId)||COURSE[0];S.last=c.id;save();
+  const p=chProgress(c);
+  return `<div class="reader">
+    <nav class="toc" aria-label="Sections">
+      <select class="ch-sel" id="chSel" aria-label="Chapitre">${COURSE.map(x=>`<option value="${x.id}" ${x.id===c.id?'selected':''}>${x.num} · ${esc(x.title)}</option>`).join('')}</select>
+      ${c.sections.map(s=>`<a href="#cours-${c.id}" data-sec="${s.id}" class="${S.done[s.id]?'done':''}"><span class="dot"></span><span>${esc(s.t)}</span></a>`).join('')}
+    </nav>
+    <article class="content">
+      <header class="ch-head"><span class="eyebrow">Chapitre ${c.num}</span><h1>${esc(c.title)}</h1><p class="muted">${esc(c.sub)}</p>
+        <div class="row"><span class="chip">${p.d} / ${p.n} sections maîtrisées</span><a class="btn sm" href="#exercices" data-exch="${c.id}">Exercices du chapitre</a><a class="btn sm" href="#quiz" data-qch="${c.id}">Quiz du chapitre</a></div></header>
+      ${c.sections.map(s=>`<section class="sec" id="s-${s.id}"><header><h2>${s.t}</h2><button class="done-btn" data-done="${s.id}" aria-pressed="${!!S.done[s.id]}">${S.done[s.id]?'✓ Maîtrisé':'Marquer comme maîtrisé'}</button></header>${s.h}</section>`).join('')}
+      ${(()=>{const i=COURSE.indexOf(c);const nx=COURSE[i+1],pv=COURSE[i-1];return `<div class="row" style="justify-content:space-between">${pv?`<a class="btn" href="#cours-${pv.id}">← ${pv.num} ${esc(pv.title)}</a>`:'<span></span>'}${nx?`<a class="btn primary" href="#cours-${nx.id}">${nx.num} ${esc(nx.title)} →</a>`:''}</div>`})()}
+    </article></div>`;
+}
+
+/* --- Exercices --- */
+let exFilter='all',exCur=EXOS[0].id,exRows={};
+function vExercices(){
+  const list=EXOS.filter(e=>exFilter==='all'||e.ch===exFilter);
+  if(!list.find(e=>e.id===exCur))exCur=list[0]?.id;
+  const e=EXOS.find(x=>x.id===exCur);
+  const chs=[['all','Tous'],...COURSE.filter(c=>EXOS.some(e=>e.ch===c.id)).map(c=>[c.id,c.num])];
+  return `<header class="grid" style="gap:10px"><span class="eyebrow">Entraînement</span><h1 style="font-size:38px">Passer les écritures</h1>
+  <p class="muted" style="max-width:70ch">Encode l'écriture : sens (D/C), numéro de compte (3 ou 4 chiffres suffisent, ex. 4400 ou 440) et montant. La correction accepte les comptes plus détaillés et les lignes regroupées.</p>
+  <div class="chips" id="exChips">${chs.map(([k,l])=>`<button data-f="${k}" aria-pressed="${exFilter===k}">${l}</button>`).join('')}</div></header>
+  <div class="ex-layout">
+    <div class="ex-list">${list.map((x,i)=>`<button data-ex="${x.id}" aria-current="${x.id===exCur}"><span class="st ${S.ex[x.id]?'ok':''}">${S.ex[x.id]?'✓':String(EXOS.indexOf(x)+1).padStart(2,'0')}</span><span>${esc(x.t)}<br><span class="muted" style="font-size:12px">ch. ${COURSE.find(c=>c.id===x.ch).num}</span></span></button>`).join('')}</div>
+    ${e?exPanel(e):''}
+  </div>`;
+}
+function exPanel(e){
+  const rows=exRows[e.id]||(exRows[e.id]=Array.from({length:Math.max(3,e.s.length)},()=>({s:'D',a:'',m:''})));
+  return `<div class="card" style="display:flex;flex-direction:column;gap:16px">
+    <div class="row" style="justify-content:space-between"><span class="eyebrow">Exercice ${EXOS.indexOf(e)+1} · ch. ${COURSE.find(c=>c.id===e.ch).num}</span>${S.ex[e.id]?'<span class="chip">Réussi</span>':''}</div>
+    <h2 style="font-size:24px">${esc(e.t)}</h2><p>${esc(e.q)}</p>
+    <div class="entry-grid" id="entry">
+      <div class="entry-row head"><span>Sens</span><span>Compte</span><span>Montant (€)</span><span></span></div>
+      ${rows.map((r,i)=>`<div class="entry-row"><select data-i="${i}" data-k="s" aria-label="Sens ligne ${i+1}" id="ex-${e.id}-s${i}"><option value="D" ${r.s==='D'?'selected':''}>Débit</option><option value="C" ${r.s==='C'?'selected':''}>Crédit</option></select><input type="text" inputmode="numeric" placeholder="ex. 4400" data-i="${i}" data-k="a" value="${esc(r.a)}" aria-label="Compte ligne ${i+1}" id="ex-${e.id}-a${i}"><input type="text" inputmode="decimal" placeholder="0,00" data-i="${i}" data-k="m" value="${esc(r.m)}" aria-label="Montant ligne ${i+1}" id="ex-${e.id}-m${i}"><button class="x" data-del="${i}" aria-label="Supprimer la ligne">×</button></div>`).join('')}
+    </div>
+    <div class="balance-line" id="balLine"></div>
+    <div class="row"><button class="btn ghost sm" id="addRow">+ Ligne</button><span style="flex:1"></span><button class="btn" id="showSol">Voir la solution</button><button class="btn primary" id="checkEx">Vérifier</button></div>
+    <div class="fb" id="fb"></div>
+    <div id="sol"></div>
+  </div>`;
+}
+const parseAmt=v=>{v=String(v).trim().replace(/\s/g,'');if(!v)return NaN;if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');return parseFloat(v)};
+function checkExo(e){
+  const rows=(exRows[e.id]||[]).filter(r=>r.a.trim()||r.m.trim());
+  const groups={};e.s.forEach(([s,k,l,a])=>{const g=s+':'+k;groups[g]=groups[g]||{s,keys:k.split('|'),l,sol:0,user:0};groups[g].sol+=a});
+  const extra=[];let d=0,c=0,bad=false;
+  rows.forEach(r=>{const acc=r.a.replace(/\D/g,''),m=parseAmt(r.m);if(!acc||isNaN(m)){bad=true;return}
+    if(r.s==='D')d+=m;else c+=m;
+    let best=null,bl=0;Object.entries(groups).forEach(([g,G])=>{if(G.s!==r.s)return;G.keys.forEach(k=>{if(acc.startsWith(k)&&k.length>bl){best=g;bl=k.length}})});
+    if(best)groups[best].user+=m;else extra.push(r)});
+  const out=[];let ok=!bad;
+  Object.values(groups).forEach(G=>{const good=Math.abs(G.user-G.sol)<0.011;if(!good)ok=false;
+    out.push(good?`<span class="ok">✓ ${G.s==='D'?'Débit':'Crédit'} ${G.keys[0]}… ${esc(G.l)} : ${fmt(G.sol)}</span>`:(G.user?`<span class="ko">✗ ${G.s==='D'?'Débit':'Crédit'} ${G.keys[0]}… ${esc(G.l)} : tu as ${fmt(G.user)}, attendu ${fmt(G.sol)}</span>`:`<span class="ko">✗ Il manque une ligne au ${G.s==='D'?'débit':'crédit'} (${esc(G.l)})</span>`))});
+  extra.forEach(r=>{ok=false;out.push(`<span class="ko">✗ Ligne inattendue : ${r.s==='D'?'débit':'crédit'} ${esc(r.a)} ${esc(r.m)}</span>`)});
+  if(bad)out.push('<span class="ko">Une ligne a un compte ou un montant illisible.</span>');
+  if(Math.abs(d-c)>0.011)out.push(`<span class="ko">Écriture déséquilibrée : débit ${fmt(d)} ≠ crédit ${fmt(c)}.</span>`);
+  if(ok){S.ex[e.id]=true;save();out.unshift('<b class="ok">Correct. Écriture équilibrée et comptes justes.</b>')}
+  return{ok,html:out.join('')};
+}
+function solHtml(e){return J(e.s.map(([s,k,l,a])=>[s,k.split('|')[0]+' '+l,a]),'Solution')}
+
+/* --- Quiz --- */
+let qFilter='all',qOrder=null,qIdx=0,qAnswered=null,qScore={ok:0,n:0};
+function qList(){return QUIZ.map((q,i)=>({...q,i})).filter(q=>qFilter==='all'||q.ch===qFilter)}
+function vQuiz(){
+  const list=qList();if(!qOrder||qOrder.length!==list.length)qOrder=list.map(q=>q.i);
+  if(qIdx>=qOrder.length)return `<div class="quiz"><span class="eyebrow">Quiz terminé</span><h1 style="font-size:38px">${qScore.ok} / ${qScore.n}</h1><p class="muted">${qScore.ok===qScore.n?'Parfait.':'Relis les explications des questions ratées, puis recommence.'}</p><div class="row"><button class="btn primary" id="qRestart">Recommencer (mélangé)</button></div></div>`;
+  const q=QUIZ[qOrder[qIdx]];
+  const chs=[['all','Tout'],...COURSE.map(c=>[c.id,c.num])];
+  return `<div class="quiz">
+    <span class="eyebrow">Quiz · question ${qIdx+1} / ${qOrder.length} · ch. ${COURSE.find(c=>c.id===q.ch).num}</span>
+    <div class="chips" id="qChips">${chs.map(([k,l])=>`<button data-f="${k}" aria-pressed="${qFilter===k}">${l}</button>`).join('')}</div>
+    <div class="bar"><i style="width:${qIdx/qOrder.length*100}%"></i></div>
+    <p class="q-text">${esc(q.q)}</p>
+    <div class="opts">${q.o.map((o,i)=>{let cls='';if(qAnswered!==null){if(i===q.a)cls='right';else if(i===qAnswered)cls='wrong'}return `<button data-o="${i}" class="${cls}" ${qAnswered!==null?'disabled':''}><span class="l">${'ABCD'[i]}</span><span>${esc(o)}</span></button>`}).join('')}</div>
+    ${qAnswered!==null?`<div class="box ${qAnswered===q.a?'key':'trap'}"><b>${qAnswered===q.a?'Juste':'Faux'}</b><p>${esc(q.e)}</p></div><div class="row"><span class="muted">Score : ${qScore.ok} / ${qScore.n}</span><span style="flex:1"></span><button class="btn primary" id="qNext">Question suivante →</button></div>`:`<div class="row"><span class="muted">Score : ${qScore.ok} / ${qScore.n}</span><span style="flex:1"></span><button class="btn ghost" id="qShuffle">Mélanger</button></div>`}
+  </div>`;
+}
+
+/* --- Outils --- */
+let toolTab='facture';
+const TOOLS=[['facture','Facture'],['stock','Fiche de stock'],['paie','Fiche de paie'],['atn','ATN voiture'],['tvavoit','TVA voiture'],['change','Change']];
+const T_INV=store.get('inv',{mode:'vente',lines:[{l:'Article X',q:150,p:11.2,r:5,t:21},{l:'Article Y',q:300,p:16.5,r:10,t:6}],tr:0,esc:0});
+const T_STK=store.get('stk',{si:[300,12.5],mv:[['S',150,28.9],['E',175,14.05],['S',110,31.1],['S',195,31.35],['E',180,16.65],['E',50,16.2],['S',115,32.15]],m:'PRMP'});
+function vOutils(){
+  return `<header class="grid" style="gap:10px"><span class="eyebrow">Calculateurs</span><h1 style="font-size:38px">Outils</h1><p class="muted">Pré-remplis avec les exemples du cours. Modifie les chiffres pour vérifier tes exercices.</p></header>
+  <div class="tabs" role="tablist">${TOOLS.map(([k,l])=>`<button role="tab" data-tab="${k}" aria-selected="${toolTab===k}">${l}</button>`).join('')}</div>
+  <div id="toolBody">${toolBody()}</div>`;
+}
+function toolBody(){
+  if(toolTab==='facture'){const I=T_INV;return `<div class="tool"><div class="card" style="display:flex;flex-direction:column;gap:12px">
+    <div class="chips" id="invMode"><button data-m="vente" aria-pressed="${I.mode==='vente'}">Facture de vente</button><button data-m="achat" aria-pressed="${I.mode==='achat'}">Facture d'achat</button></div>
+    <div id="invLines" style="display:flex;flex-direction:column;gap:8px">${I.lines.map((L,i)=>`<div class="inv-row"><label class="wide">Libellé<input type="text" data-li="${i}" data-k="l" value="${esc(L.l)}" id="inv-l${i}"></label><label>Qté<input type="number" data-li="${i}" data-k="q" value="${L.q}" id="inv-q${i}"></label><label>PU HTVA<input type="number" step="0.01" data-li="${i}" data-k="p" value="${L.p}" id="inv-p${i}"></label><label>Remise %<input type="number" step="0.1" data-li="${i}" data-k="r" value="${L.r}" id="inv-r${i}"></label><label>TVA<select data-li="${i}" data-k="t" id="inv-t${i}">${[0,6,12,21].map(t=>`<option value="${t}" ${L.t==t?'selected':''}>${t} %</option>`).join('')}</select></label><button class="btn ghost sm" data-ldel="${i}" aria-label="Supprimer">×</button></div>`).join('')}</div>
+    <button class="btn ghost sm" id="invAdd" style="align-self:flex-start">+ Article</button>
+    <div class="form-grid"><label>Frais de transport HTVA (taux le plus bas)<input type="number" step="0.01" id="invTr" value="${I.tr}"></label><label>Escompte % (paiement comptant)<input type="number" step="0.1" id="invEsc" value="${I.esc}"></label></div>
+    <div class="row"><button class="btn sm" data-preset="client">Exemple 3.2 (2 taux)</button><button class="btn sm" data-preset="fourn">Exemple 3.3 (transport)</button><button class="btn sm" data-preset="esc">Exemple escompte</button></div>
+  </div><div class="card" id="invOut"></div></div>`}
+  if(toolTab==='stock'){const K=T_STK;return `<div class="tool"><div class="card" style="display:flex;flex-direction:column;gap:12px">
+    <div class="chips" id="stkM">${['PRMP','FIFO','LIFO'].map(m=>`<button data-m="${m}" aria-pressed="${K.m===m}">${m}</button>`).join('')}</div>
+    <div class="form-grid"><label>Stock initial (unités)<input type="number" id="stkSiQ" value="${K.si[0]}"></label><label>Prix unitaire initial<input type="number" step="0.01" id="stkSiP" value="${K.si[1]}"></label></div>
+    <div style="display:flex;flex-direction:column;gap:6px"><div class="mv-row muted" style="font-size:12px"><span>Mouvement</span><span>Quantité</span><span>Prix (achat / vente)</span><span></span></div>
+    ${K.mv.map((m,i)=>`<div class="mv-row"><select data-mi="${i}" data-k="0" id="mv-s${i}"><option value="E" ${m[0]==='E'?'selected':''}>Entrée</option><option value="S" ${m[0]==='S'?'selected':''}>Sortie</option></select><input type="number" data-mi="${i}" data-k="1" value="${m[1]}" id="mv-q${i}"><input type="number" step="0.01" data-mi="${i}" data-k="2" value="${m[2]}" id="mv-p${i}"><button class="btn ghost sm" data-mdel="${i}" aria-label="Supprimer">×</button></div>`).join('')}</div>
+    <div class="row"><button class="btn ghost sm" id="mvAdd">+ Mouvement</button><button class="btn sm" id="stkReset">Exemple du cours</button></div>
+    <p class="muted" style="font-size:13px">Sorties : le prix sert au calcul du chiffre d'affaires. Le coût de sortie est calculé selon la méthode.</p>
+  </div><div class="card" id="stkOut" style="min-width:0"></div></div>`}
+  if(toolTab==='paie')return `<div class="tool"><div class="card" style="display:flex;flex-direction:column;gap:12px">
+    <div class="chips" id="payPreset"><button data-p="gilson">Gilson (ouvrier)</button><button data-p="gilles">Gilles (employé)</button><button data-p="simons">Simons (employé)</button></div>
+    <div class="form-grid">
+      <label>Statut<select id="pStat"><option value="emp">Employé</option><option value="ouv">Ouvrier</option></select></label>
+      <label>Rémunération brute<input type="number" step="0.01" id="pBrut" value="4000"></label>
+      <label>ATN soumis à l'ONSS (ordinateur…)<input type="number" step="0.01" id="pAtnO" value="11"></label>
+      <label>ATN voiture (impôt seulement)<input type="number" step="0.01" id="pAtnV" value="370"></label>
+      <label>Précompte professionnel<input type="number" step="0.01" id="pPP" value="1113.20"></label>
+      <label>Cotisation spéciale sécu.<input type="number" step="0.01" id="pCS" value="32.53"></label>
+      <label>Assurance groupe (part travailleur)<input type="number" step="0.01" id="pAG" value="30"></label>
+      <label>Nombre de chèques-repas<input type="number" id="pCRn" value="20"></label>
+      <label>Valeur d'un chèque<input type="number" step="0.01" id="pCRv" value="6"></label>
+      <label>Contribution travailleur / chèque<input type="number" step="0.01" id="pCRc" value="1.09"></label>
+      <label>Frais de déplacement<input type="number" step="0.01" id="pDep" value="0"></label>
+      <label>Avance déjà versée<input type="number" step="0.01" id="pAv" value="0"></label>
+      <label>Taux ONSS patronal %<input type="number" step="0.01" id="pPat" value="27.13"></label>
+      <label>Autres cotisations patronales (CO2…)<input type="number" step="0.01" id="pCO2" value="92.12"></label>
+    </div></div><div class="card" id="payOut" style="min-width:0"></div></div>`;
+  if(toolTab==='atn')return `<div class="tool"><div class="card form-grid">
+    <label>Motorisation<select id="aFuel"><option value="d">Diesel</option><option value="e">Essence</option><option value="el">Électrique</option></select></label>
+    <label>Émissions CO2 (g/km)<input type="number" id="aCo2" value="100"></label>
+    <label>Prix catalogue TVAC + options<input type="number" id="aCat" value="40000"></label>
+    <label>Référence 2026<input type="text" id="aRef" value="58 g diesel · 70 g essence" disabled></label>
+  </div><div class="card" id="atnOut"></div></div>`;
+  if(toolTab==='tvavoit')return `<div class="tool"><div class="card form-grid">
+    <label>Km totaux par an<input type="number" id="vTot" value="30000"></label>
+    <label>Distance domicile-travail (aller simple, km)<input type="number" id="vDt" value="15"></label>
+    <label>Jours de trajet réels par an<input type="number" id="vJ" value="210"></label>
+    <label>Autres km privés réels<input type="number" id="vPriv" value="5000"></label>
+  </div><div class="card" id="vOut"></div></div>`;
+  if(toolTab==='change')return `<div class="tool"><div class="card form-grid">
+    <label>Opération<select id="cTyp"><option value="dette">Dette (achat)</option><option value="creance">Créance (vente)</option></select></label>
+    <label>Montant en devise ($)<input type="number" id="cAmt" value="50000"></label>
+    <label>Cours à la facture (1 € = … $)<input type="number" step="0.0001" id="cR1" value="1.15"></label>
+    <label>Cours au paiement (1 € = … $)<input type="number" step="0.0001" id="cR2" value="1.11"></label>
+  </div><div class="card" id="cOut"></div></div>`;
+  return '';
+}
+
+/* calculs outils */
+function calcInvoice(){
+  const I=T_INV,lines=I.lines.map(L=>{const tot=r2((+L.q||0)*(+L.p||0)),rem=r2(tot*(+L.r||0)/100);return{...L,tot,rem,net:r2(tot-rem)}});
+  const rates=[...new Set(lines.map(l=>+l.t))].sort((a,b)=>a-b);
+  const bases={};lines.forEach(l=>bases[l.t]=(bases[l.t]||0)+l.net);
+  const tr=+I.tr||0;if(tr&&rates.length)bases[rates[0]]=(bases[rates[0]]||0)+tr;
+  const pcn=r2(Object.values(bases).reduce((a,b)=>a+b,0));
+  const e=(+I.esc||0)/100;let tva=0,escT=0;const rows=[];
+  Object.keys(bases).sort((a,b)=>a-b).forEach(t=>{const b=r2(bases[t]),es=r2(b*e),bt=r2(b-es),v=r2(bt*t/100);tva+=v;escT+=es;rows.push([t+' %',b,es,bt,v])});
+  tva=r2(tva);escT=r2(escT);const total=r2(pcn+tva);
+  let h=`<h3 style="font-size:20px">Facture</h3>${tbl(['Libellé','Prix total','Remise','Prix net','TVA'],[...lines.map(l=>[esc(l.l),l.tot,l.rem,l.net,l.t+' %']),...(tr?[['Frais de transport',tr,'',tr,rates[0]+' %']]:[])],{n:[1,2,3]})}
+  ${tbl(['Taux','Base (PCN)','Escompte','Base TVA','TVA'],[...rows,{cls:'tot',c:['Total',pcn,escT,r2(pcn-escT),tva]}],{n:[1,2,3,4]})}
+  <div class="kpis"><div class="kpi"><span>Prix commercial net</span><b>${fmt(pcn)}</b></div><div class="kpi"><span>Total à payer</span><b>${fmt(total)}</b></div><div class="kpi"><span>Si paiement comptant</span><b>${fmt(total-escT)}</b></div></div>`;
+  if(I.mode==='vente'){h+=J([['D','4000 Clients',total],['C','7000 Chiffre d\'affaires / 7040 Ventes',pcn],['C','4510 TVA à payer',tva]],'Écriture de la facture');
+    if(escT)h+=J([['D','5500 Banque',r2(total-escT)],['D','6570 Escompte accordé',escT],['C','4000 Clients',total]],'Paiement comptant');}
+  else{h+=J([['D','604 Achats (frais accessoires inclus)',pcn],['D','4110 TVA à récupérer',tva],['C','4400 Fournisseurs',total]],'Écriture de la facture');
+    if(escT)h+=J([['D','4400 Fournisseurs',total],['C','5500 Banque',r2(total-escT)],['C','7570 Escompte obtenu',escT]],'Paiement comptant');}
+  $('#invOut').innerHTML=h;store.set('inv',T_INV);
+}
+function calcStock(){
+  const K=T_STK;const m=K.m;let rows=[],cmv=0,ca=0;
+  let lots=[[+K.si[0],+K.si[1]]],q=+K.si[0],v=q*(+K.si[1]);
+  rows.push(['Stock initial','',`${q} × ${fmt(+K.si[1])}`,'',q,fmt(v)]);
+  for(const [t,qq,p] of K.mv){const n=+qq||0,pr=+p||0;if(!n)continue;
+    if(t==='E'){lots.push([n,pr]);q+=n;v+=n*pr;rows.push(['Entrée',`${n} × ${fmt(pr)} = ${fmt(n*pr)}`,'',m==='PRMP'?'PM '+fmt(v/q):'',q,fmt(v)])}
+    else{ca+=n*pr;let cost=0,det=[];
+      if(m==='PRMP'){const pm=v/q;cost=n*pm;det=[`${n} × ${fmt(pm)}`];lots=[[q-n,pm]]}
+      else{let rest=n;while(rest>0&&lots.length){const i=m==='FIFO'?0:lots.length-1;const tk=Math.min(rest,lots[i][0]);cost+=tk*lots[i][1];det.push(`${tk} × ${fmt(lots[i][1])}`);lots[i][0]-=tk;rest-=tk;if(lots[i][0]<=1e-9)lots.splice(i,1)}}
+      q-=n;v-=cost;cmv+=cost;rows.push(['Sortie','',`${det.join(' + ')} = ${fmt(cost)}`,'',q,fmt(v)])}}
+  $('#stkOut').innerHTML=`<h3 style="font-size:20px">Fiche de stock · ${m}</h3>${tbl(['Mouvement','Entrées','Sorties (coût)','','Qté','Valeur stock'],rows,{n:[4,5]})}
+  <div class="kpis"><div class="kpi"><span>Coût des ventes</span><b>${fmt(cmv)}</b></div><div class="kpi"><span>Stock final (${q} u.)</span><b>${fmt(v)}</b></div><div class="kpi"><span>Marge brute (CA ${fmt(ca)})</span><b>${fmt(ca-cmv)}</b></div></div>
+  <p class="muted" style="font-size:13px">Calcul sans arrondi intermédiaire du prix moyen ; un arrondi à 2 décimales en cours peut décaler de quelques cents.</p>`;
+  store.set('stk',T_STK);
+}
+const PAYP={gilson:{pStat:'ouv',pBrut:3476,pAtnO:0,pAtnV:0,pPP:846.75,pCS:0,pAG:0,pCRn:19,pCRv:6,pCRc:1.09,pDep:80,pAv:500,pPat:32.70,pCO2:0},
+gilles:{pStat:'emp',pBrut:4000,pAtnO:11,pAtnV:370,pPP:1113.20,pCS:32.53,pAG:30,pCRn:20,pCRv:6,pCRc:1.09,pDep:0,pAv:0,pPat:27.13,pCO2:92.12},
+simons:{pStat:'emp',pBrut:2500,pAtnO:0,pAtnV:0,pPP:620.75,pCS:22.01,pAG:0,pCRn:21,pCRv:7,pCRc:1.09,pDep:0,pAv:0,pPat:27.13,pCO2:0}};
+function calcPay(){
+  const g=id=>+($('#'+id).value)||0,ouv=$('#pStat').value==='ouv';
+  const brut=g('pBrut'),atnO=g('pAtnO'),atnV=g('pAtnV'),soum=r2(brut+atnO);
+  const onss=r2(soum*(ouv?1.08:1)*0.1307),imp=r2(soum-onss+atnV),pp=g('pPP'),cs=g('pCS'),ag=g('pAG');
+  const crc=r2(g('pCRn')*g('pCRc')),crv=r2(g('pCRn')*g('pCRv'));
+  const net=r2(imp-pp-atnO-atnV-cs-ag-crc),tot=r2(net+crv),dep=g('pDep'),av=g('pAv'),apayer=r2(tot+dep-av);
+  const pat=r2(soum*(ouv?1.08:1)*g('pPat')/100),co2=g('pCO2');
+  const r=[['Rémunération brute',brut]];if(atnO)r.push(['ATN soumis à l\'ONSS',atnO]);r.push({cls:'hl',c:['Soumis à l\'ONSS',soum]},[`ONSS travailleur (13,07 %${ouv?' × 108 %':''})`,-onss]);
+  if(atnV)r.push(['ATN voiture',atnV]);r.push({cls:'hl',c:['Rémunération imposable',imp]},['Précompte professionnel',-pp]);
+  if(atnO)r.push(['ATN soumis (reçu en nature)',-atnO]);if(atnV)r.push(['ATN voiture (reçu en nature)',-atnV]);
+  if(cs)r.push(['Cotisation spéciale',-cs]);if(ag)r.push(['Assurance groupe',-ag]);if(crc)r.push(['Contribution chèques-repas',-crc]);
+  r.push({cls:'hl',c:['Rémunération nette',net]});if(crv)r.push(['Chèques-repas',crv],['Total',tot]);if(dep)r.push(['Frais de déplacement',dep]);if(av)r.push(['Avance déjà reçue',-av]);
+  r.push({cls:'tot',c:['À verser (dont chèques remis en nature)',apayer]},[`Cotisations patronales (${fmt(g('pPat'))} %${ouv?' × 108 %':''})`,pat]);if(co2)r.push(['Autres cotisations patronales',co2]);
+  const p455=r2(brut+dep-onss-pp-cs-ag-crc-av);
+  const L=[['D',(ouv?'6203 Rémunérations ouvriers':'6202 Rémunérations employés'),brut]];if(dep)L.push(['D','6230 Frais de déplacement',dep]);
+  L.push(['C','4540 ONSS'+(cs?' (+ cot. spéciale)':''),r2(onss+cs)],['C','4530 Précompte professionnel',pp]);if(ag)L.push(['C','4590 Assurance groupe',ag]);if(crc)L.push(['C','7400 Contribution chèques-repas',crc]);if(av)L.push(['C','4161 Avances au personnel',av]);L.push(['C','4550 Rémunérations dues',p455]);
+  $('#payOut').innerHTML=`<h3 style="font-size:20px">Secrétariat social</h3>${tbl(['Élément','€'],r,{n:[1]})}<div class="kpis"><div class="kpi"><span>Net</span><b>${fmt(net)}</b></div><div class="kpi"><span>Coût employeur</span><b>${fmt(brut+atnO+pat+co2+crv-crc+dep)}</b></div><div class="kpi"><span>Viré en banque</span><b>${fmt(p455)}</b></div></div>
+  ${J(L,'Fiche de paie (méthode 1)')}${J([['D','6210 Cotisations patronales',r2(pat+co2)],['C','4540 ONSS',r2(pat+co2)]],'Cotisations patronales')}
+  <p class="muted" style="font-size:13px">Coût employeur indicatif : brut + ATN soumis + patronal + chèques (part employeur) + déplacements.</p>`;
+}
+function calcAtn(){
+  const f=$('#aFuel').value,co2=+$('#aCo2').value||0,cat=+$('#aCat').value||0;
+  let pct=f==='el'?4:Math.min(18,Math.max(4,5.5+(co2-(f==='d'?58:70))*0.1));
+  let an=pct/100*cat*6/7,min=an<1690;if(min)an=1690;
+  $('#atnOut').innerHTML=`${F(f==='el'?`4 % × ${fmt(cat,0)} × 6/7`:`[5,5 % + (${co2} − ${f==='d'?58:70}) × 0,1 %] = ${fmt(pct,1)} %${pct===4||pct===18?' (borné)':''}<br>${fmt(pct,1)} % × ${fmt(cat,0)} × 6/7`)}<div class="kpis"><div class="kpi"><span>Coefficient</span><b>${fmt(pct,1)} %</b></div><div class="kpi"><span>ATN annuel</span><b>${fmt(an)}</b></div><div class="kpi"><span>ATN mensuel</span><b>${fmt(an/12)}</b></div></div>${min?'<p class="muted">Minimum légal 2026 appliqué : 1.690 €/an.</p>':''}`;
+}
+function calcVoit(){
+  const tot=+$('#vTot').value||0,dt=+$('#vDt').value||0,j=+$('#vJ').value||0,pv=+$('#vPriv').value||0;
+  const m1=tot?(tot-dt*2*j-pv)/tot*100:0,m2=tot?(1-(200*dt*2+6000)/tot)*100:0;
+  const cap=x=>Math.max(0,Math.min(50,x));
+  $('#vOut').innerHTML=tbl(['Méthode','Calcul','% brut','% déductible (max 50 %)'],[
+  ['1. Usage réel',`(${fmt(tot,0)} − ${dt}×2×${j} − ${fmt(pv,0)}) ÷ ${fmt(tot,0)}`,fmt(m1,1)+' %',`<b>${fmt(cap(m1),1)} %</b>`],
+  ['2. Semi-forfaitaire',`1 − (200×${dt}×2 + 6.000) ÷ ${fmt(tot,0)}`,fmt(m2,1)+' %',`<b>${fmt(cap(m2),1)} %</b>`],
+  ['3. Forfait général','fixe','35 %','<b>35 %</b>']])+`<p class="muted" style="font-size:13px">On retient la méthode choisie par l'entreprise ; le forfait engage pour 4 ans.</p>`;
+}
+function calcChange(){
+  const typ=$('#cTyp').value,a=+$('#cAmt').value||0,r1=+$('#cR1').value||1,r2_=+$('#cR2').value||1;
+  const e1=r2(a/r1),e2=r2(a/r2_),diff=r2(e2-e1);
+  const perte=typ==='dette'?diff>0:diff<0,amt=Math.abs(diff);
+  let L;if(typ==='dette')L=perte?[['D','4400 Fournisseurs',e1],['D','6540 Différence de change',amt],['C','5500 Banque',e2]]:[['D','4400 Fournisseurs',e1],['C','5500 Banque',e2],['C','7540 Différence de change',amt]];
+  else L=perte?[['D','5500 Banque',e2],['D','6540 Différence de change',amt],['C','4000 Clients',e1]]:[['D','5500 Banque',e2],['C','4000 Clients',e1],['C','7540 Différence de change',amt]];
+  $('#cOut').innerHTML=`<div class="kpis"><div class="kpi"><span>À la facture</span><b>${fmt(e1)}</b></div><div class="kpi"><span>Au paiement</span><b>${fmt(e2)}</b></div><div class="kpi"><span>${amt<0.005?'Pas d\'écart':perte?'Perte (654)':'Gain (754)'}</span><b>${fmt(amt)}</b></div></div>${amt>=0.005?J(L,'Écriture de paiement'):''}<p class="muted" style="font-size:13px">Calcul exact (montant ÷ cours). Le cours arrondit le taux inverse à 4 décimales (0,8696 / 0,9009), d'où 1.565 € au lieu de ${fmt(Math.abs(r2(50000/1.11-50000/1.15)))}.</p>`;
+}
+
+/* --- Plan comptable --- */
+let pQ='';
+function vPlan(){
+  return `<header class="grid" style="gap:10px"><span class="eyebrow">PCMN</span><h1 style="font-size:38px">Plan comptable</h1><p class="muted">Les comptes utilisés dans le cours, avec leur place et leur solde normal.</p>
+  <input type="search" class="search" id="pSearch" placeholder="Chercher un compte : 451, escompte, ONSS…" value="${esc(pQ)}" aria-label="Rechercher un compte"></header>
+  <div class="card" style="padding:0;overflow:hidden" id="pTable">${planTable()}</div>`;
+}
+function planTable(){
+  const q=pQ.trim().toLowerCase();const lab={A:'<span class="chip">Actif</span>',P:'<span class="chip red">Passif</span>',CH:'<span class="chip gold">Charge</span>',PR:'<span class="chip blue">Produit</span>','A/P':'<span class="chip">Actif</span> <span class="chip red">Passif</span>'};
+  const rows=PCMN.filter(r=>!q||r[0].startsWith(q)||r[1].toLowerCase().includes(q));
+  return rows.length?tbl(['N°','Compte','Place','Solde normal'],rows.map(r=>[`<span class="mono">${r[0]}</span>`,esc(r[1]),lab[r[2]],r[3]==='D'?'Débiteur':r[3]==='C'?'Créditeur':r[3]==='0'?'Soldé (transit)':'Selon le cas'])):'<p style="padding:20px" class="muted">Aucun compte ne correspond. Essaie un numéro (ex. 61) ou un mot (ex. stock).</p>';
+}
+
+/* ============ ROUTER ============ */
+function route(){
+  const h=(location.hash||'#accueil').slice(1);let cur=h.split('-')[0];
+  if(!['accueil','cours','exercices','quiz','outils','plan'].includes(cur))cur='accueil';
+  const v=$('#view');
+  if(cur==='accueil')v.innerHTML=vAccueil();
+  else if(cur==='cours')v.innerHTML=vCours(h.split('-')[1]||S.last);
+  else if(cur==='exercices')v.innerHTML=vExercices();
+  else if(cur==='quiz')v.innerHTML=vQuiz();
+  else if(cur==='outils'){v.innerHTML=vOutils();initTool()}
+  else if(cur==='plan')v.innerHTML=vPlan();
+  renderNav(cur);
+  if(pendingSec){const el=document.getElementById('s-'+pendingSec);pendingSec=null;if(el){el.scrollIntoView();return}}
+  window.scrollTo(0,0);
+  if(cur==='exercices')updBal();
+}
+let pendingSec=null;
+
+function initTool(){
+  if(toolTab==='facture')calcInvoice();if(toolTab==='stock')calcStock();if(toolTab==='paie')calcPay();
+  if(toolTab==='atn')calcAtn();if(toolTab==='tvavoit')calcVoit();if(toolTab==='change')calcChange();
+}
+function updBal(){const e=EXOS.find(x=>x.id===exCur);const b=$('#balLine');if(!e||!b)return;let d=0,c=0;(exRows[e.id]||[]).forEach(r=>{const m=parseAmt(r.m);if(!isNaN(m)){if(r.s==='D')d+=m;else c+=m}});b.textContent=`Total débit ${fmt(d)} · total crédit ${fmt(c)}${Math.abs(d-c)<0.011&&d>0?' · équilibré':''}`}
+
+/* ============ ÉVÉNEMENTS ============ */
+document.addEventListener('click',ev=>{
+  const t=ev.target.closest('button,a');if(!t)return;
+  if(t.dataset.sec){pendingSec=t.dataset.sec;const target=t.getAttribute('href');if(location.hash===target){ev.preventDefault();route()}return}
+  if(t.dataset.exch){exFilter=t.dataset.exch;return}
+  if(t.dataset.qch){qFilter=t.dataset.qch;qOrder=null;qIdx=0;qAnswered=null;qScore={ok:0,n:0};return}
+  if(t.dataset.done){const id=t.dataset.done;S.done[id]=!S.done[id];save();t.setAttribute('aria-pressed',!!S.done[id]);t.textContent=S.done[id]?'✓ Maîtrisé':'Marquer comme maîtrisé';
+    const a=document.querySelector(`.toc a[data-sec="${id}"]`);if(a)a.classList.toggle('done',!!S.done[id]);const c=findSec(id).c,p=chProgress(c);const chip=document.querySelector('.ch-head .chip');if(chip)chip.textContent=`${p.d} / ${p.n} sections maîtrisées`;return}
+  // exercices
+  if(t.closest('#exChips')&&t.dataset.f){exFilter=t.dataset.f;route();return}
+  if(t.dataset.ex){exCur=t.dataset.ex;route();return}
+  if(t.id==='addRow'){exRows[exCur].push({s:'C',a:'',m:''});route();return}
+  if(t.dataset.del!==undefined){exRows[exCur].splice(+t.dataset.del,1);if(!exRows[exCur].length)exRows[exCur].push({s:'D',a:'',m:''});route();return}
+  if(t.id==='checkEx'){const e=EXOS.find(x=>x.id===exCur);const r=checkExo(e);$('#fb').innerHTML=r.html;if(r.ok){document.querySelector(`.ex-list [data-ex="${e.id}"] .st`)?.classList.add('ok');const st=document.querySelector(`.ex-list [data-ex="${e.id}"] .st`);if(st)st.textContent='✓'}return}
+  if(t.id==='showSol'){const e=EXOS.find(x=>x.id===exCur);$('#sol').innerHTML=solHtml(e);return}
+  // quiz
+  if(t.closest('#qChips')&&t.dataset.f){qFilter=t.dataset.f;qOrder=null;qIdx=0;qAnswered=null;qScore={ok:0,n:0};route();return}
+  if(t.dataset.o!==undefined&&qAnswered===null){const q=QUIZ[qOrder[qIdx]];qAnswered=+t.dataset.o;const ok=qAnswered===q.a;qScore.n++;if(ok)qScore.ok++;S.quiz[qOrder[qIdx]]={ok};save();route();return}
+  if(t.id==='qNext'){qIdx++;qAnswered=null;route();return}
+  if(t.id==='qShuffle'||t.id==='qRestart'){const l=qList().map(q=>q.i);for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}qOrder=l;qIdx=0;qAnswered=null;qScore={ok:0,n:0};route();return}
+  // outils
+  if(t.dataset.tab){toolTab=t.dataset.tab;route();return}
+  if(t.closest('#invMode')){T_INV.mode=t.dataset.m;$('#toolBody').innerHTML=toolBody();calcInvoice();return}
+  if(t.id==='invAdd'){T_INV.lines.push({l:'Article',q:1,p:0,r:0,t:21});$('#toolBody').innerHTML=toolBody();calcInvoice();return}
+  if(t.dataset.ldel!==undefined){T_INV.lines.splice(+t.dataset.ldel,1);$('#toolBody').innerHTML=toolBody();calcInvoice();return}
+  if(t.dataset.preset){const P={client:{mode:'vente',lines:[{l:'Article X',q:150,p:11.2,r:5,t:21},{l:'Article Y',q:300,p:16.5,r:10,t:6}],tr:0,esc:0},fourn:{mode:'achat',lines:[{l:'Article X',q:100,p:15,r:5,t:6},{l:'Article Y',q:50,p:40,r:0,t:21}],tr:250,esc:0},esc:{mode:'vente',lines:[{l:'Marchandises',q:1,p:5000,r:5,t:21}],tr:0,esc:2}}[t.dataset.preset];Object.assign(T_INV,JSON.parse(JSON.stringify(P)));$('#toolBody').innerHTML=toolBody();calcInvoice();return}
+  if(t.closest('#stkM')){T_STK.m=t.dataset.m;$('#toolBody').innerHTML=toolBody();calcStock();return}
+  if(t.id==='mvAdd'){T_STK.mv.push(['S',0,0]);$('#toolBody').innerHTML=toolBody();calcStock();return}
+  if(t.dataset.mdel!==undefined){T_STK.mv.splice(+t.dataset.mdel,1);$('#toolBody').innerHTML=toolBody();calcStock();return}
+  if(t.id==='stkReset'){T_STK.si=[300,12.5];T_STK.mv=[['S',150,28.9],['E',175,14.05],['S',110,31.1],['S',195,31.35],['E',180,16.65],['E',50,16.2],['S',115,32.15]];$('#toolBody').innerHTML=toolBody();calcStock();return}
+  if(t.closest('#payPreset')){const P=PAYP[t.dataset.p];Object.entries(P).forEach(([k,v])=>{$('#'+k).value=v});calcPay();return}
+  if(t.id==='themeBtn'){const order=['auto','light','dark'];const cur=store.get('theme','auto');const nx=order[(order.indexOf(cur)+1)%3];store.set('theme',nx);applyTheme();return}
+});
+document.addEventListener('input',ev=>{
+  const t=ev.target;
+  if(t.closest('#entry')&&t.dataset.i!==undefined){exRows[exCur][+t.dataset.i][t.dataset.k]=t.value;updBal();return}
+  if(t.dataset.li!==undefined){const L=T_INV.lines[+t.dataset.li];L[t.dataset.k]=t.dataset.k==='l'?t.value:+t.value;calcInvoice();return}
+  if(t.id==='invTr'||t.id==='invEsc'){T_INV[t.id==='invTr'?'tr':'esc']=+t.value;calcInvoice();return}
+  if(t.dataset.mi!==undefined){const m=T_STK.mv[+t.dataset.mi];m[+t.dataset.k]=t.dataset.k==='0'?t.value:+t.value;calcStock();return}
+  if(t.id==='stkSiQ'||t.id==='stkSiP'){T_STK.si[t.id==='stkSiQ'?0:1]=+t.value;calcStock();return}
+  if(t.closest('#payOut')===null&&t.id&&t.id[0]==='p'&&$('#payOut')){calcPay();return}
+  if(t.id&&t.id[0]==='a'&&$('#atnOut')){calcAtn();return}
+  if(t.id&&t.id[0]==='v'&&$('#vOut')){calcVoit();return}
+  if(t.id&&t.id[0]==='c'&&$('#cOut')){calcChange();return}
+  if(t.id==='pSearch'){pQ=t.value;$('#pTable').innerHTML=planTable();return}
+});
+document.addEventListener('change',ev=>{
+  const t=ev.target;
+  if(t.id==='chSel'){location.hash='cours-'+t.value;return}
+  if(t.closest('#entry')&&t.dataset.i!==undefined){exRows[exCur][+t.dataset.i][t.dataset.k]=t.value;updBal();return}
+  if(t.dataset.li!==undefined&&t.dataset.k==='t'){T_INV.lines[+t.dataset.li].t=+t.value;calcInvoice();return}
+  if(t.dataset.mi!==undefined&&t.dataset.k==='0'){T_STK.mv[+t.dataset.mi][0]=t.value;calcStock();return}
+  if(t.id==='pStat'){calcPay();return}
+  if(t.id==='aFuel'){calcAtn();return}
+  if(t.id==='cTyp'){calcChange();return}
+});
+function applyTheme(){const th=store.get('theme','auto');if(th==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',th);const b=$('#themeBtn');if(b)b.textContent='Thème : '+({auto:'auto',light:'clair',dark:'sombre'}[th])}
+applyTheme();
+window.addEventListener('hashchange',route);
+route();
+</script>
