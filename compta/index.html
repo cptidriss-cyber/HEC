@@ -332,7 +332,7 @@ tr.hl td{background:var(--gold-soft)}
     <div class="brand"><b>Grand Livre</b><small>Comptabilité · HEC</small></div>
     <nav class="nav" id="nav"></nav>
     <div class="rail-foot">
-      <span>Cours ch. 2 → 3.7 · 2026-2027</span>
+      <span>Cours ch. 1 → 3.7 · 2026-2027</span>
       <button class="theme-btn" id="themeBtn" type="button">Thème : auto</button>
     </div>
   </aside>
@@ -866,6 +866,104 @@ function toCourse(c,l){c=String(c);l=(l||'').toLowerCase();if(!/^\d+$/.test(c))r
 
 /* ============ COURS ============ */
 const COURSE=[
+{id:'1',num:'1',title:'Introduction et l\'entreprise',sub:'Objectifs du cours, cycles et fonctions, formes juridiques, obligations, comptabilité simplifiée',sections:[
+{id:'1-0',t:'0.1 Objectifs et organisation du cours',h:`
+<p>Le cours apprend un <b>langage commun</b> et un type de raisonnement. La comptabilité y est vue comme un <b>système d'informations</b> et un <b>outil de gestion</b> : c'est une technique.</p>
+<h3>Évaluation</h3>
+${tbl(['Quand','Quoi'],[
+['Novembre','Interrogation (formative)'],
+['Janvier','Examen écrit'],
+['Pendant l\'année','Cas pratique sur le logiciel <b>Equisis</b> : non déposé ou déposé partiellement = <b>−5 points</b> sur la cote finale'],
+['Juin','Écrit + oral, seulement si la cote écrite est > 7 et < 12 (non arrondie)']])}
+${key(`<p>Principe : <b>comprendre et maîtriser</b>, pas restituer. Bonus de <b>1 point sur 20</b> si tu as au maximum 3 absences aux monitorats sur l'année et qu'au moins un examen est réussi (> 10/20).</p>`)}
+<ul><li><b>Monitorats</b> : groupes imposés de 5, solution PPT à poster sur Lol@ chaque semaine, présentation par un groupe tiré au sort, présence par QR code.</li>
+<li><b>Aides</b> : mises à disposition (questions, correction du recueil, exercices supplémentaires) dès le 28 septembre 2026, assistantes et élèves-moniteurs.</li>
+<li><b>Supports</b> : slides, syllabus, recueil d'exercices, logiciel comptable. Interdiction de les diffuser (Studocu…) ; le cours n'est pas enregistré.</li></ul>`},
+{id:'1-1',t:'0.3 L\'entreprise et sa vie',h:`
+<p>L'<b>entreprise</b> est une organisation, une cellule économique qui regroupe des <b>facteurs humains et matériels</b> pour <b>produire ou échanger</b> des biens et des services, en vue de retirer un <b>profit</b> qui rémunère le <b>travail</b> et le <b>capital</b>.</p>
+<h3>La vie de l'entreprise</h3>
+<div class="flow"><span>Réunir les ressources financières</span><i>→</i><span>Transformer les ressources en moyens</span><i>→</i><span>Engager les facteurs humains</span><i>→</i><span>Mettre en œuvre la production</span><i>→</i><span>Commercialiser les biens ou services</span><i>→</i><span>Obtenir de nouvelles ressources financières</span><i>↺</i></div>
+<p class="muted">La boucle recommence : les ressources obtenues par les ventes financent le cycle suivant.</p>`},
+{id:'1-2',t:'0.3 Les cycles et les flux',h:`
+${tbl(['Cycle','Durée','Contenu'],[
+['<b>Investissement</b>','Long','Acquérir les moyens durables (bâtiments, machines)'],
+['<b>Exploitation</b>','Court','Acheter, transformer éventuellement, vendre ; varie selon le type d\'entreprise'],
+['<b>Financier</b>','—','Ensemble des encaissements et décaissements des deux cycles précédents']])}
+<h3>Le cycle d'exploitation selon l'entreprise</h3>
+<ul><li><b>Commerciale</b> : achats de marchandises → stockage → ventes de marchandises (sans transformation).</li>
+<li><b>Industrielle</b> : achats de matières premières → stock de matières → <b>transformation</b> (stock d'en-cours) → stock de produits finis → ventes de produits finis.</li>
+<li><b>De services</b> : pas (ou peu) de stock ; on vend une prestation.</li></ul>
+<div class="flow"><span>Marché amont (fournisseurs)</span><i>→ biens et services →</i><span>Entreprise</span><i>→ biens et services →</i><span>Marché aval (clients)</span></div>
+<p>Les <b>flux monétaires</b> vont en sens inverse des flux de biens et services : l'entreprise paie l'amont et encaisse l'aval.</p>
+${key(`<p>Cycle d'<b>investissement = long</b>, cycle d'<b>exploitation = court</b> (piège du TP1, question 10). Ces cycles se retrouvent au bilan : actifs immobilisés (investissement) et actifs circulants (exploitation).</p>`)}`},
+{id:'1-3',t:'0.3 Fonctions, objet et forme',h:`
+<h3>Les fonctions de l'entreprise</h3>
+<ul><li>Grandes fonctions opérationnelles : <b>marketing</b>, <b>production</b> (logistique comprise), <b>finance</b>, <b>gestion des ressources humaines</b>.</li>
+<li>La <b>comptabilité couvre toutes les fonctions</b> et leur fournit l'information.</li></ul>
+${tbl(['Type de fonction','Exemple'],[['Décision','gestion'],['Exécution','disposition'],['Enregistrement','comptabilisation']])}
+${key(`<p>Principe fondamental d'organisation : la <b>séparation des fonctions</b> (celui qui décide n'est pas celui qui exécute ni celui qui enregistre). L'organigramme décrit les fonctions, en vision hiérarchique ou fonctionnelle.</p>`)}
+<h3>Deux formes possibles</h3>
+${tbl(['','Entreprise individuelle','Société'],[
+['Activité exercée','« en personne physique », seule','« en personne morale » : plusieurs personnes mettent quelque chose en commun pour partager le bénéfice, ou une personne affecte des biens à une activité'],
+['Risque','Illimité','Limité'],
+['Impôt','IPP','ISOC']])}
+${trap(`<p>Plusieurs personnes qui exercent ensemble sans constituer de société forment une <b>association de fait</b> : pas de personnalité juridique, chacun reste exposé.</p>`)}`},
+{id:'1-4',t:'0.3 Les trois comptabilités',h:`
+${tbl(['','Générale','Analytique','Budgétaire (prévisionnelle)'],[
+['Obligatoire ?','<b>Oui</b>, pour toute entreprise','Non, facultative','Non, facultative (n\'existe vraiment qu\'avec une analytique)'],
+['Règles','Précises, normalisées','Diffèrent selon l\'entreprise','Diffèrent selon l\'entreprise'],
+['Reflète','Patrimoine, résultat, avoirs et dettes, droits et engagements (comptes annuels « normalisés »)','Les coûts : rentabilité fine, prix de revient','Prévisions vs réalisations : écarts, mesures correctrices'],
+['Pour qui ?','<b>Les tiers</b>','Les gestionnaires','Les gestionnaires']])}
+${key(`<p>Générale = <b>obligatoire</b> et pour les <b>tiers</b>. Analytique et budgétaire = <b>facultatives</b> et pour les <b>gestionnaires</b> (TP1, questions 8 et 9).</p>`)}`},
+{id:'1-5',t:'1.1 La forme juridique',h:`
+<p>Une entreprise est exercée en <b>personne physique</b> ou en <b>société</b>. Les sociétés relèvent du <b>Code des sociétés et associations</b> (CSA, loi du 23 mars 2019, MB 4 avril 2019), qui couvre aussi les ASBL et fondations.</p>
+<h3>Les 7 types de sociétés avec personnalité juridique (art. 1:5 §2 CSA)</h3>
+<div class="chips" style="gap:8px"><span class="chip">SNC · en nom collectif</span><span class="chip">SComm · en commandite</span><span class="chip">SRL · à responsabilité limitée</span><span class="chip">SC · coopérative</span><span class="chip">SA · anonyme</span><span class="chip">SE · européenne</span><span class="chip">SCE · coopérative européenne</span></div>
+${trap(`<p>La <b>SPRL n'existe plus</b> depuis le CSA : elle est devenue la <b>SRL</b>.</p>`)}
+<h3>Personne physique ou société ?</h3>
+${tbl(['','Personne physique','Société'],[
+['Risque','En principe illimité','En principe limité, mais illimité pour certaines sociétés et responsabilité des fondateurs en cas de faillite'],
+['Fiscal','IPP, taux marginal 50 %','ISOC 25 %, taux réduit possible'],
+['Comptable','Comptabilité simplifiée, pas de dépôt des comptes annuels','Comptabilité complète, dépôt obligatoire des comptes annuels']])}
+<h3>SA, SRL, SC</h3>
+${tbl(['','SA','SRL','SC'],[
+['Objet','Précisé dans les statuts','Précisé dans les statuts','Précisé dans les statuts'],
+['Fondateurs / actionnaires','Minimum <b>1</b>','Minimum <b>1</b>','Minimum <b>3</b>'],
+['Responsabilité','Limitée au capital','Limitée à l\'apport','Limitée à l\'apport'],
+['Capital','Minimum <b>61.500 €</b>, libéré à 25 % (min. 61.500 €)','Aucun minimum : patrimoine initial suffisant','Aucun minimum : patrimoine initial suffisant'],
+['Acte','Authentique','Authentique','Authentique']])}`},
+{id:'1-6',t:'1.2 – 1.3 Contexte et obligations',h:`
+<h3>Contexte général</h3>
+<ul><li><b>Fiscalité directe</b> (IPP ou ISOC) : inscription automatique, déclaration annuelle et paiement.</li>
+<li><b>Fiscalité indirecte</b> (TVA) : assujettissement, facturation et comptabilité, déclarations périodiques (voir 3.1).</li>
+<li><b>Sécurité sociale</b> : immatriculation à l'ONSS (travailleurs salariés) et/ou à l'INASTI (indépendants) ; organes CE, CPPT, délégation syndicale ; formalités périodiques envers les travailleurs, l'ONSS / INASTI et l'administration des contributions.</li></ul>
+<p class="muted">L'ONSS perçoit les cotisations des employeurs et des travailleurs (+ subside de l'État, prélèvements TVA) et les redistribue aux organismes (ONP, ONEM, INAMI, FAMIFED, ONVA, FAT, FMP…) qui versent aux bénéficiaires.</p>
+<h3>Les obligations d'une entreprise</h3>
+<ul><li>Ouvrir un <b>compte financier</b>.</li><li>Tenir une <b>comptabilité</b>.</li><li>Disposer d'un <b>numéro d'identification</b> : inscription à la <b>Banque-Carrefour des Entreprises</b> (BCE), via un guichet d'entreprises au choix (8 guichets agréés, 140 sièges). La BCE permet l'échange d'informations entre administrations ; matière régionalisée (6e réforme de l'État).</li></ul>`},
+{id:'1-7',t:'1.4 La tenue d\'une comptabilité',h:`
+${key(`<p>Art. <b>III.82 CDE</b> : toute entreprise, <b>personnes physiques comprises</b>, « doit tenir une comptabilité appropriée à la nature et à l'étendue de ses activités ». (Code de droit économique, art. III.82 à 95 ; ancienne loi du 17 juillet 1975 abrogée en 2014.)</p>`,'La règle')}
+<ul><li><b>Champ d'application</b> : personnes physiques, sociétés, certains organismes publics (SNCB, Proximus…), ASBL, GEIE ; arrêtés royaux spécifiques pour les banques, assurances, hôpitaux, mutualités.</li>
+<li><b>Critères dimensionnels</b> : chiffre d'affaires, total du bilan, personnel occupé.</li></ul>
+${tbl(['','Comptabilité simplifiée','Comptabilité complète'],[
+['Qui ?','<b>Personnes physiques, SNC et SComm</b> avec CA < <b>500.000 €</b>','Toutes les autres sociétés (SRL, SA, SC…), quel que soit leur CA'],
+['Base légale','Art. III.85 CDE','Art. III.84 CDE'],
+['Comptes et plan comptable','Non','Oui : plan comptable (AR 12-9-1983)'],
+['Inventaire','<b>Oui</b> (art. III.89 CDE, art. 3:1 CSA)','Oui, selon les règles d\'évaluation de l\'AR du 29/04/2019']])}
+${trap(`<p>Une SRL avec 300.000 € de CA tient une comptabilité <b>complète</b> : la simplifiée dépend de la <b>forme</b> (PP, SNC, SComm) <b>et</b> du CA. Et même en simplifiée, l'<b>inventaire reste obligatoire</b>.</p>`)}`},
+{id:'1-8',t:'1.4 La comptabilité simplifiée',h:`
+<p>Trois journaux, tenus <b>sans retard, de manière fidèle et complète, par ordre de dates</b> :</p>
+${tbl(['Journal','Contenu'],[
+['1° Financier (caisse, banque)','Mouvements des disponibilités en espèces ou en compte, avec leur objet, les prélèvements de fonds privés et les soldes journaliers en espèces'],
+['2° Achats (entrées)','Achats, importations, prestations reçues, avec montant, mode et date des paiements'],
+['3° Ventes (sorties)','Ventes, exportations, prestations fournies, avec montant, mode et date des encaissements, et les prélèvements en nature']])}
+${ex('Juin 2026',`<p>Facture ENGIE 120 € (émise le 15/06, reçue le 18/06) · facture Deroanne 251 € (imprimante, reçue le 19/06) · facture à la SRL Cals 231,25 € (08/06) · recette du 14/06 : 30,62 € · prélèvement pour besoins propres 25 € (23/06) · extrait 1 du 21/06 : Cals paie · extrait 2 du 23/06 : paiement d'ENGIE.</p>
+${tbl(['N°','Date','Fournisseur','Montant','Paiement','Montant','Date'],[['1','18/06','ENGIE',120,'Banque 2',120,'23/06'],['2','19/06','Deroanne',251,'','','']],{n:[3,5]})}
+${tbl(['N°','Date','Client','Montant','Paiement','Montant','Date'],[['1','08/06','SRL Cals',231.25,'Banque 1',231.25,'21/06'],['2','14/06','Recette',30.62,'Caisse',30.62,'14/06'],['3','23/06','Prélèvement',25,'Prélèvement en nature','','']],{n:[3,5]})}
+${tbl(['N°','Date','Objet (banque)','Montant','Solde'],[['1','21/06','Client Cals','231,25','231,25'],['2','23/06','ENGIE','− 120,00','111,25']])}
+${tbl(['N°','Date','Objet (caisse)','Montant','Solde'],[['1','14/06','Recette','30,62','30,62']])}`)}
+${key(`<p>On enregistre une facture d'achat à sa date de <b>réception</b>. Quand une facture est payée, on complète les colonnes Paiement / Montant / Date avec le renvoi au journal financier (« Banque 2 »). Un prélèvement privé de marchandises va au <b>journal des ventes</b>.</p>`)}
+<p class="muted">1.5 (obligations du Code des sociétés et des associations) est vue au cours de droit de l'entreprise (bloc 2).</p>`}
+]},
 {id:'2',num:'2',title:'Principes fondamentaux',sub:'Bilan, partie double, comptes, plan comptable, comptabilité complète',sections:[
 {id:'2-1',t:'2.1 Le patrimoine et le bilan',h:`
 <p>Le <b>patrimoine</b> (au sens financier) est l'ensemble des éléments valorisables d'une entreprise, photographiés à un moment X. Il comprend :</p>
@@ -1572,7 +1670,17 @@ const QUIZ=[
 {ch:'32',q:'Note de crédit pour une remise accordée après la facture : compte débité ?',o:['7040','708','657','4510'],a:1,e:'Remise après coup : 708 RRR accordés + 411010. Pour un retour : 7040.'},
 {ch:'33',q:'Paiement des factures du 10/10 (fournisseur) et du 18/10 (client) sur un même avis bancaire :',o:['deux écritures','une seule écriture','pas d\'écriture','une écriture par facture et par TVA'],a:1,e:'Un avis bancaire = une écriture (−1 à l\'interro si deux écritures).'},
 {ch:'34',q:'NC de remise de 5 % reçue sur un lot de 180 draps à 5,90 € : prix du lot dans la fiche ?',o:['5,90','5,605','5,61 arrondi à 5,60','inchangé'],a:1,e:'La remise diminue le prix unitaire du lot : 5,90 × 0,95 = 5,605 (TP 3.13).'},
-{ch:'37',q:'Valeur ajoutée brute :',o:['70 − 60','(70+71+72) − (60+61)','70 − 62','produits − charges'],a:1,e:'Production (70 à 72) − consommations intermédiaires (60 et 61).'}
+{ch:'37',q:'Valeur ajoutée brute :',o:['70 − 60','(70+71+72) − (60+61)','70 − 62','produits − charges'],a:1,e:'Production (70 à 72) − consommations intermédiaires (60 et 61).'},
+{ch:'1',q:'Une personne physique indépendante doit-elle tenir une comptabilité ?',o:['Non, jamais','Oui, art. III.82 CDE','Seulement si son CA dépasse 500.000 €','Seulement si elle a du personnel'],a:1,e:'Toute entreprise, personnes physiques comprises, tient une comptabilité appropriée (art. III.82 CDE).'},
+{ch:'1',q:'Une SRL avec 300.000 € de chiffre d\'affaires peut-elle tenir une comptabilité simplifiée ?',o:['Oui, CA < 500.000 €','Non, la simplifiée est réservée aux PP, SNC et SComm','Oui si elle a moins de 10 travailleurs','Non, car CA > 250.000 €'],a:1,e:'La forme compte : seules les personnes physiques, SNC et SComm avec CA < 500.000 € y ont droit (art. III.85 CDE).'},
+{ch:'1',q:'En comptabilité simplifiée, l\'inventaire est…',o:['interdit','facultatif','obligatoire','remplacé par le journal de caisse'],a:2,e:'Inventaire obligatoire (art. III.89 CDE) ; seuls les comptes et le plan comptable sont dispensés.'},
+{ch:'1',q:'Combien de types de sociétés avec personnalité juridique prévoit le CSA ?',o:['5','6','7','9'],a:2,e:'SNC, SComm, SRL, SC, SA, SE, SCE (art. 1:5 §2 CSA).'},
+{ch:'1',q:'Nombre minimum d\'actionnaires d\'une SC :',o:['1','2','3','7'],a:2,e:'SA et SRL : 1 ; SC : 3.'},
+{ch:'1',q:'Capital minimum d\'une SA :',o:['Aucun','18.550 €','61.500 €','100.000 €'],a:2,e:'SA : 61.500 €, libéré à 25 % (min. 61.500 €). SRL et SC : pas de minimum, patrimoine initial suffisant.'},
+{ch:'1',q:'La comptabilité générale vise principalement…',o:['les gestionnaires','les tiers','le calcul des prix de revient','les prévisions'],a:1,e:'Générale : obligatoire, information des tiers. Analytique et budgétaire : gestionnaires.'},
+{ch:'1',q:'Le cycle d\'investissement est…',o:['court','long','identique au cycle d\'exploitation','un cycle financier'],a:1,e:'Investissement = cycle long ; exploitation = cycle court.'},
+{ch:'1',q:'Un prélèvement de marchandises par l\'exploitant (compta simplifiée) s\'inscrit au journal…',o:['des achats','des ventes','de banque','de caisse'],a:1,e:'Les prélèvements en nature figurent au journal des ventes (TP1 1.2, slide 52).'},
+{ch:'1',q:'Le bénéfice d\'une activité en personne physique est taxé à…',o:['l\'ISOC (25 %)','l\'IPP (marginal 50 %)','la TVA','aucun impôt'],a:1,e:'Personne physique : IPP ; société : ISOC.'}
 ];
 
 /* ============ MÉTHODE DE LA PROF ============ */
@@ -1899,7 +2007,7 @@ function vAccueil(){
       <span class="eyebrow">Comptabilité générale · cours HEC 2026-2027</span>
       <h1>Ton grand livre de révision</h1>
       <div class="equation"><span>Actif</span><em>=</em><span>Dettes</span><em>+</em><span>Patrimoine net</span></div>
-      <p class="muted">Le cours des chapitres 2 à 3.7 réécrit et resserré, avec les écritures chiffrées, des exercices d'écritures corrigés automatiquement, un quiz et des calculateurs (facture, stock, paie, ATN, change).</p>
+      <p class="muted">Le cours des chapitres 1 à 3.7 réécrit et resserré, avec les écritures chiffrées, des exercices d'écritures corrigés automatiquement, un quiz et des calculateurs (facture, stock, paie, ATN, change).</p>
       <div class="row"><a class="btn primary" href="#cours-${lastCh.id}">Reprendre : ${lastCh.num} ${esc(lastCh.title)}</a><a class="btn" href="#exercices">S'entraîner aux écritures</a></div>
     </div>
     <div class="card progress-big">
@@ -1929,6 +2037,7 @@ function vAccueil(){
 
 /* --- Cours : lecteur --- */
 const CH_META={
+'1':{hue:'gold',pts:['Toute entreprise, <b>personne physique comprise</b>, tient une comptabilité (art. III.82 CDE).','<b>Simplifiée</b> (3 journaux) : seulement PP, SNC, SComm avec CA < 500.000 € ; inventaire quand même obligatoire.','Comptabilité <b>générale</b> : obligatoire, pour les tiers. <b>Analytique</b> et <b>budgétaire</b> : facultatives, pour les gestionnaires.','Cycle d\'<b>investissement = long</b>, cycle d\'<b>exploitation = court</b>.','CSA : <b>7 types</b> de sociétés ; la SPRL est devenue la <b>SRL</b>. SA : capital min. 61.500 €.']},
 '2':{hue:'green',pts:['Le bilan photographie le patrimoine : <b>Actif = Dettes + Patrimoine net</b>.','Chaque opération touche au moins deux postes : <b>partie double</b>, Σ débits = Σ crédits.','Actif et charges augmentent au <b>débit</b> ; passif et produits au <b>crédit</b>.','Le <b>résultat</b> (produits − charges) fait varier le patrimoine net.','Le <b>PCMN</b> range les comptes : classes 1 à 5 au bilan, 6 charges, 7 produits.']},
 '31':{hue:'blue',pts:['La TVA est <b>neutre</b> pour l\'entreprise : c\'est le consommateur final qui la paie.','<b>4110</b> TVA à récupérer sur les achats, <b>4510</b> TVA à payer sur les ventes.','Achat intracommunautaire B2B : <b>autoliquidation</b> 4112 / 4512.','Import : TVA payée à la douane (<b>4113</b>) ; export : pas de TVA belge.','Fin de période : régularisation, solde au <b>compte-provisions</b> 4519 ou 411900.']},
 '32':{hue:'gold',pts:['Prix − RRR = <b>prix commercial net</b> ; la TVA se calcule sur la base après escompte.','Escompte <b>ferme</b> : déduit du CA. Escompte <b>conditionnel</b> : 657 seulement au paiement dans le délai.','Note de crédit émise : <b>708</b> (remise) ou 7040 (retour) + <b>411010</b>.','Acompte : facturé avec TVA en <b>4600</b>, soldé par la facture finale.']},
